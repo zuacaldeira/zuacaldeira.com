@@ -14,14 +14,14 @@ An old link to `/l/writing` still arrives, in one hop.
 
 | ID | In plain words | Given | When | Then | Covered |
 |----|----------------|-------|------|------|---------|
-| PUB-01 | The page lives at its new address in all three languages. | the built site | it is read | `/en/publications/index.html`, `/de/…`, `/pt/…` exist with `<html lang>` en, de, pt, the alternates point to `/{en,de,pt}/publications`; no `writing/index.html` is built | |
-| PUB-02 | The page is called Publications in each language. | the built pages | head and title are read | `<h1>` "Publications", "Publikationen", "Publicações"; eyebrow "Papers and reports", "Paper und Berichte", "Artigos e relatórios"; `<title>` "Alexandre Zua Caldeira — Publications" (de "— Publikationen", pt "— Publicações") | |
-| PUB-03 | The menu names it Publications. | the built `/de/home` | the main navigation is read | Software, Forschung, Publikationen, Über mich, the third to `/de/publications`; en "publications", pt "publicações" (lower case, D45 in `shell.md`) | |
-| PUB-04 | An old link to the Writing page still arrives, in one hop. | the site in the web image's nginx, and the live nginx config | `/de/writing`, `/de/writing/`, `/en/writing?x=1` are requested | each answers `301` to `/de/publications` (`/en/publications?x=1`, the query kept); `/de/publications` answers `200` with no redirect | |
-| PUB-05 | The sitemap lists the new address, not the old one. | the built site | `sitemap.xml` is read | 21 URLs; `/{en,de,pt}/publications` among them; no `/writing` | |
-| PUB-06 | The Research page's "Earlier papers" lead to Publications. | the built `/pt/research` | its More research links are read | "earlier" goes to `/pt/publications`, same tab | |
-| PUB-07 | The content API serves the page under its new name. | the seed | `GET /api/content/publications/head?lang=de` and `…/texts` | 200 with the agreed head and the four texts; `writing/head` answers 404 (nothing stored under the old key) | |
-| PUB-P-01 | A link left to the old address is refused. | any built page | a link to `/l/writing` is read | the rename's acceptance test goes red, naming the page | |
+| PUB-01 | The page lives at its new address in all three languages. | the built site | it is read | `/en/publications/index.html`, `/de/…`, `/pt/…` exist with `<html lang>` en, de, pt, the alternates point to `/{en,de,pt}/publications`; no `writing/index.html` is built | yes (build, 2026-12-07) |
+| PUB-02 | The page is called Publications in each language. | the built pages | head and title are read | `<h1>` "Publications", "Publikationen", "Publicações"; eyebrow "Papers and reports", "Paper und Berichte", "Artigos e relatórios"; `<title>` "Alexandre Zua Caldeira — Publications" (de "— Publikationen", pt "— Publicações") | yes (build, unit and backend seed, 2026-12-07) |
+| PUB-03 | The menu names it Publications. | the built `/de/home` | the main navigation is read | Software, Forschung, Publikationen, Über mich, the third to `/de/publications`; en "publications", pt "publicações" (lower case, D45 in `shell.md`) | yes (build, unit, browser at 768 in en/de/pt, 2026-12-07) |
+| PUB-04 | An old link to the Writing page still arrives, in one hop. | the site in the web image's nginx, and the live nginx config | `/de/writing`, `/de/writing/`, `/en/writing?x=1` are requested | each answers `301` to `/de/publications` (`/en/publications?x=1`, the query kept); `/de/publications` answers `200` with no redirect | yes (web image's nginx; the live config read as text, 2026-12-07) |
+| PUB-05 | The sitemap lists the new address, not the old one. | the built site | `sitemap.xml` is read | 21 URLs; `/{en,de,pt}/publications` among them; no `/writing` | yes (build, 2026-12-07) |
+| PUB-06 | The Research page's "Earlier papers" lead to Publications. | the built `/pt/research` | its More research links are read | "earlier" goes to `/pt/publications`, same tab | yes (build and unit, 2026-12-07) |
+| PUB-07 | The content API serves the page under its new name. | the seed | `GET /api/content/publications/head?lang=de` and `…/texts` | 200 with the agreed head and the four texts; `writing/head` answers 404 (nothing stored under the old key) | yes (backend, Testcontainers, 2026-12-07) |
+| PUB-P-01 | A link left to the old address is refused. | any built page | a link to `/l/writing` is read | the rename's acceptance test goes red, naming the page | yes (red on the Writing build: every page's menu, 2026-12-07) |
 
 Sections, in build order:
 1. **Page frame** (`WR-PAGE-nn`): the three pages, their `lang`, title, alternates, sitemap, menu
@@ -74,6 +74,19 @@ Page = Nginx → Visitor : ok200(publications_l) . end
 | 1–2 | `old(l, q)`, `moved` | PUB-04 (N1, N2) |
 | 3–5 | `get(l)`, `ok200(publications_l)` | PUB-01 to 03, 05, 06 (A–A5), PUB-07 (B1), S1 |
 | forbidden: a page linking `old` | links ⊆ `/l/x` built | PUB-P-01 (A6) |
+
+**Done 2026-12-07** (`d1001aa` red, `721e49e` and the header fix). Red first: the acceptance file on
+the old build (21 of 21 red, PUB-P-01 naming every page's menu link), PUB-04 in the web image's nginx
+(no rule), PUB-07 (8 of 8 red: 404 under `publications`, 200 under `writing`). Found on the way: with
+"publications"/"Publikationen" the desktop bar at 768 px ended 6 px (en) and 12 px (de) past the
+column (SHELL-14, D48). Closed below 980 px by the menu's gap 16 → 12 px and the bar's gap 16 → 8 px,
+a departure from the mock-up's 16 px taken by the session (default, Zua may change); a fifth item
+(Blog) does not fit at 768 in de at any gap (`docs/mockups/blog/blog-spec.md`, "The desktop header
+with five items"), so the Blog item changes the header again. Results: unit 281 passed, 5 skipped;
+scripts 35; acceptance 146 and nginx 15 on the production build (the content snapshot's
+`publications.json` from the seed's wording); backend `PublicationsSeedIntegrationTest` 8,
+`ContentSectionIntegrationTest` 10; browser: `publications-page` 10, `shell-header` and
+`shell-phone` 70.
 
 ## Who reads it (from `docs/design.md`)
 
