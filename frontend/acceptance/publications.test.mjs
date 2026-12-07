@@ -1,8 +1,8 @@
-// Acceptance tests for the Writing page, read from the prerendered build.
-// Run `npm run build` first, then `npm run acceptance`. Examples: docs/examples/writing.md.
+// Acceptance tests for the Publications page (formerly Writing), read from the prerendered build.
+// Run `npm run build` first, then `npm run acceptance`. Examples: docs/examples/publications.md.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { holding } from './loaded.mjs';
 import { menu } from './menu.mjs';
@@ -54,33 +54,33 @@ const TITLES = [
 // software.md). The home page is no menu item, so nothing in it is current there. Its words since
 // 2026-11-20 are the mock-ups' (D45 in shell.md): en and pt in lower case.
 const MENU = {
-  en: ['software', 'research', 'writing', 'about'],
-  de: ['Software', 'Forschung', 'Texte', 'Über mich'],
-  pt: ['software', 'investigação', 'textos', 'sobre'],
+  en: ['software', 'research', 'publications', 'about'],
+  de: ['Software', 'Forschung', 'Publikationen', 'Über mich'],
+  pt: ['software', 'investigação', 'publicações', 'sobre'],
 };
 
-test('WR-PAGE-06 (SHELL-11, D45): the menu reads software, research, writing, about, in each language', () => {
+test('WR-PAGE-06 (SHELL-11, D45): the menu reads software, research, publications, about, in each language', () => {
   assert.deepEqual(
     Object.fromEntries(LANGS.map((lang) => [lang, menu(page(`${lang}/home`))])),
     Object.fromEntries(
       LANGS.map((lang) => [
         lang,
-        ['software', 'research', 'writing', 'about'].map((p, i) => `${MENU[lang][i]} → /${lang}/${p}`),
+        ['software', 'research', 'publications', 'about'].map((p, i) => `${MENU[lang][i]} → /${lang}/${p}`),
       ]),
     ),
   );
 });
 
-test('WR-PAGE-07 (D34 in software.md): the menu shows textos as the page you are on, and only it', () => {
-  const links = menu(page('pt/writing'));
+test('WR-PAGE-07 (D34 in software.md): the menu shows publicações as the page you are on, and only it', () => {
+  const links = menu(page('pt/publications'));
   assert.deepEqual(
-    links.filter((link) => link.includes('/pt/writing') || link.endsWith('(current)')),
-    ['textos → /pt/writing (current)'],
+    links.filter((link) => link.includes('/pt/publications') || link.endsWith('(current)')),
+    ['publicações → /pt/publications (current)'],
   );
 });
 
 test('WR-LIST-01 (D3): the four papers follow the head, newest first', () => {
-  const html = page('en/writing');
+  const html = page('en/publications');
   assert.deepEqual(
     sections(html).map(({ cls }) => cls).slice(0, 2),
     ['page-head', 'wr-texts'],
@@ -138,12 +138,12 @@ test('WR-LIST-02, 03, 10 (D4): each English text shows its year, kind, title, au
         .replace('↗', ' ↗'),
     };
   });
-  assert.deepEqual(items(page('en/writing')).map(fields), expected);
+  assert.deepEqual(items(page('en/publications')).map(fields), expected);
 });
 
 test('WR-LIST-04: only the ICE paper has a note, in the page language: camera-ready, to appear in EPTCS', () => {
   const notes = Object.fromEntries(
-    LANGS.map((lang) => [lang, items(page(`${lang}/writing`)).map((item) => fields(item).note)]),
+    LANGS.map((lang) => [lang, items(page(`${lang}/publications`)).map((item) => fields(item).note)]),
   );
   assert.deepEqual(notes, {
     en: [['Camera-ready · to appear in EPTCS'], [], [], []],
@@ -170,7 +170,7 @@ const PDF = '/assets/pdfs/SessionTypeStateSpacesFormLattices-CameraReady.pdf';
 
 test('WR-LIST-05: the ICE paper opens as a PDF from this site, in this tab, in every language', () => {
   const read = { en: 'Read (PDF)', de: 'Lesen (PDF)', pt: 'Ler (PDF)' };
-  const links = Object.fromEntries(LANGS.map((lang) => [lang, linksOf(items(page(`${lang}/writing`))[0])]));
+  const links = Object.fromEntries(LANGS.map((lang) => [lang, linksOf(items(page(`${lang}/publications`))[0])]));
   assert.deepEqual(
     links,
     Object.fromEntries(
@@ -191,7 +191,7 @@ test('WR-LIST-06: the older papers link to where they are published, in a new ta
     ['repositorio.ulisboa.pt', 'https://repositorio.ulisboa.pt/handle/10451/14164'],
   ];
   const links = Object.fromEntries(
-    LANGS.map((lang) => [lang, items(page(`${lang}/writing`)).slice(1).map(linksOf)]),
+    LANGS.map((lang) => [lang, items(page(`${lang}/publications`)).slice(1).map(linksOf)]),
   );
   assert.deepEqual(
     links,
@@ -231,11 +231,11 @@ const marked = (item) => {
 };
 
 test('WR-LIST-07, 08, 09 (D10): the labels are translated, the titles, names and venues stay as published', () => {
-  const english = items(page('en/writing')).map(published);
+  const english = items(page('en/publications')).map(published);
   const shown = Object.fromEntries(
     LANGS.map((lang) => [
       lang,
-      { published: items(page(`${lang}/writing`)).map(published), marked: items(page(`${lang}/writing`)).map(marked) },
+      { published: items(page(`${lang}/publications`)).map(published), marked: items(page(`${lang}/publications`)).map(marked) },
     ]),
   );
   const markedAs = (kinds, lang, inEnglish) =>
@@ -261,7 +261,7 @@ test('WR-LIST-07, 08, 09 (D10): the labels are translated, the titles, names and
   assert.deepEqual(english.map(({ title }) => title), TITLES);
 });
 
-test('WR-LIST-11 (D2): the training papers are not on the Writing page, in any language', () => {
+test('WR-LIST-11 (D2): the training papers are not on the Publications page, in any language', () => {
   const training = [
     'Schriftliche Reflexion — Berufliche Identität',
     'Bronfenbrenner — Lebenswelten und Diversität',
@@ -271,12 +271,12 @@ test('WR-LIST-11 (D2): the training papers are not on the Writing page, in any l
     'filmzusammenfassung-anthroposophie',
   ];
   const found = LANGS.flatMap((lang) =>
-    training.filter((name) => page(`${lang}/writing`).includes(name)).map((name) => `${lang}: ${name}`),
+    training.filter((name) => page(`${lang}/publications`).includes(name)).map((name) => `${lang}: ${name}`),
   );
   assert.deepEqual(found, []);
 });
 
-test('WR-LIST-10 (D4): no abstract is on the Writing page, in any language', () => {
+test('WR-LIST-10 (D4): no abstract is on the Publications page, in any language', () => {
   const abstracts = [
     'We prove that the state space of every well-formed session type',
     'Session types allow communication protocols to be specified type-theoretically',
@@ -284,45 +284,45 @@ test('WR-LIST-10 (D4): no abstract is on the Writing page, in any language', () 
     'ConGu is a tool that supports the checking of Java classes',
   ];
   const found = LANGS.flatMap((lang) =>
-    abstracts.filter((sentence) => text(page(`${lang}/writing`)).includes(sentence)).map((s) => `${lang}: ${s}`),
+    abstracts.filter((sentence) => text(page(`${lang}/publications`)).includes(sentence)).map((s) => `${lang}: ${s}`),
   );
   assert.deepEqual(found, []);
 });
 
-test('WR-PAGE-01: the Writing page is built in every language, each with its lang attribute', () => {
-  const missing = LANGS.filter((lang) => !existsSync(join(browser, lang, 'writing', 'index.html')));
-  assert.deepEqual(missing, [], 'languages without a built Writing page');
+test('WR-PAGE-01: the Publications page is built in every language, each with its lang attribute', () => {
+  const missing = LANGS.filter((lang) => !existsSync(join(browser, lang, 'publications', 'index.html')));
+  assert.deepEqual(missing, [], 'languages without a built Publications page');
   for (const lang of LANGS) {
-    assert.match(page(`${lang}/writing`), new RegExp(`<html lang="${lang}"`), `${lang}/writing`);
+    assert.match(page(`${lang}/publications`), new RegExp(`<html lang="${lang}"`), `${lang}/publications`);
   }
 });
 
-test('WR-PAGE-02: the German Writing page links to its version in every language, English as default', () => {
-  const alternates = [...page('de/writing').matchAll(/<link rel="alternate" hreflang="([^"]*)" href="([^"]*)">/g)]
+test('WR-PAGE-02: the German Publications page links to its version in every language, English as default', () => {
+  const alternates = [...page('de/publications').matchAll(/<link rel="alternate" hreflang="([^"]*)" href="([^"]*)">/g)]
     .map(([, hreflang, href]) => `${hreflang} ${href}`);
   assert.deepEqual(alternates, [
-    'en https://zuacaldeira.com/en/writing',
-    'de https://zuacaldeira.com/de/writing',
-    'pt https://zuacaldeira.com/pt/writing',
-    'x-default https://zuacaldeira.com/en/writing',
+    'en https://zuacaldeira.com/en/publications',
+    'de https://zuacaldeira.com/de/publications',
+    'pt https://zuacaldeira.com/pt/publications',
+    'x-default https://zuacaldeira.com/en/publications',
   ]);
 });
 
-test('WR-PAGE-03: the browser tab names the Writing page in its language', () => {
-  const titles = LANGS.map((lang) => page(`${lang}/writing`).match(/<title>(.*?)<\/title>/)?.[1]);
+test('WR-PAGE-03: the browser tab names the Publications page in its language', () => {
+  const titles = LANGS.map((lang) => page(`${lang}/publications`).match(/<title>(.*?)<\/title>/)?.[1]);
   assert.deepEqual(titles, [
-    'Alexandre Zua Caldeira — Writing',
-    'Alexandre Zua Caldeira — Texte',
-    'Alexandre Zua Caldeira — Textos',
+    'Alexandre Zua Caldeira — Publications',
+    'Alexandre Zua Caldeira — Publikationen',
+    'Alexandre Zua Caldeira — Publicações',
   ]);
 });
 
-test('WR-HEAD-02: the German Writing page opens in German: eyebrow, one <h1>, the intro', () => {
-  const html = page('de/writing');
+test('WR-HEAD-02: the German Publications page opens in German: eyebrow, one <h1>, the intro', () => {
+  const html = page('de/publications');
   assert.match(html, /<html lang="de"/);
   assert.deepEqual(head(html), {
-    eyebrow: ['Veröffentlichungen'],
-    h1: ['Texte'],
+    eyebrow: ['Paper und Berichte'],
+    h1: ['Publikationen'],
     intro: [
       'Paper über Session-Typen und über Werkzeuge, die Code gegen seine Spezifikation prüfen, die neuesten zuerst. Jeder Eintrag führt dorthin, wo der Text liegt.',
     ],
@@ -333,33 +333,69 @@ for (const [id, lang, eyebrow, h1, intro] of [
   [
     'WR-HEAD-01',
     'en',
-    'Published work',
-    'Writing',
+    'Papers and reports',
+    'Publications',
     'Papers on session types, and on tools that check code against its specification, newest first. Each one links to where the text lives.',
   ],
   [
     'WR-HEAD-03',
     'pt',
+    'Artigos e relatórios',
     'Publicações',
-    'Textos',
     'Artigos sobre tipos de sessão e sobre ferramentas que verificam o código face à sua especificação, os mais recentes primeiro. Cada um leva ao sítio onde o texto está.',
   ],
 ]) {
-  test(`${id}: the ${lang} Writing page opens with its eyebrow, one <h1> and the intro`, () => {
-    assert.deepEqual(head(page(`${lang}/writing`)), { eyebrow: [eyebrow], h1: [h1], intro: [intro] });
+  test(`${id}: the ${lang} Publications page opens with its eyebrow, one <h1> and the intro`, () => {
+    assert.deepEqual(head(page(`${lang}/publications`)), { eyebrow: [eyebrow], h1: [h1], intro: [intro] });
   });
 }
 
-test('WR-PAGE-10 (D20 in software.md): the Writing page downloads only its own text', () => {
+test('WR-PAGE-10 (D20 in software.md): the Publications page downloads only its own text', () => {
   // Its own text is there, so the files read are the ones that hold page text (ASCII sentences).
   const own = 'Papers on session types, and on tools that check code against its specification, newest first.';
-  assert.notDeepEqual(holding('en/writing', own), []);
+  assert.notDeepEqual(holding('en/publications', own), []);
   assert.deepEqual(
     {
-      home: holding('en/writing', 'I build software, and prove its protocols hold.'),
-      software: holding('en/writing', 'A monitor that holds a coding agent to its TDD protocol'),
+      home: holding('en/publications', 'I build software, and prove its protocols hold.'),
+      software: holding('en/publications', 'A monitor that holds a coding agent to its TDD protocol'),
       fromHome: holding('en/home', own),
     },
     { home: [], software: [], fromHome: [] },
+  );
+});
+
+// The rename (PUB-nn in docs/examples/publications.md, 2026-12-07).
+const builtPages = () =>
+  readdirSync(browser, { recursive: true })
+    .filter((file) => file.endsWith('index.html'))
+    .map((file) => file.replace(/\/?index\.html$/, ''));
+
+test('PUB-01: no Writing page is built any more, in any language', () => {
+  assert.deepEqual(
+    LANGS.filter((lang) => existsSync(join(browser, lang, 'writing', 'index.html'))),
+    [],
+  );
+});
+
+test('PUB-05: the sitemap lists /l/publications and no /writing', () => {
+  const urls = [...readFileSync(join(browser, 'sitemap.xml'), 'utf8').matchAll(/<loc>([^<]*)<\/loc>/g)].map(
+    ([, url]) => url,
+  );
+  assert.deepEqual(
+    urls.filter((url) => /\/(writing|publications)$/.test(url)),
+    LANGS.map((lang) => `https://zuacaldeira.com/${lang}/publications`),
+  );
+});
+
+test("PUB-06: the Research page's earlier papers lead to Publications, in each language", () => {
+  for (const lang of LANGS) {
+    assert.ok(page(`${lang}/research`).includes(`href="/${lang}/publications"`), `${lang}/research`);
+  }
+});
+
+test('PUB-P-01: no built page links to the old /l/writing', () => {
+  assert.deepEqual(
+    builtPages().filter((route) => /href="\/(en|de|pt)\/writing\b/.test(page(route))),
+    [],
   );
 });
