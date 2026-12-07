@@ -22,9 +22,9 @@ describe('ZcSidenavMenuItems', () => {
     expect(component).toBeTruthy();
   });
 
-  it('should have 5 translated nav items', () => {
+  it('BLOG-PAGE-03: should have 6 translated nav items, Contact last', () => {
     const items = component.navItems();
-    expect(items).toHaveLength(5);
+    expect(items).toHaveLength(6);
   });
 
   it('SHELL-04: links to the pages in Portuguese on a Portuguese page, /pt/about', async () => {

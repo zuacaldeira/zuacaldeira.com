@@ -14,11 +14,13 @@ import {
 })
 export class ContentService {
   readonly navItems: readonly NavItem[] = [
-    // SHELL-11: Software, Research, Publications, About; Home and Running are not in the menu (D13 in
+    // SHELL-11: Software, Research, Publications, Blog, About; Home and Running are not in the menu (D13 in
     // software.md). Contact is the desktop bar's button and the phone menu's last link (D16 in publications.md).
     { label: 'Software', page: 'software', icon: 'code' },
     { label: 'Research', page: 'research', icon: 'science' },
-    { label: 'Publications', page: 'publications', icon: 'article' },
+    { label: 'Publications', page: 'publications', icon: 'library_books' },
+    // BLOG-PAGE-03: the fifth page, between Publications and About (docs/examples/blog.md).
+    { label: 'Blog', page: 'blog', icon: 'edit_note' },
     { label: 'About', page: 'about', icon: 'person' },
     // Work and Pädagogik are hidden until their content is fine-tuned; see app.routes.ts.
     { label: 'Contact', page: 'contact', icon: 'mail' },

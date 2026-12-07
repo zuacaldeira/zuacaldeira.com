@@ -21,6 +21,7 @@ export const SITE_PAGES: readonly string[] = [
   'software',
   'research',
   'publications',
+  'blog',
   'running',
   'contact',
 ];
@@ -73,6 +74,7 @@ export interface Translations {
     software: string;
     research: string;
     publications: string;
+    blog: string;
     work: string;
     paedagogik: string;
     running: string;

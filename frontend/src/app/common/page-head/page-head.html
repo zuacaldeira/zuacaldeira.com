@@ -1,7 +1,10 @@
 <section class="page-head">
   <div class="page-head__in">
-    <p class="page-head__eyebrow">{{ head().eyebrow }}</p>
-    <h1 class="page-head__title">{{ head().heading }}</h1>
-    <p class="page-head__intro">{{ head().intro }}</p>
+    <div class="page-head__text">
+      <p class="page-head__eyebrow">{{ head().eyebrow }}</p>
+      <h1 class="page-head__title">{{ head().heading }}</h1>
+      <p class="page-head__intro">{{ head().intro }}</p>
+    </div>
+    <ng-content />
   </div>
 </section>

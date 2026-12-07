@@ -8,6 +8,7 @@ export const en: Translations = {
     software: 'software',
     research: 'research',
     publications: 'publications',
+    blog: 'blog',
     work: 'Work',
     paedagogik: 'Pädagogik',
     running: 'Running',
