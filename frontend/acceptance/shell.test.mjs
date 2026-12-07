@@ -12,7 +12,7 @@ const page = (route) => readFileSync(join(browser, route, 'index.html'), 'utf8')
 // Every built page with its language; `/` and the 404 page are English (D1 in home.md, SHELL-09).
 const PAGES = [
   ...['en', 'de', 'pt'].flatMap((lang) =>
-    ['home', 'about', 'software', 'research', 'publications', 'running', 'contact'].map((name) => [
+    ['home', 'about', 'software', 'research', 'publications', 'blog', 'running', 'contact'].map((name) => [
       `${lang}/${name}`,
       lang,
     ]),
@@ -341,9 +341,9 @@ test("SHELL-07: on every built page the footer invites a talk, in the page's lan
 
 // D45: the mock-ups' words; English and Portuguese in lower case, German with its nouns' capitals.
 const MENU_WORDS = {
-  en: ['software', 'research', 'publications', 'about'],
-  de: ['Software', 'Forschung', 'Publikationen', 'Über mich'],
-  pt: ['software', 'investigação', 'publicações', 'sobre'],
+  en: ['software', 'research', 'publications', 'blog', 'about'],
+  de: ['Software', 'Forschung', 'Publikationen', 'Blog', 'Über mich'],
+  pt: ['software', 'investigação', 'publicações', 'blog', 'sobre'],
 };
 
 test("SHELL-16 (D45): every page's menu reads its language's words, as the mock-ups write them", () => {

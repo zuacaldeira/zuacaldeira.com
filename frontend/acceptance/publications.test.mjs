@@ -54,18 +54,18 @@ const TITLES = [
 // software.md). The home page is no menu item, so nothing in it is current there. Its words since
 // 2026-11-20 are the mock-ups' (D45 in shell.md): en and pt in lower case.
 const MENU = {
-  en: ['software', 'research', 'publications', 'about'],
-  de: ['Software', 'Forschung', 'Publikationen', 'Über mich'],
-  pt: ['software', 'investigação', 'publicações', 'sobre'],
+  en: ['software', 'research', 'publications', 'blog', 'about'],
+  de: ['Software', 'Forschung', 'Publikationen', 'Blog', 'Über mich'],
+  pt: ['software', 'investigação', 'publicações', 'blog', 'sobre'],
 };
 
-test('WR-PAGE-06 (SHELL-11, D45): the menu reads software, research, publications, about, in each language', () => {
+test('WR-PAGE-06 (SHELL-11, D45): the menu reads software, research, publications, blog, about, in each language', () => {
   assert.deepEqual(
     Object.fromEntries(LANGS.map((lang) => [lang, menu(page(`${lang}/home`))])),
     Object.fromEntries(
       LANGS.map((lang) => [
         lang,
-        ['software', 'research', 'publications', 'about'].map((p, i) => `${MENU[lang][i]} → /${lang}/${p}`),
+        ['software', 'research', 'publications', 'blog', 'about'].map((p, i) => `${MENU[lang][i]} → /${lang}/${p}`),
       ]),
     ),
   );
@@ -324,7 +324,7 @@ test('WR-HEAD-02: the German Publications page opens in German: eyebrow, one <h1
     eyebrow: ['Paper und Berichte'],
     h1: ['Publikationen'],
     intro: [
-      'Paper über Session-Typen und über Werkzeuge, die Code gegen seine Spezifikation prüfen, die neuesten zuerst. Jeder Eintrag führt dorthin, wo der Text liegt.',
+      'Paper über Session-Typen und über Werkzeuge, die Code gegen seine Spezifikation prüfen, die neuesten zuerst. Jeder Eintrag führt dorthin, wo der Text liegt. Kürzere Notizen stehen im Blog.',
     ],
   });
 });
@@ -335,14 +335,14 @@ for (const [id, lang, eyebrow, h1, intro] of [
     'en',
     'Papers and reports',
     'Publications',
-    'Papers on session types, and on tools that check code against its specification, newest first. Each one links to where the text lives.',
+    'Papers on session types, and on tools that check code against its specification, newest first. Each one links to where the text lives. Shorter notes are on the blog.',
   ],
   [
     'WR-HEAD-03',
     'pt',
     'Artigos e relatórios',
     'Publicações',
-    'Artigos sobre tipos de sessão e sobre ferramentas que verificam o código face à sua especificação, os mais recentes primeiro. Cada um leva ao sítio onde o texto está.',
+    'Artigos sobre tipos de sessão e sobre ferramentas que verificam o código face à sua especificação, os mais recentes primeiro. Cada um leva ao sítio onde o texto está. As notas mais curtas estão no blog.',
   ],
 ]) {
   test(`${id}: the ${lang} Publications page opens with its eyebrow, one <h1> and the intro`, () => {
@@ -398,4 +398,15 @@ test('PUB-P-01: no built page links to the old /l/writing', () => {
     builtPages().filter((route) => /href="\/(en|de|pt)\/writing\b/.test(page(route))),
     [],
   );
+});
+
+test('BLOG-PUB-01: the Publications intro ends by pointing to the blog, in each language', () => {
+  const ENDS = {
+    en: 'Shorter notes are on the blog.',
+    de: 'Kürzere Notizen stehen im Blog.',
+    pt: 'As notas mais curtas estão no blog.',
+  };
+  for (const lang of LANGS) {
+    assert.ok(head(page(`${lang}/publications`)).intro[0]?.endsWith(ENDS[lang]), lang);
+  }
 });

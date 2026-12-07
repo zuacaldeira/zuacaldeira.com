@@ -35,43 +35,43 @@ option A, screenshots beside it. Not in this file: header, language links and fo
 
 | ID | In plain words | Given | When | Then | Covered |
 |----|----------------|-------|------|------|---------|
-| BLOG-PAGE-01 | The Blog page exists in all three languages. | the blog content in en, de and pt | the site is built | `/en/blog/index.html`, `/de/…`, `/pt/…` with `<html lang>` en, de, pt; alternates for en, de, pt and `x-default` to `https://zuacaldeira.com/{l}/blog` | |
-| BLOG-PAGE-02 | The browser tab names the page. | the built pages | `<title>` is read | "Alexandre Zua Caldeira — Blog" in every language | |
-| BLOG-PAGE-03 | The menu has five pages, Blog fourth, in the reader's language. | the built `/de/home` | the main navigation is read | Software, Forschung, Publikationen, Blog, Über mich, to `/de/{software,research,publications,blog,about}`; en software, research, publications, blog, about; pt software, investigação, publicações, blog, sobre | |
-| BLOG-PAGE-04 | The header marks Blog as the page you are on. | the built `/pt/blog` | the main navigation is read | its blog link carries `aria-current="page"`, no other link does | |
-| BLOG-PAGE-05 | The sitemap lists the Blog page. | the built site | `sitemap.xml` is read | 24 URLs, `/{en,de,pt}/blog` among them, each a built page | |
-| BLOG-PAGE-06 | In the web server, the page opens straight away. | the web image's nginx | `/de/blog`, `/de/blog/` | `200` with no redirect; with the slash one `301` to `/de/blog` | |
-| BLOG-PAGE-07 | The page downloads only its own text. | the built `/en/blog` | the files it loads at once are read | its own intro among them; not the Publications intro, not the home hero's sentence | |
-| BLOG-PAGE-08 | A missing German text stops the build. | no `blog/head` for de | the snapshot is taken | it fails naming page `blog`, section `head`, language `de` | |
-| BLOG-PAGE-P-01 | A menu in another order, or without Blog, is refused. | the built `/de/home` | Blog stands before Publikationen, or is missing | BLOG-PAGE-03 goes red | |
+| BLOG-PAGE-01 | The Blog page exists in all three languages. | the blog content in en, de and pt | the site is built | `/en/blog/index.html`, `/de/…`, `/pt/…` with `<html lang>` en, de, pt; alternates for en, de, pt and `x-default` to `https://zuacaldeira.com/{l}/blog` | yes (build, unit, 2026-12-07) |
+| BLOG-PAGE-02 | The browser tab names the page. | the built pages | `<title>` is read | "Alexandre Zua Caldeira — Blog" in every language | yes (build, unit, 2026-12-07) |
+| BLOG-PAGE-03 | The menu has five pages, Blog fourth, in the reader's language. | the built `/de/home` | the main navigation is read | Software, Forschung, Publikationen, Blog, Über mich, to `/de/{software,research,publications,blog,about}`; en software, research, publications, blog, about; pt software, investigação, publicações, blog, sobre | yes (build, unit (desktop and phone menus), 2026-12-07) |
+| BLOG-PAGE-04 | The header marks Blog as the page you are on. | the built `/pt/blog` | the main navigation is read | its blog link carries `aria-current="page"`, no other link does | yes (build, 2026-12-07) |
+| BLOG-PAGE-05 | The sitemap lists the Blog page. | the built site | `sitemap.xml` is read | 24 URLs, `/{en,de,pt}/blog` among them, each a built page | yes (build, nginx, 2026-12-07) |
+| BLOG-PAGE-06 | In the web server, the page opens straight away. | the web image's nginx | `/de/blog`, `/de/blog/` | `200` with no redirect; with the slash one `301` to `/de/blog` | yes (nginx, 2026-12-07) |
+| BLOG-PAGE-07 | The page downloads only its own text. | the built `/en/blog` | the files it loads at once are read | its own intro among them; not the Publications intro, not the home hero's sentence | yes (build, unit, 2026-12-07) |
+| BLOG-PAGE-08 | A missing German text stops the build. | no `blog/head` for de | the snapshot is taken | it fails naming page `blog`, section `head`, language `de` | yes (the snapshot script, 2026-12-07) |
+| BLOG-PAGE-P-01 | A menu in another order, or without Blog, is refused. | the built `/de/home` | Blog stands before Publikationen, or is missing | BLOG-PAGE-03 goes red | yes (break in the build: Blog taken out of /de/home, 2026-12-07) |
 
 ## 2. Head
 
 | ID | In plain words | Given | When | Then | Covered |
 |----|----------------|-------|------|------|---------|
-| BLOG-HEAD-01 | The page opens with its name and what it holds. | the built `/en/blog` | the head is read | eyebrow "Notes, about once a week", one `<h1>` "Blog", the intro "What I am learning, and what the lab is trying out. Shorter and less finished than the papers, which are under Publications." | |
-| BLOG-HEAD-02 | The German page reads in German. | `/de/blog` | the head is read | "Notizen, etwa einmal pro Woche", "Blog", the de intro of the copy table | |
-| BLOG-HEAD-03 | The Portuguese page reads in Portuguese. | `/pt/blog` | the head is read | "Notas, mais ou menos uma por semana", "Blog", the pt intro | |
-| BLOG-HEAD-04 | A fresh database gives the head and the empty state in every language, none empty. | an empty MySQL with Flyway and the `seed` profile | `GET /api/content/blog/{head,empty}?lang=l` | 200 with the copy table's words, each field non-empty | |
-| BLOG-HEAD-P-01 | English on the German page is refused. | `/de/blog` | the English intro is put in | BLOG-HEAD-02 goes red | |
+| BLOG-HEAD-01 | The page opens with its name and what it holds. | the built `/en/blog` | the head is read | eyebrow "Notes, about once a week", one `<h1>` "Blog", the intro "What I am learning, and what the lab is trying out. Shorter and less finished than the papers, which are under Publications." | yes (build, 2026-12-07) |
+| BLOG-HEAD-02 | The German page reads in German. | `/de/blog` | the head is read | "Notizen, etwa einmal pro Woche", "Blog", the de intro of the copy table | yes (build, unit, 2026-12-07) |
+| BLOG-HEAD-03 | The Portuguese page reads in Portuguese. | `/pt/blog` | the head is read | "Notas, mais ou menos uma por semana", "Blog", the pt intro | yes (build, 2026-12-07) |
+| BLOG-HEAD-04 | A fresh database gives the head and the empty state in every language, none empty. | an empty MySQL with Flyway and the `seed` profile | `GET /api/content/blog/{head,empty}?lang=l` | 200 with the copy table's words, each field non-empty | yes (backend, Testcontainers, 2026-12-07) |
+| BLOG-HEAD-P-01 | English on the German page is refused. | `/de/blog` | the English intro is put in | BLOG-HEAD-02 goes red | yes (break in the build: the English intro on /de/blog, 2026-12-07) |
 
 ## 3. The empty state (no posts yet)
 
 | ID | In plain words | Given | When | Then | Covered |
 |----|----------------|-------|------|------|---------|
-| BLOG-EMPTY-01 | With no posts, the page says so, kindly, in its language. | no posts | `/en/blog` is read | a card after the head: `<h2>` "No posts yet", "The first one is on its way. After that, about one a week: what I am learning, and what the lab is trying out.", "Weekly, from December 2026"; de "Noch keine Beiträge", pt "Ainda não há posts"; no list of posts on the page | |
-| BLOG-EMPTY-02 | The card leads to the papers and to LinkedIn. | the same | its links are read | "Read the papers" → `/l/publications`, same tab; "Follow on LinkedIn" → `https://linkedin.com/in/zuacaldeira`, `target="_blank"`, `rel="noopener noreferrer"`, a hidden "(opens in a new tab)" in the page's language, the `↗` `aria-hidden` | |
-| BLOG-EMPTY-03 | The untiled panel is a picture, not content. | the same | the head's panel is read | one "next" tile and five ghost tiles, the whole drawing `aria-hidden="true"`; the legend "One tile per post" (de "Eine Kachel pro Beitrag", pt "Um azulejo por post") | |
-| BLOG-PUB-01 | Publications points to the blog. | `/l/publications` | its intro is read | it ends "Shorter notes are on the blog." (de "Kürzere Notizen stehen im Blog.", pt "As notas mais curtas estão no blog.") | |
+| BLOG-EMPTY-01 | With no posts, the page says so, kindly, in its language. | no posts | `/en/blog` is read | a card after the head: `<h2>` "No posts yet", "The first one is on its way. After that, about one a week: what I am learning, and what the lab is trying out.", "Weekly, from December 2026"; de "Noch keine Beiträge", pt "Ainda não há posts"; no list of posts on the page | yes (build, unit, 2026-12-07) |
+| BLOG-EMPTY-02 | The card leads to the papers and to LinkedIn. | the same | its links are read | "Read the papers" → `/l/publications`, same tab; "Follow on LinkedIn" → `https://linkedin.com/in/zuacaldeira`, `target="_blank"`, `rel="noopener noreferrer"`, a hidden "(opens in a new tab)" in the page's language, the `↗` `aria-hidden` | yes (build, unit, 2026-12-07) |
+| BLOG-EMPTY-03 | The untiled panel is a picture, not content. | the same | the head's panel is read | one "next" tile and five ghost tiles, the whole drawing `aria-hidden="true"`; the legend "One tile per post" (de "Eine Kachel pro Beitrag", pt "Um azulejo por post") | yes (build, unit, 2026-12-07) |
+| BLOG-PUB-01 | Publications points to the blog. | `/l/publications` | its intro is read | it ends "Shorter notes are on the blog." (de "Kürzere Notizen stehen im Blog.", pt "As notas mais curtas estão no blog.") | yes (build, backend, 2026-12-07) |
 
 ## In the browser (`npm run acceptance:browser`)
 
 | ID | In plain words | Given | When | Then | Covered |
 |----|----------------|-------|------|------|---------|
-| BLOG-SHELL-01 | On a tablet held upright, the menu is the phone's. | `/de/blog` at 768 × 1024 | the header is read | the menu button shows, the desktop bar's links do not (blog-spec "The desktop header with five items", option 1) | |
-| BLOG-SHELL-02 | From 840 px the desktop bar holds all five pages in one row inside the column. | `/de/blog` at 840, 980, 1024, 1100 | the bar is measured | every control in one row, none overlapping, the bar's right edge at the column's | |
-| BLOG-PAGE-09 | The page fits a phone, every link easy to tap. | 390 px, en, de, pt | measured | no horizontal scroll; every link in `<main>` at least 44 px tall | |
-| BLOG-EMPTY-04 | The card's text reads in light and dark. | `/en/blog`, `/de/blog` at 1280 | measured | 4.5:1 or more | |
+| BLOG-SHELL-01 | On a tablet held upright, the menu is the phone's. | `/de/blog` at 768 × 1024 | the header is read | the menu button shows, the desktop bar's links do not (blog-spec "The desktop header with five items", option 1) | yes (browser, unit, 2026-12-07) |
+| BLOG-SHELL-02 | From 840 px the desktop bar holds all five pages in one row inside the column. | `/de/blog` at 840, 980, 1024, 1100 | the bar is measured | every control in one row, none overlapping, the bar's right edge at the column's | yes (browser, 2026-12-07) |
+| BLOG-PAGE-09 | The page fits a phone, every link easy to tap. | 390 px, en, de, pt | measured | no horizontal scroll; every link in `<main>` at least 44 px tall | yes (browser, 2026-12-07) |
+| BLOG-EMPTY-04 | The card's text reads in light and dark. | `/en/blog`, `/de/blog` at 1280 | measured | 4.5:1 or more | yes (browser, light and dark, 2026-12-07) |
 
 The shell's cases that measured the desktop bar at 768 (SHELL-14's 768 row, SHELL-15b, LOGO-04) move
 to 840, the first width that keeps the desktop bar; their 768 now shows the phone bar.
@@ -138,3 +138,18 @@ The page is read-only: no repeat, stale-token or race rows.
   shell cases.
 - **Protocol rows:** BLOG-PAGE-P-01, BLOG-HEAD-P-01, each shown red by a break in a copy of the
   built page, then restored.
+
+**Done 2026-12-07.** Red first, each for its own reason: the acceptance file on `next`'s build (11 of
+11: no `/l/blog`, four menu items, 21 URLs); `BlogSeedIntegrationTest` 6 of 6 (404) and the
+Publications intro 3 of 8; the snapshot script's two BLOG-PAGE-08 tests; the unit specs on a stub
+(the page, the five menu items, `ZcPage`'s `TabletPortrait`). The protocol rows were shown red by a
+break in a copy of the built page, then restored. Results: unit 48 files green; scripts 37;
+`acceptance` and `acceptance:nginx` 174; backend `BlogSeedIntegrationTest` 6,
+`PublicationsSeedIntegrationTest` 8; the whole browser suite 233 (the shell's 768 rows moved to
+840: SHELL-14, SHELL-15b, LOGO-04). Built pages beside the mock-up in
+`docs/mockups/blog/built/` (en 1280 light and dark, en 390, de 768 with the phone bar, de 840 with
+five pages in the bar).
+
+Departures from the mock-up, taken by the session (Zua may change): the Blog intro is plain text, not
+the mock-up's inline link to Publications (the shared head carries no links; the empty card's
+"Read the papers" leads there); the panel's tiles are not links yet (no posts).

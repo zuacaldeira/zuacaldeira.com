@@ -58,7 +58,7 @@ after(async () => {
   server.close();
 });
 
-const HEIGHT = { 390: 844, 768: 1024, 1280: 900, 1440: 900 };
+const HEIGHT = { 390: 844, 768: 1024, 840: 1024, 1280: 900, 1440: 900 };
 
 // Opens a page at a width (light), waits for Angular, the fonts and every transition, runs `read`.
 const atWidth = async ({ route, width, dark = false }, read, arg) => {
@@ -67,7 +67,8 @@ const atWidth = async ({ route, width, dark = false }, read, arg) => {
     await context.addInitScript((v) => localStorage.setItem('zc-theme', v), dark ? 'dark' : 'light');
     const page = await context.newPage();
     await page.goto(`${origin}${route}`, { waitUntil: 'networkidle' });
-    await page.waitForSelector(width < 600 ? 'app-zc-nav-mobile header' : 'app-zc-nav-desktop header');
+    // Phones and portrait tablets (under 840 px upright) get the phone bar (BLOG-SHELL-01).
+    await page.waitForSelector('app-zc-nav-mobile header, app-zc-nav-desktop header');
     await page.evaluate(() => document.fonts.ready);
     await page.evaluate(() => Promise.all(document.getAnimations().map((a) => a.finished)));
     return await page.evaluate(read, arg);
@@ -78,7 +79,7 @@ const atWidth = async ({ route, width, dark = false }, read, arg) => {
 
 // home-spec.md: the column's left edge, 16 px at 390 (the Handset gutter), 24 at 768, 64 at
 // 1280, 144 at 1440; its right edge the width less the same.
-const EDGE = { 390: 16, 768: 24, 1280: 64, 1440: 144 };
+const EDGE = { 390: 16, 768: 24, 840: 24, 980: 24, 1024: 24, 1100: 24, 1280: 64, 1440: 144 };
 
 // In the page: the left edges of the logo, the <h1> and the footer's content; the right edges of
 // the bar's last control and of the footer's content.
@@ -156,11 +157,34 @@ const READ_ROW = () => {
   };
 };
 
-test('SHELL-15b: at 768 in German, the bar holds every control in one row, none overlapping', async () => {
-  assert.deepEqual(await atWidth({ route: '/de/software', width: 768 }, READ_ROW), {
-    offRow: [],
-    overlapping: [],
-    outside: [],
+// SHELL-15b moved from 768 to 840 with the Blog: 840 is the narrowest width that keeps the desktop
+// bar upright (BLOG-SHELL-01); BLOG-SHELL-02 measures the five pages at the widths around 980 and 1100.
+for (const [id, route, width] of [
+  ['SHELL-15b', '/de/software', 840],
+  ['BLOG-SHELL-02', '/de/blog', 840],
+  ['BLOG-SHELL-02', '/de/blog', 980],
+  ['BLOG-SHELL-02', '/de/blog', 1024],
+  ['BLOG-SHELL-02', '/de/blog', 1100],
+]) {
+  test(`${id}: at ${width} in German, the bar holds every control in one row, none overlapping, inside the column`, async () => {
+    const row = await atWidth({ route, width }, READ_ROW);
+    const { right } = await atWidth({ route, width }, READ_EDGES);
+    assert.deepEqual(
+      { ...row, barEnd: right.bar },
+      { offRow: [], overlapping: [], outside: [], sideways: false, barEnd: width - EDGE[width] },
+    );
+  });
+}
+
+test('BLOG-SHELL-01: on a tablet held upright, 768 × 1024, the menu is the phone menu', async () => {
+  const shown = () => ({
+    phone: !!document.querySelector('app-zc-nav-mobile header'),
+    desktop: !!document.querySelector('app-zc-nav-desktop header'),
+    sideways: document.documentElement.scrollWidth > window.innerWidth,
+  });
+  assert.deepEqual(await atWidth({ route: '/de/blog', width: 768 }, shown), {
+    phone: true,
+    desktop: false,
     sideways: false,
   });
 });
@@ -173,15 +197,15 @@ const READ_TRANSFORMS = () =>
   );
 
 for (const [lang, words] of [
-  ['en', ['software', 'research', 'publications', 'about']],
-  ['de', ['Software', 'Forschung', 'Publikationen', 'Über mich']],
-  ['pt', ['software', 'investigação', 'publicações', 'sobre']],
+  ['en', ['software', 'research', 'publications', 'blog', 'about']],
+  ['de', ['Software', 'Forschung', 'Publikationen', 'Blog', 'Über mich']],
+  ['pt', ['software', 'investigação', 'publicações', 'blog', 'sobre']],
 ]) {
   for (const width of [1280, 390]) {
     test(`SHELL-16 (D45, D46): at ${width} in ${lang}, the menu's words are its text, with no text-transform`, async () => {
       const read = await atWidth({ route: `/${lang}/software`, width }, READ_TRANSFORMS);
       assert.deepEqual(
-        read.slice(0, 4),
+        read.slice(0, 5),
         words.map((w) => `${w}: none`),
       );
     });
@@ -329,7 +353,7 @@ for (const lang of ['en', 'de', 'pt']) {
 }
 
 for (const route of ['/en/software', '/de/publications', '/pt/research']) {
-  for (const width of [390, 768, 1280, 1440]) {
+  for (const width of [390, 840, 1280, 1440]) {
     test(`SHELL-14 (D48): at ${width} on ${route}, header, heading and footer share the column's edges`, async () => {
       const e = EDGE[width];
       assert.deepEqual(await atWidth({ route, width }, READ_EDGES), {

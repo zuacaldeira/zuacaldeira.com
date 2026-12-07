@@ -83,7 +83,7 @@ const N = new Set(
 
 const ROUTES = [
   ...['en', 'de', 'pt'].flatMap((lang) =>
-    ['home', 'about', 'software', 'research', 'publications', 'running', 'contact'].map(
+    ['home', 'about', 'software', 'research', 'publications', 'blog', 'running', 'contact'].map(
       (name) => `/${lang}/${name}`,
     ),
   ),

@@ -94,6 +94,8 @@
 .blog-empty__text {
   margin: 0;
   max-width: 52ch;
+  font-size: 1.0625rem;
+  line-height: 1.6;
   color: var(--zc-text-body);
 }
 
@@ -122,6 +124,7 @@
   border: 1px solid var(--zc-azul);
   border-radius: 2px;
   color: var(--zc-azul);
+  font-size: 1rem;
   font-weight: 500;
   text-decoration: none;
   transition: background var(--zc-transition-fast);
@@ -137,6 +140,7 @@
   align-items: center;
   gap: 0.35em;
   min-height: 44px;
+  font-size: 1rem;
   font-weight: 500;
   text-underline-offset: 3px;
 }

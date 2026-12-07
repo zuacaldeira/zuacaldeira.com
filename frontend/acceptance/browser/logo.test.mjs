@@ -229,11 +229,11 @@ for (const width of [390, 1280]) {
   });
 }
 
-test('LOGO-04: the desktop bar shows the mark alone at 768 px, the mark and the name at 1280 px', async () => {
-  const at768 = await withPage({ width: 768, height: 1024 }, shown);
+test('LOGO-04: the desktop bar shows the mark alone at 840 px (768 upright is the phone bar since the Blog, BLOG-SHELL-01), the mark and the name at 1280 px', async () => {
+  const at840 = await withPage({ width: 840, height: 1024 }, shown);
   const at1280 = await withPage({ width: 1280 }, shown);
   assert.deepEqual(
-    { at768, at1280 },
-    { at768: { mark: true, name: false }, at1280: { mark: true, name: true } },
+    { at840, at1280 },
+    { at840: { mark: true, name: false }, at1280: { mark: true, name: true } },
   );
 });
