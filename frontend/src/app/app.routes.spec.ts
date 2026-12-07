@@ -18,7 +18,7 @@ describe('App Routes', () => {
     it.each(['en', 'de', 'pt'])('should give %s its own route tree', (lang) => {
       const tree = routes.find((r) => r.path === lang);
       const paths = tree?.children?.map((r) => r.path);
-      expect(paths).toEqual(['home', 'about', 'software', 'research', 'publications', 'running', 'contact']);
+      expect(paths).toEqual(['home', 'about', 'software', 'research', 'publications', 'blog', 'running', 'contact']);
     });
 
     it('SHELL-09: should have the pages the language links know, SITE_PAGES', () => {
@@ -48,6 +48,7 @@ describe('App Routes', () => {
       ['software', 'Software'],
       ['research', 'Research'],
       ['publications', 'Publications'],
+      ['blog', 'Blog'],
       ['running', 'Running'],
       ['contact', 'Contact'],
     ])('%s should resolve to %s component', async (path, componentName) => {
@@ -106,6 +107,13 @@ describe('App Routes', () => {
       expect(TestBed.inject(DOCUMENT).documentElement.lang).toBe('de');
     });
 
+    it('BLOG-PAGE-01: should show /de/blog as the Blog page, in German', async () => {
+      TestBed.inject(I18nService).setLanguage('en');
+      const harness = await RouterTestingHarness.create('/de/blog');
+      expect(harness.routeNativeElement?.tagName).toBe('APP-BLOG');
+      expect(TestBed.inject(DOCUMENT).documentElement.lang).toBe('de');
+    });
+
     it.each(['de', 'pt'])('HOME-PAGE-01: should set the language from the /%s prefix', async (lang) => {
       TestBed.inject(I18nService).setLanguage('en');
       await RouterTestingHarness.create(`/${lang}/home`);
@@ -125,6 +133,7 @@ describe('App Routes', () => {
     it.each([
       ['/de/software', 'h1', 'heading de'],
       ['/de/publications', 'h1', 'publications heading de'],
+      ['/de/blog', 'h1', 'blog heading de'],
       ['/pt/home', 'h1', 'headline pt'],
       ['/', 'h1', 'headline en'],
     ])('SW-PAGE-14: %s brings its own text with its route', async (url, selector, text) => {
