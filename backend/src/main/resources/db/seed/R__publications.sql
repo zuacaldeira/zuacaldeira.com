@@ -8,15 +8,15 @@ INSERT INTO content_section (page, section, lang, body) VALUES
     ('publications', 'head', 'en', JSON_OBJECT(
         'eyebrow', 'Papers and reports',
         'heading', 'Publications',
-        'intro', 'Papers on session types, and on tools that check code against its specification, newest first. Each one links to where the text lives.')),
+        'intro', 'Papers on session types, and on tools that check code against its specification, newest first. Each one links to where the text lives. Shorter notes are on the blog.')),
     ('publications', 'head', 'de', JSON_OBJECT(
         'eyebrow', 'Paper und Berichte',
         'heading', 'Publikationen',
-        'intro', 'Paper über Session-Typen und über Werkzeuge, die Code gegen seine Spezifikation prüfen, die neuesten zuerst. Jeder Eintrag führt dorthin, wo der Text liegt.')),
+        'intro', 'Paper über Session-Typen und über Werkzeuge, die Code gegen seine Spezifikation prüfen, die neuesten zuerst. Jeder Eintrag führt dorthin, wo der Text liegt. Kürzere Notizen stehen im Blog.')),
     ('publications', 'head', 'pt', JSON_OBJECT(
         'eyebrow', 'Artigos e relatórios',
         'heading', 'Publicações',
-        'intro', 'Artigos sobre tipos de sessão e sobre ferramentas que verificam o código face à sua especificação, os mais recentes primeiro. Cada um leva ao sítio onde o texto está.'));
+        'intro', 'Artigos sobre tipos de sessão e sobre ferramentas que verificam o código face à sua especificação, os mais recentes primeiro. Cada um leva ao sítio onde o texto está. As notas mais curtas estão no blog.'));
 
 -- The four texts, newest first (D3), written once: titles, authors, venues, years and targets are the
 -- same in every language; only the labels and the ICE note are translated (D11, D15). A user

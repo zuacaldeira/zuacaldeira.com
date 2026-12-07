@@ -4,9 +4,10 @@
   align-items: center;
 }
 
-/* Below 980 px the words stand 12 px apart (16 px in the mock-up, SHELL-15b): with "publications"
-   (PUB-03, 2026-12-07) 16 px put the bar 6 px past the column at 768 px (SHELL-14, D48). */
-@media (max-width: 979.98px) {
+/* Below 1100 px the words stand 12 px apart (16 px in the shell's mock-up, SHELL-15b): with five
+   pages, Publikationen and Blog among them, 12 px is what holds the bar in its column in German
+   (PUB-03, BLOG-SHELL-02; blog-spec.md, "The desktop header with five items"). */
+@media (max-width: 1099.98px) {
   .desktop-menu-items {
     gap: var(--zc-space-3);
   }

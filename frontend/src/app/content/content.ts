@@ -247,11 +247,29 @@ export interface AboutContent {
   readonly route: Readonly<Record<Language, AboutRoute>>;
 }
 
+/** One language's empty Blog page, `blog/empty` (BLOG-EMPTY-01 to 03 in blog.md). */
+export interface BlogEmpty {
+  readonly heading: string;
+  readonly text: string;
+  readonly when: string;
+  readonly papers: string;
+  readonly follow: string;
+  readonly newTab: string;
+  readonly tiles: string;
+}
+
+/** The Blog page's text, `@page-content/blog` (docs/examples/blog.md); posts join in slice 2. */
+export interface BlogContent {
+  readonly head: Readonly<Record<Language, PageHead>>;
+  readonly empty: Readonly<Record<Language, BlogEmpty>>;
+}
+
 /** The content the build took from the API before prerendering (D25: scripts/fetch-content.mjs). */
 export interface ContentSnapshot {
   readonly home: HomeContent;
   readonly software: SoftwareContent;
   readonly publications: PublicationsContent;
+  readonly blog: BlogContent;
   readonly research: ResearchContent;
   readonly about: AboutContent;
   readonly shared: SharedContent;
@@ -264,6 +282,7 @@ export interface ContentSnapshot {
 export const HOME_CONTENT = new InjectionToken<HomeContent>('HOME_CONTENT');
 export const SOFTWARE_CONTENT = new InjectionToken<SoftwareContent>('SOFTWARE_CONTENT');
 export const PUBLICATIONS_CONTENT = new InjectionToken<PublicationsContent>('PUBLICATIONS_CONTENT');
+export const BLOG_CONTENT = new InjectionToken<BlogContent>('BLOG_CONTENT');
 export const RESEARCH_CONTENT = new InjectionToken<ResearchContent>('RESEARCH_CONTENT');
 export const ABOUT_CONTENT = new InjectionToken<AboutContent>('ABOUT_CONTENT');
 /** Text several pages read, provided by each route that needs it (D30). */

@@ -27,16 +27,16 @@ describe('ZcDesktopMenuItems', () => {
     expect(component).toBeTruthy();
   });
 
-  it('should have 4 translated nav items (contact is the toolbar button, not a text link)', () => {
+  it('BLOG-PAGE-03: should have 5 translated nav items (contact is the toolbar button, not a text link)', () => {
     const items = component.navItems();
-    expect(items).toHaveLength(4);
+    expect(items).toHaveLength(5);
     expect(items.map((i) => i.page)).not.toContain('contact');
   });
 
   it('SHELL-04: links to the pages in German on a German page, without contact', async () => {
     TestBed.inject(I18nService).setLanguage('de');
     await fixture.whenStable();
-    expect(hrefs()).toEqual(['/de/software', '/de/research', '/de/publications', '/de/about']);
+    expect(hrefs()).toEqual(['/de/software', '/de/research', '/de/publications', '/de/blog', '/de/about']);
   });
 
   it('SHELL-04: follows a change of language without a reload, /pt/about', async () => {
@@ -45,10 +45,10 @@ describe('ZcDesktopMenuItems', () => {
     await fixture.whenStable();
     i18n.setLanguage('pt');
     await fixture.whenStable();
-    expect(hrefs()).toEqual(['/pt/software', '/pt/research', '/pt/publications', '/pt/about']);
+    expect(hrefs()).toEqual(['/pt/software', '/pt/research', '/pt/publications', '/pt/blog', '/pt/about']);
   });
 
-  it('WR-PAGE-06 (SHELL-11): reads Software, Forschung, Publikationen, Über mich on a German page', async () => {
+  it('WR-PAGE-06 (SHELL-11): reads Software, Forschung, Publikationen, Blog, Über mich on a German page (BLOG-PAGE-03)', async () => {
     TestBed.inject(I18nService).setLanguage('de');
     await fixture.whenStable();
     const links = [...(fixture.nativeElement as HTMLElement).querySelectorAll('a')].map(
@@ -58,6 +58,7 @@ describe('ZcDesktopMenuItems', () => {
       'Software → /de/software',
       'Forschung → /de/research',
       'Publikationen → /de/publications',
+      'Blog → /de/blog',
       'Über mich → /de/about',
     ]);
   });

@@ -1,0 +1,34 @@
+<app-page-head [head]="head">
+  <div class="blog-panel">
+    <div class="post-tiles" aria-hidden="true">
+      @for (tile of tiles; track tile) {
+        <span class="post-tile" [class.post-tile--ghost]="!$first" [style]="'--i: ' + tile">
+          <svg viewBox="0 0 48 48" focusable="false">
+            <path class="post-tile__lz" d="M24 3 45 24 24 45 3 24z" />
+            @if ($first) {
+              <line class="post-tile__in" x1="24" y1="17" x2="24" y2="31" />
+              <line class="post-tile__in" x1="17" y1="24" x2="31" y2="24" />
+            }
+          </svg>
+        </span>
+      }
+    </div>
+    <p class="post-tiles__legend">{{ empty.tiles }}</p>
+  </div>
+</app-page-head>
+<section class="blog-empty">
+  <div class="blog-empty__in">
+    <div class="blog-empty__card">
+      <h2 class="blog-empty__heading">{{ empty.heading }}</h2>
+      <p class="blog-empty__text">{{ empty.text }}</p>
+      <p class="blog-empty__when">{{ empty.when }}</p>
+      <div class="blog-empty__acts">
+        <a class="blog-empty__papers" [href]="publications">{{ empty.papers }}</a>
+        <a class="blog-empty__follow" [href]="linkedin" target="_blank" rel="noopener noreferrer"
+          >{{ empty.follow }} <span class="blog-empty__out" aria-hidden="true">↗</span
+          ><span class="visually-hidden"> ({{ empty.newTab }})</span></a
+        >
+      </div>
+    </div>
+  </div>
+</section>

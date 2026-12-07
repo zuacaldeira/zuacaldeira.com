@@ -24,6 +24,7 @@ const pages: Routes = [
     path: 'publications',
     loadChildren: () => import('./pages/publications/publications.routes').then((m) => m.PUBLICATIONS_ROUTES),
   },
+  { path: 'blog', loadChildren: () => import('./pages/blog/blog.routes').then((m) => m.BLOG_ROUTES) },
   // 'work' and 'paedagogik' are hidden until their content is fine-tuned. The page
   // components live on under pages/ — restore the routes here and the nav entries in
   // ContentService to bring them back.

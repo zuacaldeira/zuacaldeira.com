@@ -85,10 +85,10 @@ test('HOME-PAGE-07: the sitemap lists none of the old paths, which answer 301 (D
 
 // Without the trailing slash, as the hreflang links (D41); `/` is the same page as /en/home (D40).
 // SW-PAGE-04: the Software page joined it on 2026-11-08, 18 pages; WR-PAGE-04: the Publications page the
-// same day, 21 in all.
+// same day, 21 in all; BLOG-PAGE-05: the Blog page on 2026-12-07, 24.
 test('HOME-PAGE-07, SW-PAGE-04, WR-PAGE-04: the sitemap lists every page in en, de and pt, and nothing else (D40, D41)', () => {
   const expected = ['en', 'de', 'pt'].flatMap((lang) =>
-    ['home', 'about', 'software', 'research', 'publications', 'running', 'contact'].map(
+    ['home', 'about', 'software', 'research', 'publications', 'blog', 'running', 'contact'].map(
       (page) => `${SITE}/${lang}/${page}`,
     ),
   );

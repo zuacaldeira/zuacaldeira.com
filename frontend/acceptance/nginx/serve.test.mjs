@@ -73,7 +73,7 @@ const sitemapPaths = () => {
 
 test('HOME-PAGE-09: every URL in the sitemap answers 200 with no redirect', async () => {
   const paths = sitemapPaths();
-  assert.equal(paths.length, 21, 'the sitemap does not list the 21 pages (SW-PAGE-04, WR-PAGE-04)');
+  assert.equal(paths.length, 24, 'the sitemap does not list the 24 pages (SW-PAGE-04, WR-PAGE-04, BLOG-PAGE-05)');
   for (const path of paths) await assertServedDirectly(path);
 });
 
@@ -114,6 +114,14 @@ test('WR-PAGE-05: the Publications page opens straight away in every language; w
     assert.ok(html.includes(`<html lang="${lang}"`), `/${lang}/publications is not the ${lang} page`);
   }
   await assertMovedTo('/de/publications/', '/de/publications');
+});
+
+test('BLOG-PAGE-06: the Blog page opens straight away in every language; with a slash, one 301', async () => {
+  for (const lang of ['en', 'de', 'pt']) {
+    const html = await assertServedDirectly(`/${lang}/blog`);
+    assert.ok(html.includes(`<html lang="${lang}"`), `/${lang}/blog is not the ${lang} page`);
+  }
+  await assertMovedTo('/de/blog/', '/de/blog');
 });
 
 test('PUB-04: an old link to the Writing page arrives at Publications in one hop, the query kept', async () => {

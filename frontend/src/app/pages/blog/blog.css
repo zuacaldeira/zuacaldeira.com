@@ -1,0 +1,182 @@
+/* The Blog page, option A of docs/mockups/blog/blog-spec.md: the head's tile panel and, while there
+   are no posts, the empty card (BLOG-EMPTY-01 to 03). Tokens only; no new colour. */
+
+/* The panel: one tile per post (slice 2); before the first, the "next" tile and five ghosts. */
+.blog-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--zc-space-2);
+  min-width: 0;
+}
+
+.post-tiles {
+  display: grid;
+  grid-template-columns: repeat(6, 56px);
+  gap: 4px;
+  width: max-content;
+  padding: var(--zc-space-2);
+  background: var(--zc-bg-white);
+  border: 1px solid var(--zc-border-light);
+}
+
+.post-tile {
+  display: block;
+  width: 56px;
+  height: 56px;
+  animation: lay 0.38s ease-out both;
+  animation-delay: calc(var(--i) * 70ms);
+}
+
+.post-tile svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.post-tile__lz {
+  fill: none;
+  stroke: var(--zc-edge);
+  stroke-width: 1.6;
+  stroke-dasharray: 4 3;
+}
+
+.post-tile__in {
+  stroke: var(--zc-edge);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.post-tile--ghost .post-tile__lz {
+  stroke: var(--zc-border-light);
+  stroke-dasharray: 3 4;
+}
+
+@keyframes lay {
+  from {
+    opacity: 0;
+    transform: translateY(-10px) rotate(-12deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.post-tiles__legend {
+  margin: 0;
+  font-family: var(--zc-font-mono);
+  font-size: 0.75rem;
+  color: var(--zc-text-muted);
+}
+
+/* The empty card: heading, one sentence, when, one action and one quiet link. */
+.blog-empty__in {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: var(--zc-space-8) 24px var(--zc-space-16);
+}
+
+.blog-empty__card {
+  padding: clamp(24px, 4vw, 48px);
+  background: var(--zc-bg-white);
+  border: 1px solid var(--zc-border-light);
+}
+
+.blog-empty__heading {
+  margin: 0 0 var(--zc-space-3);
+  font-family: var(--zc-font-heading);
+  font-weight: 600;
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  line-height: 1.15;
+  color: var(--zc-text-heading);
+}
+
+.blog-empty__text {
+  margin: 0;
+  max-width: 52ch;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--zc-text-body);
+}
+
+.blog-empty__when {
+  margin: var(--zc-space-2) 0 0;
+  font-family: var(--zc-font-mono);
+  font-size: 0.8125rem;
+  color: var(--zc-text-muted);
+}
+
+.blog-empty__acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--zc-space-2) var(--zc-space-6);
+  align-items: center;
+  margin-top: var(--zc-space-6);
+}
+
+/* The action, a line button as the mock-ups' .btn--line; 44 px tall. */
+.blog-empty__papers {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 22px;
+  border: 1px solid var(--zc-azul);
+  border-radius: 2px;
+  color: var(--zc-azul);
+  font-size: 1rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background var(--zc-transition-fast);
+}
+
+.blog-empty__papers:hover {
+  background: var(--zc-azul-wash);
+}
+
+/* The quiet link, underlined, 44 px tall, its arrow in the mono face. */
+.blog-empty__follow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  min-height: 44px;
+  font-size: 1rem;
+  font-weight: 500;
+  text-underline-offset: 3px;
+}
+
+.blog-empty__out {
+  font-family: var(--zc-font-mono);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .post-tile {
+    animation: none;
+  }
+
+  .blog-empty__papers {
+    transition: none;
+  }
+}
+
+@media (max-width: 599.98px) {
+  .blog-empty__in {
+    padding-inline: 16px;
+  }
+
+  .post-tiles {
+    grid-template-columns: repeat(6, minmax(0, 52px));
+    gap: 3px;
+    padding: 6px;
+  }
+
+  .post-tile {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+  }
+
+  .blog-empty__papers {
+    width: 100%;
+  }
+}

@@ -7,6 +7,7 @@ export const de: Translations = {
     software: 'Software',
     research: 'Forschung',
     publications: 'Publikationen',
+    blog: 'Blog',
     work: 'Arbeit',
     paedagogik: 'Pädagogik',
     running: 'Laufen',

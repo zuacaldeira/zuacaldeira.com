@@ -15,7 +15,9 @@ export class ZcPage {
   private breakpointObserver = inject(BreakpointObserver);
 
   isHandset$: Observable<boolean> = this.breakpointObserver
-    .observe(Breakpoints.Handset)
+    // Portrait tablets get the phone bar too: five menu pages do not fit the desktop bar at 768 px
+    // (BLOG-SHELL-01, "The desktop header with five items" in docs/mockups/blog/blog-spec.md).
+    .observe([Breakpoints.Handset, Breakpoints.TabletPortrait])
     .pipe(
       map((result) => result.matches),
       shareReplay()

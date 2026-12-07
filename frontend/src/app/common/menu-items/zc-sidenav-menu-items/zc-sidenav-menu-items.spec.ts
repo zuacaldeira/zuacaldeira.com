@@ -22,9 +22,9 @@ describe('ZcSidenavMenuItems', () => {
     expect(component).toBeTruthy();
   });
 
-  it('should have 5 translated nav items', () => {
+  it('BLOG-PAGE-03: should have 6 translated nav items, Contact last', () => {
     const items = component.navItems();
-    expect(items).toHaveLength(5);
+    expect(items).toHaveLength(6);
   });
 
   it('SHELL-04: links to the pages in Portuguese on a Portuguese page, /pt/about', async () => {
@@ -37,18 +37,19 @@ describe('ZcSidenavMenuItems', () => {
       '/pt/software',
       '/pt/research',
       '/pt/publications',
+      '/pt/blog',
       '/pt/about',
       '/pt/contact',
     ]);
   });
 
-  it('WR-PAGE-06, SHELL-05b (D16): on a German page reads Software, Forschung, Publikationen, Über mich, "⊥ Kontakt"', async () => {
+  it('WR-PAGE-06, SHELL-05b (D16): on a German page reads Software, Forschung, Publikationen, Blog, Über mich, "⊥ Kontakt" (BLOG-PAGE-03)', async () => {
     TestBed.inject(I18nService).setLanguage('de');
     await fixture.whenStable();
     const titles = [
       ...(fixture.nativeElement as HTMLElement).querySelectorAll('[matListItemTitle]'),
     ].map((title) => title.textContent?.replace(/\s+/g, ' ').trim());
-    expect(titles).toEqual(['Software', 'Forschung', 'Publikationen', 'Über mich', '⊥ Kontakt']);
+    expect(titles).toEqual(['Software', 'Forschung', 'Publikationen', 'Blog', 'Über mich', '⊥ Kontakt']);
   });
 
   it("SHELL-05b: hides Contact's ⊥ from screen readers, the only hidden text in the list", async () => {
@@ -70,6 +71,7 @@ describe('ZcSidenavMenuItems', () => {
       'software',
       'investigação',
       'publicações',
+      'blog',
       'sobre',
       'Contacto',
     ]);

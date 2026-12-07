@@ -2,6 +2,7 @@ import { Provider } from '@angular/core';
 import { Language } from '../models/i18n';
 import {
   ABOUT_CONTENT,
+  BLOG_CONTENT,
   ContentSnapshot,
   HOME_CONTENT,
   HomeHero,
@@ -172,6 +173,22 @@ export const TEST_CONTENT: ContentSnapshot = {
     proof: inEvery((lang) => ({ kicker: `proof kicker ${lang}` })),
   },
   publications: { head: inEvery(publicationsHeadIn), texts: inEvery(publicationTextsIn) },
+  blog: {
+    head: inEvery((lang) => ({
+      eyebrow: `blog eyebrow ${lang}`,
+      heading: `blog heading ${lang}`,
+      intro: `blog intro ${lang}`,
+    })),
+    empty: inEvery((lang) => ({
+      heading: `empty heading ${lang}`,
+      text: `empty text ${lang}`,
+      when: `empty when ${lang}`,
+      papers: `empty papers ${lang}`,
+      follow: `empty follow ${lang}`,
+      newTab: `empty new tab ${lang}`,
+      tiles: `empty tiles ${lang}`,
+    })),
+  },
   research: {
     head: inEvery(researchHeadIn),
     paper: inEvery((lang) => ({
@@ -232,6 +249,7 @@ export const provideTestContent = (): Provider => [
   { provide: HOME_CONTENT, useValue: TEST_CONTENT.home },
   { provide: SOFTWARE_CONTENT, useValue: TEST_CONTENT.software },
   { provide: PUBLICATIONS_CONTENT, useValue: TEST_CONTENT.publications },
+  { provide: BLOG_CONTENT, useValue: TEST_CONTENT.blog },
   { provide: RESEARCH_CONTENT, useValue: TEST_CONTENT.research },
   { provide: SHARED_CONTENT, useValue: TEST_CONTENT.shared },
 ];

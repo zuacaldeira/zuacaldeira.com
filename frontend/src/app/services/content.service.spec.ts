@@ -9,11 +9,12 @@ describe('ContentService', () => {
   });
 
   describe('navItems', () => {
-    it('WR-PAGE-06 (SHELL-11): lists Software, Research, Publications, About, then Contact', () => {
+    it('WR-PAGE-06 (SHELL-11): lists Software, Research, Publications, Blog, About, then Contact (BLOG-PAGE-03)', () => {
       expect(service.navItems.map((item) => item.page)).toEqual([
         'software',
         'research',
         'publications',
+        'blog',
         'about',
         'contact',
       ]);

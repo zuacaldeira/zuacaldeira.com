@@ -68,18 +68,18 @@ app-logo-mark {
   transition: color var(--zc-transition-base);
 }
 
-/* Below 980 px the name gives way to the mark (shell.md's widths; the link keeps its name, D5),
-   and the bar tightens as the mock-up's (its links' padding drops to 8 px), so the
-   bar holds its column at 768 in every language (SHELL-14, SHELL-15b). */
-@media (max-width: 979.98px) {
+/* Below 1100 px the name gives way to the mark (shell.md's widths; the link keeps its name, D5),
+   and the bar tightens as the mock-up's (its links' padding drops to 8 px): 16 px gaps. Up to
+   1099.98 px since the Blog (blog-spec.md, "The desktop header with five items"): with five menu
+   pages the name and the 24 px gaps no longer fit the column in German at 980. Under 840 px in
+   portrait the phone bar takes over (BLOG-SHELL-01). */
+@media (max-width: 1099.98px) {
   .logo-name {
     display: none;
   }
 
-  /* 8 px since PUB-03 (2026-12-07): "Publikationen" is the longest menu word, and the bar holds its
-     column at 768 in de only with the menu's 12 px gaps and these 8 px ones (SHELL-14, D48). */
   .toolbar-content {
-    gap: var(--zc-space-2);
+    gap: var(--zc-space-4);
   }
 }
 
@@ -125,7 +125,7 @@ nav {
   color: var(--zc-on-accent);
 }
 
-@media (max-width: 979.98px) {
+@media (max-width: 1099.98px) {
   .nav-cta {
     padding-inline: var(--zc-space-3);
   }
