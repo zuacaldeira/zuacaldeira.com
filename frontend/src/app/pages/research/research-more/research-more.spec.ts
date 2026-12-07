@@ -32,7 +32,7 @@ describe('ResearchMore', () => {
     }).toEqual({
       heading: 'more heading de',
       links: [
-        { label: 'earlier de', href: '/de/writing', target: null, rel: null, arrow: null, hidden: null },
+        { label: 'earlier de', href: '/de/publications', target: null, rel: null, arrow: null, hidden: null },
         {
           label: 'Profile',
           href: 'https://example.org/profile',

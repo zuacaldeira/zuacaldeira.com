@@ -63,7 +63,7 @@ test('LANG-05: the forbidden forms come from docs/language.md', () => {
 test('LANG-01: every German and Portuguese page is read', () => {
   for (const lang of ['de', 'pt']) {
     const routes = pages.filter((page) => page.lang === lang).map((page) => page.route);
-    for (const page of ['home', 'about', 'contact', 'research', 'running', 'software', 'writing']) {
+    for (const page of ['home', 'about', 'contact', 'research', 'running', 'software', 'publications']) {
       assert.ok(routes.includes(`${lang}/${page}`), `${lang}/${page} not read`);
     }
   }

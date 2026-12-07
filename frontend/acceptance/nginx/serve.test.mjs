@@ -108,12 +108,26 @@ test('SW-PAGE-06: the Software page opens straight away in every language; with 
   await assertMovedTo('/de/software/', '/de/software');
 });
 
-test('WR-PAGE-05: the Writing page opens straight away in every language; with a slash, one 301', async () => {
+test('WR-PAGE-05: the Publications page opens straight away in every language; with a slash, one 301', async () => {
   for (const lang of ['en', 'de', 'pt']) {
-    const html = await assertServedDirectly(`/${lang}/writing`);
-    assert.ok(html.includes(`<html lang="${lang}"`), `/${lang}/writing is not the ${lang} page`);
+    const html = await assertServedDirectly(`/${lang}/publications`);
+    assert.ok(html.includes(`<html lang="${lang}"`), `/${lang}/publications is not the ${lang} page`);
   }
-  await assertMovedTo('/de/writing/', '/de/writing');
+  await assertMovedTo('/de/publications/', '/de/publications');
+});
+
+test('PUB-04: an old link to the Writing page arrives at Publications in one hop, the query kept', async () => {
+  await assertMovedTo('/de/writing', '/de/publications');
+  await assertMovedTo('/de/writing/', '/de/publications');
+  await assertMovedTo('/en/writing?x=1', '/en/publications?x=1');
+  await assertMovedTo('/pt/writing', '/pt/publications');
+});
+
+test('PUB-04: the live nginx config moves the old Writing page as the web image does', () => {
+  const rule = (conf) => conf.match(/location [^{]*writing[^{]*\{[^}]*\}/)?.[0].replace(/\s+/g, ' ');
+  const image = rule(readFileSync(config, 'utf8'));
+  assert.ok(image, 'the web image has no rule for /l/writing');
+  assert.equal(rule(readFileSync(join(frontend, '../infra/live/nginx-site.conf'), 'utf8')), image);
 });
 
 test('HOME-PAGE-05: the old /home answers 301 to /en/home', async () => {

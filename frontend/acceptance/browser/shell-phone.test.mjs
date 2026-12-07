@@ -202,20 +202,20 @@ const readMenu = (page) =>
 
 // The bar's words (D45, D46 in shell.md: en and pt in lower case), then Contact as SHELL-05b has it.
 const MENU = {
-  en: { name: 'Menu', nav: 'Main', labels: ['software', 'research', 'writing', 'about', 'Contact'] },
+  en: { name: 'Menu', nav: 'Main', labels: ['software', 'research', 'publications', 'about', 'Contact'] },
   de: {
     name: 'Menü',
     nav: 'Hauptnavigation',
-    labels: ['Software', 'Forschung', 'Texte', 'Über mich', 'Kontakt'],
+    labels: ['Software', 'Forschung', 'Publikationen', 'Über mich', 'Kontakt'],
   },
   pt: {
     name: 'Menu',
     nav: 'Navegação principal',
-    labels: ['software', 'investigação', 'textos', 'sobre', 'Contacto'],
+    labels: ['software', 'investigação', 'publicações', 'sobre', 'Contacto'],
   },
 };
-// SHELL-11 and D16 in writing.md: the desktop menu's four pages, then Contact.
-const PAGES = ['software', 'research', 'writing', 'about', 'contact'];
+// SHELL-11 and D16 in publications.md: the desktop menu's four pages, then Contact.
+const PAGES = ['software', 'research', 'publications', 'about', 'contact'];
 
 for (const lang of ['en', 'de', 'pt']) {
   test(`SHELL-08 A1: on a phone, /${lang}/home's menu slides in from the right, named, with five links, each 44 px high`, async () => {

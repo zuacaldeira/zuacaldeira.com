@@ -20,7 +20,7 @@ describe('TextRows', () => {
   it('WR-LIST-01, 02: should list the texts in order under a hidden heading, each with year, kind, title, authors and venue', () => {
     const el = render('de');
     const h2 = el.querySelector('h2');
-    expect(text(h2)).toBe('writing heading de');
+    expect(text(h2)).toBe('publications heading de');
     expect(h2?.classList).toContain('visually-hidden');
     const items = [...el.querySelectorAll('ul > li')].map((li) => ({
       year: text(li.querySelector('.wr-texts__year')),

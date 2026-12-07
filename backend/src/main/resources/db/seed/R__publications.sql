@@ -1,20 +1,21 @@
--- The agreed Writing page in en, de and pt (docs/examples/writing.md; copy in
+-- The agreed Publications page (formerly Writing, renamed 2026-12-07) in en, de and pt
+-- (docs/examples/publications.md; copy in
 -- docs/mockups/writing/writing-spec.md). One JSON object per section (D11 in software.md).
 -- Repeatable and only in the seed profile: the build's database is thrown away after each build.
-DELETE FROM content_section WHERE page = 'writing';
+DELETE FROM content_section WHERE page IN ('publications', 'publications');
 
 INSERT INTO content_section (page, section, lang, body) VALUES
-    ('writing', 'head', 'en', JSON_OBJECT(
-        'eyebrow', 'Published work',
-        'heading', 'Writing',
+    ('publications', 'head', 'en', JSON_OBJECT(
+        'eyebrow', 'Papers and reports',
+        'heading', 'Publications',
         'intro', 'Papers on session types, and on tools that check code against its specification, newest first. Each one links to where the text lives.')),
-    ('writing', 'head', 'de', JSON_OBJECT(
-        'eyebrow', 'Veröffentlichungen',
-        'heading', 'Texte',
+    ('publications', 'head', 'de', JSON_OBJECT(
+        'eyebrow', 'Paper und Berichte',
+        'heading', 'Publikationen',
         'intro', 'Paper über Session-Typen und über Werkzeuge, die Code gegen seine Spezifikation prüfen, die neuesten zuerst. Jeder Eintrag führt dorthin, wo der Text liegt.')),
-    ('writing', 'head', 'pt', JSON_OBJECT(
-        'eyebrow', 'Publicações',
-        'heading', 'Textos',
+    ('publications', 'head', 'pt', JSON_OBJECT(
+        'eyebrow', 'Artigos e relatórios',
+        'heading', 'Publicações',
         'intro', 'Artigos sobre tipos de sessão e sobre ferramentas que verificam o código face à sua especificação, os mais recentes primeiro. Cada um leva ao sítio onde o texto está.'));
 
 -- The four texts, newest first (D3), written once: titles, authors, venues, years and targets are the
@@ -53,7 +54,7 @@ SET @congu2007 = JSON_OBJECT('id', 'congu2007', 'year', 2007, 'kind', 'report',
     'external', CAST('true' AS JSON));
 
 INSERT INTO content_section (page, section, lang, body) VALUES
-    ('writing', 'texts', 'en', JSON_OBJECT(
+    ('publications', 'texts', 'en', JSON_OBJECT(
         'inEnglish', 'In English',
         'read', 'Read (PDF)',
         'newTab', 'opens in a new tab',
@@ -61,7 +62,7 @@ INSERT INTO content_section (page, section, lang, body) VALUES
             'report', 'Technical report'),
         'items', JSON_ARRAY(JSON_SET(@ice2026, '$.note', 'Camera-ready · to appear in EPTCS'),
             CAST(@popl2010 AS JSON), CAST(@fool2009 AS JSON), CAST(@congu2007 AS JSON)))),
-    ('writing', 'texts', 'de', JSON_OBJECT(
+    ('publications', 'texts', 'de', JSON_OBJECT(
         'inEnglish', 'Auf Englisch',
         'read', 'Lesen (PDF)',
         'newTab', 'öffnet in einem neuen Tab',
@@ -69,7 +70,7 @@ INSERT INTO content_section (page, section, lang, body) VALUES
             'report', 'Technischer Bericht'),
         'items', JSON_ARRAY(JSON_SET(@ice2026, '$.note', 'Druckfassung · erscheint in EPTCS'),
             CAST(@popl2010 AS JSON), CAST(@fool2009 AS JSON), CAST(@congu2007 AS JSON)))),
-    ('writing', 'texts', 'pt', JSON_OBJECT(
+    ('publications', 'texts', 'pt', JSON_OBJECT(
         'inEnglish', 'Em inglês',
         'read', 'Ler (PDF)',
         'newTab', 'abre num novo separador',

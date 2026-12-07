@@ -28,7 +28,7 @@ export class Research {
   readonly head = inject(RESEARCH_CONTENT).head[this.lang];
 
   constructor() {
-    // The name is not translated, so it stays here, not in the content (D11 in writing.md).
+    // The name is not translated, so it stays here, not in the content (D11 in publications.md).
     inject(Title).setTitle(`Alexandre Zua Caldeira — ${this.head.heading}`);
   }
 }

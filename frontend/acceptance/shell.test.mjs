@@ -12,7 +12,7 @@ const page = (route) => readFileSync(join(browser, route, 'index.html'), 'utf8')
 // Every built page with its language; `/` and the 404 page are English (D1 in home.md, SHELL-09).
 const PAGES = [
   ...['en', 'de', 'pt'].flatMap((lang) =>
-    ['home', 'about', 'software', 'research', 'writing', 'running', 'contact'].map((name) => [
+    ['home', 'about', 'software', 'research', 'publications', 'running', 'contact'].map((name) => [
       `${lang}/${name}`,
       lang,
     ]),
@@ -77,7 +77,7 @@ test('SHELL-04: every link inside the site on every built page keeps its languag
 
 // The language links: every `<a>` with `hreflang` in a `LanguageLinks`, as "hreflang href", with
 // " current" when it carries `aria-current`. The header's codes and the footer's names give the same
-// lines. Other links may carry `hreflang` too: the Writing page's papers say they are English.
+// lines. Other links may carry `hreflang` too: the Publications page's papers say they are English.
 const languageLinks = (html) =>
   [
     ...new Set(
@@ -341,9 +341,9 @@ test("SHELL-07: on every built page the footer invites a talk, in the page's lan
 
 // D45: the mock-ups' words; English and Portuguese in lower case, German with its nouns' capitals.
 const MENU_WORDS = {
-  en: ['software', 'research', 'writing', 'about'],
-  de: ['Software', 'Forschung', 'Texte', 'Über mich'],
-  pt: ['software', 'investigação', 'textos', 'sobre'],
+  en: ['software', 'research', 'publications', 'about'],
+  de: ['Software', 'Forschung', 'Publikationen', 'Über mich'],
+  pt: ['software', 'investigação', 'publicações', 'sobre'],
 };
 
 test("SHELL-16 (D45): every page's menu reads its language's words, as the mock-ups write them", () => {

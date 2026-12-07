@@ -24,9 +24,9 @@ Build output: `dist/zuacaldeira-com/browser/` (prerendered static HTML).
 every page, section and language and writes one file per page, `src/app/content/generated/<page>.json`
 (git-ignored), and stops if a page, section or language is missing, or if any stored string still
 holds a gap marker `[[` (D9 in `docs/examples/about.md`). Each page's route file (`pages/home/home.routes.ts`, `pages/software/software.routes.ts`,
-`pages/writing/writing.routes.ts`, `pages/research/research.routes.ts`, `pages/about/about.routes.ts`)
+`pages/publications/publications.routes.ts`, `pages/research/research.routes.ts`, `pages/about/about.routes.ts`)
 imports its own as `@page-content/<page>` and provides it (`HOME_CONTENT`, `SOFTWARE_CONTENT`,
-`WRITING_CONTENT`, `RESEARCH_CONTENT`, `ABOUT_CONTENT`), so a
+`PUBLICATIONS_CONTENT`, `RESEARCH_CONTENT`, `ABOUT_CONTENT`), so a
 page downloads only its own text (D20, D21 in `docs/examples/software.md`). Text several pages read
 is a page of its own, `shared` (`shared.json`, `@page-content/shared`, `SHARED_CONTENT`; today the
 paper's labels at `shared/paper`, read by the shared `common/theorem-band/`, D30), provided by each
@@ -72,16 +72,16 @@ src/app/
 
 Routes defined in `src/app/app.routes.ts`. All lazy-loaded:
 - `/` is the prerendered English home itself, not a redirect (D1 in `docs/examples/home.md`)
-- `/en/...`, `/de/...`, `/pt/...`: `home`, `about`, `software`, `research`, `writing`, `running`,
+- `/en/...`, `/de/...`, `/pt/...`: `home`, `about`, `software`, `research`, `publications` (`/l/writing` answers 301 to it, PUB-04), `running`,
   `contact` under each language prefix. The prefix sets the language, `<html lang>` and the `hreflang`
-  alternates. The menu is software, research, writing, about (SHELL-11; `ContentService.navItems`,
+  alternates. The menu is software, research, publications, about (SHELL-11; `ContentService.navItems`,
   the phone menu adds Contact): Home and Running are in no menu. Its words are the `nav` keys in the
   i18n files, in lower case in en and pt and with German's capitals in de, never lowered by CSS
   (D45 in `docs/examples/shell.md`). Header, pages and footer share one 1200 px column
-  (`--zc-max-width`, SHELL-14); the desktop menu stands at the right, beside `EN DE PT` `software`, `research` and `writing`
-  (`docs/examples/software.md`, `research.md`, `writing.md`) are in the sitemap (21 pages). The menus
+  (`--zc-max-width`, SHELL-14); the desktop menu stands at the right, beside `EN DE PT` `software`, `research` and `publications`
+  (`docs/examples/software.md`, `research.md`, `publications.md`) are in the sitemap (21 pages). The menus
   mark the page you are on with `aria-current="page"` (D34). The three pages' heads are the shared
-  `common/page-head/` (D13 in `writing.md`): eyebrow, `<h1>` and intro, nothing beside them (D26 in
+  `common/page-head/` (D13 in `publications.md`): eyebrow, `<h1>` and intro, nothing beside them (D26 in
   `research.md`).
 - `/404` and `**`: the English 404 page; nginx serves its copy `404.html` with status 404
   (HOME-PAGE-06)

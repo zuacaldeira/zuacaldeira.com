@@ -12,7 +12,7 @@ const page = (route) => readFileSync(join(browser, route, 'index.html'), 'utf8')
 // Every built page with its language; `/` and the 404 page are English (as PAGES in shell.test.mjs).
 const PAGES = [
   ...['en', 'de', 'pt'].flatMap((lang) =>
-    ['home', 'about', 'software', 'research', 'writing', 'running', 'contact'].map((name) => [
+    ['home', 'about', 'software', 'research', 'publications', 'running', 'contact'].map((name) => [
       `${lang}/${name}`,
       lang,
     ]),

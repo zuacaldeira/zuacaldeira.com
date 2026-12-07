@@ -4,10 +4,11 @@
   align-items: center;
 }
 
-/* Below 980 px the words stand 16 px apart, as the mock-up's (SHELL-15b). */
+/* Below 980 px the words stand 12 px apart (16 px in the mock-up, SHELL-15b): with "publications"
+   (PUB-03, 2026-12-07) 16 px put the bar 6 px past the column at 768 px (SHELL-14, D48). */
 @media (max-width: 979.98px) {
   .desktop-menu-items {
-    gap: var(--zc-space-4);
+    gap: var(--zc-space-3);
   }
 }
 

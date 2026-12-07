@@ -81,30 +81,30 @@ class ContentSectionIntegrationTest {
             wo der Text liegt."}""";
 
     @Test
-    @DisplayName("WR-HEAD-04 answers the stored German head of the Writing page as it is")
+    @DisplayName("WR-HEAD-04 answers the stored German head of the Publications page as it is")
     void answersTheStoredWritingHead() throws Exception {
-        store("writing", "head", "de", DE_WRITING_HEAD);
+        store("publications", "head", "de", DE_WRITING_HEAD);
 
-        HttpResponse<String> response = get("/api/content/writing/head?lang=de");
+        HttpResponse<String> response = get("/api/content/publications/head?lang=de");
 
         assertThat(response.statusCode()).isEqualTo(200);
         assertThat(json(response.body())).isEqualTo(json(DE_WRITING_HEAD));
     }
 
     @Test
-    @DisplayName("WR-HEAD-P-02 answers 404 for the Writing head in a language the site does not have, even with a stray row")
+    @DisplayName("WR-HEAD-P-02 answers 404 for the Publications head in a language the site does not have, even with a stray row")
     void refusesTheWritingHeadInAnUnsupportedLanguage() throws Exception {
-        store("writing", "head", "fr", DE_WRITING_HEAD);
+        store("publications", "head", "fr", DE_WRITING_HEAD);
 
-        assertMissing(get("/api/content/writing/head?lang=fr"));
+        assertMissing(get("/api/content/publications/head?lang=fr"));
     }
 
     @Test
-    @DisplayName("WR-HEAD-P-02 answers 404 for a section of the Writing page that is not stored")
+    @DisplayName("WR-HEAD-P-02 answers 404 for a section of the Publications page that is not stored")
     void treatsAnUnknownWritingSectionAsMissing() throws Exception {
-        store("writing", "head", "en", DE_WRITING_HEAD);
+        store("publications", "head", "en", DE_WRITING_HEAD);
 
-        assertMissing(get("/api/content/writing/nope?lang=en"));
+        assertMissing(get("/api/content/publications/nope?lang=en"));
     }
 
     private static final String DE_RESEARCH_HEAD = """
@@ -178,13 +178,13 @@ class ContentSectionIntegrationTest {
     }
 
     @Test
-    @DisplayName("WR-LIST-12 answers the stored Portuguese list of the Writing page as it is")
+    @DisplayName("WR-LIST-12 answers the stored Portuguese list of the Publications page as it is")
     void answersTheStoredWritingTexts() throws Exception {
         String ptTexts = writingTexts("Ler (PDF)", "Artigo de workshop");
-        store("writing", "texts", "pt", ptTexts);
-        store("writing", "texts", "en", writingTexts("Read (PDF)", "Workshop paper"));
+        store("publications", "texts", "pt", ptTexts);
+        store("publications", "texts", "en", writingTexts("Read (PDF)", "Workshop paper"));
 
-        HttpResponse<String> response = get("/api/content/writing/texts?lang=pt");
+        HttpResponse<String> response = get("/api/content/publications/texts?lang=pt");
 
         assertThat(response.statusCode()).isEqualTo(200);
         assertThat(json(response.body())).isEqualTo(json(ptTexts));

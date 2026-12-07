@@ -1,4 +1,4 @@
-/* The Writing page's list (writing-spec.md, `TextRow`): one column on a phone and a tablet; from
+/* The Publications page's list (writing-spec.md, `TextRow`): one column on a phone and a tablet; from
    900 px three columns, year and kind / the text / the language line and the link. */
 .wr-texts {
   padding-block: clamp(32px, 5vw, 64px) clamp(40px, 6vw, 80px);

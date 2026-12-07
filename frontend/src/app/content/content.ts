@@ -14,7 +14,7 @@ export interface HomeHero {
 
 /**
  * One language's page head, `GET /api/content/<page>/head?lang=xx` (D11 in software.md), for the
- * Software, Writing and Research pages (D13 in writing.md).
+ * Software, Writing and Research pages (D13 in publications.md).
  */
 export interface PageHead {
   readonly eyebrow: string;
@@ -131,10 +131,10 @@ export interface TextAuthor {
 }
 
 /**
- * One text of the Writing page (D11, D15 in writing.md): all but the note is the same in every
+ * One text of the Publications page (D11, D15 in publications.md): all but the note is the same in every
  * language. A link inside the site reads the list's `read`; one outside reads its own `label`.
  */
-export interface WritingText {
+export interface PublicationText {
   readonly id: string;
   readonly year: number;
   /** `workshop`, `conference` or `report`; a string, as the snapshot's JSON types it. */
@@ -148,19 +148,19 @@ export interface WritingText {
   readonly external: boolean;
 }
 
-/** One language's list of the Writing page, `writing/texts` (D11 in writing.md). */
-export interface WritingTexts {
+/** One language's list of the Publications page, `publications/texts` (D11 in publications.md). */
+export interface PublicationTexts {
   readonly inEnglish: string;
   readonly read: string;
   readonly newTab: string;
   readonly kinds: Readonly<Record<string, string>>;
-  readonly items: readonly WritingText[];
+  readonly items: readonly PublicationText[];
 }
 
-/** The Writing page's text, `@page-content/writing` (D21 in software.md; writing.md). */
-export interface WritingContent {
+/** The Publications page's text, `@page-content/publications` (D21 in software.md; publications.md). */
+export interface PublicationsContent {
   readonly head: Readonly<Record<Language, PageHead>>;
-  readonly texts: Readonly<Record<Language, WritingTexts>>;
+  readonly texts: Readonly<Record<Language, PublicationTexts>>;
 }
 
 /**
@@ -191,7 +191,7 @@ export interface ResearchContent {
 
 /**
  * One language's closing row, `research/more` (D2): the earlier papers' words (the page makes the
- * link to the Writing page, D22) and ResearchGate, the one profile (Q3), which opens a new tab.
+ * link to the Publications page, D22) and ResearchGate, the one profile (Q3), which opens a new tab.
  */
 export interface ResearchMore {
   readonly heading: string;
@@ -251,7 +251,7 @@ export interface AboutContent {
 export interface ContentSnapshot {
   readonly home: HomeContent;
   readonly software: SoftwareContent;
-  readonly writing: WritingContent;
+  readonly publications: PublicationsContent;
   readonly research: ResearchContent;
   readonly about: AboutContent;
   readonly shared: SharedContent;
@@ -263,7 +263,7 @@ export interface ContentSnapshot {
  */
 export const HOME_CONTENT = new InjectionToken<HomeContent>('HOME_CONTENT');
 export const SOFTWARE_CONTENT = new InjectionToken<SoftwareContent>('SOFTWARE_CONTENT');
-export const WRITING_CONTENT = new InjectionToken<WritingContent>('WRITING_CONTENT');
+export const PUBLICATIONS_CONTENT = new InjectionToken<PublicationsContent>('PUBLICATIONS_CONTENT');
 export const RESEARCH_CONTENT = new InjectionToken<ResearchContent>('RESEARCH_CONTENT');
 export const ABOUT_CONTENT = new InjectionToken<AboutContent>('ABOUT_CONTENT');
 /** Text several pages read, provided by each route that needs it (D30). */
