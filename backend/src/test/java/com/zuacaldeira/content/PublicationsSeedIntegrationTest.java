@@ -46,17 +46,19 @@ class PublicationsSeedIntegrationTest {
                         "eyebrow", "Papers and reports",
                         "heading", "Publications",
                         "intro", "Papers on session types, and on tools that check code against its specification,"
-                                + " newest first. Each one links to where the text lives.")),
+                                + " newest first. Each one links to where the text lives. Shorter notes are on the blog.")),
                 Arguments.of("de", Map.of(
                         "eyebrow", "Paper und Berichte",
                         "heading", "Publikationen",
                         "intro", "Paper über Session-Typen und über Werkzeuge, die Code gegen seine Spezifikation"
-                                + " prüfen, die neuesten zuerst. Jeder Eintrag führt dorthin, wo der Text liegt.")),
+                                + " prüfen, die neuesten zuerst. Jeder Eintrag führt dorthin, wo der Text liegt. Kürzere Notizen"
+                                + " stehen im Blog.")),
                 Arguments.of("pt", Map.of(
                         "eyebrow", "Artigos e relatórios",
                         "heading", "Publicações",
                         "intro", "Artigos sobre tipos de sessão e sobre ferramentas que verificam o código face à sua"
-                                + " especificação, os mais recentes primeiro. Cada um leva ao sítio onde o texto está.")));
+                                + " especificação, os mais recentes primeiro. Cada um leva ao sítio onde o texto está. As notas"
+                                + " mais curtas estão no blog.")));
     }
 
     @ParameterizedTest(name = "{0}")
