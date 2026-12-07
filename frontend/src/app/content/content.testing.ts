@@ -13,8 +13,8 @@ import {
   SoftwareHow,
   SoftwareLead,
   SoftwareWork,
-  WRITING_CONTENT,
-  WritingTexts,
+  PUBLICATIONS_CONTENT,
+  PublicationTexts,
 } from './content';
 
 const heroIn = (lang: Language): HomeHero => ({
@@ -33,10 +33,10 @@ const softwareHeadIn = (lang: Language): PageHead => ({
   intro: `intro ${lang}`,
 });
 
-const writingHeadIn = (lang: Language): PageHead => ({
-  eyebrow: `writing eyebrow ${lang}`,
-  heading: `writing heading ${lang}`,
-  intro: `writing intro ${lang}`,
+const publicationsHeadIn = (lang: Language): PageHead => ({
+  eyebrow: `publications eyebrow ${lang}`,
+  heading: `publications heading ${lang}`,
+  intro: `publications intro ${lang}`,
 });
 
 const researchHeadIn = (lang: Language): PageHead => ({
@@ -46,7 +46,7 @@ const researchHeadIn = (lang: Language): PageHead => ({
 });
 
 // Two texts: a paper on the site with a note, and an article outside it with a co-author first.
-const writingTextsIn = (lang: Language): WritingTexts => ({
+const publicationTextsIn = (lang: Language): PublicationTexts => ({
   inEnglish: `in English ${lang}`,
   read: `read ${lang}`,
   newTab: `new tab ${lang}`,
@@ -171,7 +171,7 @@ export const TEST_CONTENT: ContentSnapshot = {
     how: inEvery(softwareHowIn),
     proof: inEvery((lang) => ({ kicker: `proof kicker ${lang}` })),
   },
-  writing: { head: inEvery(writingHeadIn), texts: inEvery(writingTextsIn) },
+  publications: { head: inEvery(publicationsHeadIn), texts: inEvery(publicationTextsIn) },
   research: {
     head: inEvery(researchHeadIn),
     paper: inEvery((lang) => ({
@@ -231,7 +231,7 @@ export const provideTestContent = (): Provider => [
   { provide: ABOUT_CONTENT, useValue: TEST_CONTENT.about },
   { provide: HOME_CONTENT, useValue: TEST_CONTENT.home },
   { provide: SOFTWARE_CONTENT, useValue: TEST_CONTENT.software },
-  { provide: WRITING_CONTENT, useValue: TEST_CONTENT.writing },
+  { provide: PUBLICATIONS_CONTENT, useValue: TEST_CONTENT.publications },
   { provide: RESEARCH_CONTENT, useValue: TEST_CONTENT.research },
   { provide: SHARED_CONTENT, useValue: TEST_CONTENT.shared },
 ];

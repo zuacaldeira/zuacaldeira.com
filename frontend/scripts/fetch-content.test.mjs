@@ -104,7 +104,7 @@ const everything = () => {
     home: { hero: all(heroIn) },
     shared: { paper: all(paperIn) },
     software: { head: all(headIn), lead: all(leadIn), work: all(workIn), how: all(howIn), proof: all(proofIn) },
-    writing: { head: all(headIn), texts: all(textsIn) },
+    publications: { head: all(headIn), texts: all(textsIn) },
     research: {
       head: all(headIn),
       paper: all((lang) => ({ kind: `kind ${lang}`, abstract: 'We prove …' })),
@@ -175,25 +175,25 @@ test('SW-PAGE-09: the Software band missing in de stops the build, naming page, 
   });
 });
 
-test('WR-PAGE-09: a Writing head missing in de stops the build, naming page, section and language', async (t) => {
+test('WR-PAGE-09: a Publications head missing in de stops the build, naming page, section and language', async (t) => {
   const stored = everything();
-  delete stored.writing.head.de;
+  delete stored.publications.head.de;
   const api = await fakeApi(stored);
   t.after(api.close);
 
   await assert.rejects(fetchContent(api.url), {
-    message: 'No content for page writing, section head, language de (404)',
+    message: 'No content for page publications, section head, language de (404)',
   });
 });
 
-test('WR-PAGE-09: the Writing list missing in pt stops the build, naming page, section and language', async (t) => {
+test('WR-PAGE-09: the Publications list missing in pt stops the build, naming page, section and language', async (t) => {
   const stored = everything();
-  delete stored.writing.texts.pt;
+  delete stored.publications.texts.pt;
   const api = await fakeApi(stored);
   t.after(api.close);
 
   await assert.rejects(fetchContent(api.url), {
-    message: 'No content for page writing, section texts, language pt (404)',
+    message: 'No content for page publications, section texts, language pt (404)',
   });
 });
 

@@ -1,8 +1,8 @@
 import { Component, inject } from '@angular/core';
-import { WRITING_CONTENT } from '../../../content/content';
+import { PUBLICATIONS_CONTENT } from '../../../content/content';
 import { I18nService } from '../../../services/i18n.service';
 
-/** The Writing page's list: one `<li>` per text, newest first (writing-spec.md, `TextRow`, D14). */
+/** The Publications page's list: one `<li>` per text, newest first (writing-spec.md, `TextRow`, D14). */
 @Component({
   selector: 'app-text-rows',
   templateUrl: './text-rows.html',
@@ -10,7 +10,7 @@ import { I18nService } from '../../../services/i18n.service';
 })
 export class TextRows {
   private readonly lang = inject(I18nService).language();
-  private readonly content = inject(WRITING_CONTENT);
+  private readonly content = inject(PUBLICATIONS_CONTENT);
   /** The list's own `<h2>` is the page's name again, visually hidden (writing-spec.md). */
   readonly heading = this.content.head[this.lang].heading;
   readonly texts = this.content.texts[this.lang];

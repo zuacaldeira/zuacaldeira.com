@@ -629,7 +629,7 @@ test('SW-PAGE-07: the menu shows Software as the page you are on', () => {
   );
 });
 
-// SW-PAGE-10's menu (Software before Research) is WR-PAGE-06's now, in writing.test.mjs (D17).
+// SW-PAGE-10's menu (Software before Research) is WR-PAGE-06's now, in publications.test.mjs (D17).
 
 // The production build inlines the font link as @font-face rules, so the page's rules are read.
 test('SW-PAGE-15: the page brings Fraunces at 400 for the band’s theorem, with 500 and 600', () => {

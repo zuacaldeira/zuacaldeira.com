@@ -27,11 +27,11 @@ import org.testcontainers.mysql.MySQLContainer;
 import tools.jackson.core.type.TypeReference;
 import tools.jackson.databind.json.JsonMapper;
 
-/** The Writing page's content in the build's database, from db/seed (docs/examples/writing.md). */
+/** The Publications page's content in the build's database, from db/seed (docs/examples/publications.md). */
 @Testcontainers
 @ActiveProfiles("seed")
 @SpringBootTest(webEnvironment = WebEnvironment.RANDOM_PORT)
-class WritingSeedIntegrationTest {
+class PublicationsSeedIntegrationTest {
 
     @Container
     @ServiceConnection
@@ -43,33 +43,42 @@ class WritingSeedIntegrationTest {
     static Stream<Arguments> heads() {
         return Stream.of(
                 Arguments.of("en", Map.of(
-                        "eyebrow", "Published work",
-                        "heading", "Writing",
+                        "eyebrow", "Papers and reports",
+                        "heading", "Publications",
                         "intro", "Papers on session types, and on tools that check code against its specification,"
                                 + " newest first. Each one links to where the text lives.")),
                 Arguments.of("de", Map.of(
-                        "eyebrow", "Veröffentlichungen",
-                        "heading", "Texte",
+                        "eyebrow", "Paper und Berichte",
+                        "heading", "Publikationen",
                         "intro", "Paper über Session-Typen und über Werkzeuge, die Code gegen seine Spezifikation"
                                 + " prüfen, die neuesten zuerst. Jeder Eintrag führt dorthin, wo der Text liegt.")),
                 Arguments.of("pt", Map.of(
-                        "eyebrow", "Publicações",
-                        "heading", "Textos",
+                        "eyebrow", "Artigos e relatórios",
+                        "heading", "Publicações",
                         "intro", "Artigos sobre tipos de sessão e sobre ferramentas que verificam o código face à sua"
                                 + " especificação, os mais recentes primeiro. Cada um leva ao sítio onde o texto está.")));
     }
 
     @ParameterizedTest(name = "{0}")
     @MethodSource("heads")
-    @DisplayName("WR-HEAD-05 the seed answers the agreed head of the Writing page in every language")
+    @DisplayName("WR-HEAD-05 the seed answers the agreed head of the Publications page in every language")
     void answersTheSeededHead(String lang, Map<String, String> expected) throws Exception {
-        HttpResponse<String> response = get("/api/content/writing/head?lang=" + lang);
+        HttpResponse<String> response = get("/api/content/publications/head?lang=" + lang);
 
         assertThat(response.statusCode()).isEqualTo(200);
         Map<String, String> head = JsonMapper.builder().build().readValue(response.body(),
                 new TypeReference<Map<String, String>>() {});
         assertThat(head).isEqualTo(expected);
         assertThat(head.values()).allSatisfy(text -> assertThat(text).isNotBlank());
+    }
+
+    @ParameterizedTest(name = "{0}")
+    @ValueSource(strings = {"head", "texts"})
+    @DisplayName("PUB-07 nothing is stored under the Writing page's old key")
+    void storesNothingUnderTheOldKey(String section) throws Exception {
+        HttpResponse<String> response = get("/api/content/writing/" + section + "?lang=en");
+
+        assertThat(response.statusCode()).isEqualTo(404);
     }
 
     private static final String PDF = "/assets/pdfs/SessionTypeStateSpacesFormLattices-CameraReady.pdf";
@@ -125,10 +134,10 @@ class WritingSeedIntegrationTest {
 
     @ParameterizedTest(name = "{0}")
     @ValueSource(strings = {"en", "de", "pt"})
-    @DisplayName("WR-LIST-13 the seed answers the four texts of the Writing page in every language, none empty")
+    @DisplayName("WR-LIST-13 the seed answers the four texts of the Publications page in every language, none empty")
     @SuppressWarnings("unchecked")
     void answersTheSeededTexts(String lang) throws Exception {
-        HttpResponse<String> response = get("/api/content/writing/texts?lang=" + lang);
+        HttpResponse<String> response = get("/api/content/publications/texts?lang=" + lang);
 
         assertThat(response.statusCode()).isEqualTo(200);
         Map<String, Object> texts = JsonMapper.builder().build().readValue(response.body(),

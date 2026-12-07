@@ -36,7 +36,7 @@ describe('ZcDesktopMenuItems', () => {
   it('SHELL-04: links to the pages in German on a German page, without contact', async () => {
     TestBed.inject(I18nService).setLanguage('de');
     await fixture.whenStable();
-    expect(hrefs()).toEqual(['/de/software', '/de/research', '/de/writing', '/de/about']);
+    expect(hrefs()).toEqual(['/de/software', '/de/research', '/de/publications', '/de/about']);
   });
 
   it('SHELL-04: follows a change of language without a reload, /pt/about', async () => {
@@ -45,10 +45,10 @@ describe('ZcDesktopMenuItems', () => {
     await fixture.whenStable();
     i18n.setLanguage('pt');
     await fixture.whenStable();
-    expect(hrefs()).toEqual(['/pt/software', '/pt/research', '/pt/writing', '/pt/about']);
+    expect(hrefs()).toEqual(['/pt/software', '/pt/research', '/pt/publications', '/pt/about']);
   });
 
-  it('WR-PAGE-06 (SHELL-11): reads Software, Forschung, Texte, Über mich on a German page', async () => {
+  it('WR-PAGE-06 (SHELL-11): reads Software, Forschung, Publikationen, Über mich on a German page', async () => {
     TestBed.inject(I18nService).setLanguage('de');
     await fixture.whenStable();
     const links = [...(fixture.nativeElement as HTMLElement).querySelectorAll('a')].map(
@@ -57,7 +57,7 @@ describe('ZcDesktopMenuItems', () => {
     expect(links).toEqual([
       'Software → /de/software',
       'Forschung → /de/research',
-      'Texte → /de/writing',
+      'Publikationen → /de/publications',
       'Über mich → /de/about',
     ]);
   });
@@ -73,7 +73,7 @@ describe('ZcDesktopMenuItems', () => {
     const i18nService = TestBed.inject(I18nService);
     i18nService.setLanguage('de');
     const items = component.navItems();
-    expect(items[2].label).toBe('Texte');
+    expect(items[2].label).toBe('Publikationen');
   });
 });
 
@@ -121,11 +121,11 @@ describe('ZcDesktopMenuItems on a page of the site', () => {
     expect(current.map((a) => a.getAttribute('href'))).toEqual(['/de/software']);
   });
 
-  it('WR-PAGE-07: marks Texte as the page you are on, on /de/writing, and only it', async () => {
+  it('WR-PAGE-07: marks Publikationen as the page you are on, on /de/publications, and only it', async () => {
     TestBed.configureTestingModule({
       providers: [
         provideRouter(
-          ['software', 'research', 'writing', 'about'].map((page) => ({
+          ['software', 'research', 'publications', 'about'].map((page) => ({
             path: `de/${page}`,
             component: AnyPage,
           })),
@@ -134,12 +134,12 @@ describe('ZcDesktopMenuItems on a page of the site', () => {
     }).overrideComponent(ZcDesktopMenuItems, { set: { schemas: [NO_ERRORS_SCHEMA] } });
     TestBed.inject(I18nService).setLanguage('de');
     const fixture = TestBed.createComponent(ZcDesktopMenuItems);
-    await TestBed.inject(Router).navigateByUrl('/de/writing');
+    await TestBed.inject(Router).navigateByUrl('/de/publications');
     await fixture.whenStable();
 
     const current = [...(fixture.nativeElement as HTMLElement).querySelectorAll('a[aria-current="page"]')];
     expect(current.map((a) => `${a.textContent?.trim()} → ${a.getAttribute('href')}`)).toEqual([
-      'Texte → /de/writing',
+      'Publikationen → /de/publications',
     ]);
   });
 });

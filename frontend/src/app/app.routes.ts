@@ -21,8 +21,8 @@ const pages: Routes = [
     loadChildren: () => import('./pages/research/research.routes').then((m) => m.RESEARCH_ROUTES),
   },
   {
-    path: 'writing',
-    loadChildren: () => import('./pages/writing/writing.routes').then((m) => m.WRITING_ROUTES),
+    path: 'publications',
+    loadChildren: () => import('./pages/publications/publications.routes').then((m) => m.PUBLICATIONS_ROUTES),
   },
   // 'work' and 'paedagogik' are hidden until their content is fine-tuned. The page
   // components live on under pages/ — restore the routes here and the nav entries in

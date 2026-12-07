@@ -28,7 +28,7 @@ const texts = (html, tag, cls) =>
 // The page's own content: its <main>, without the shell around it.
 const main = (html) => html.match(/<main\b[^>]*>(.*?)<\/main>/s)?.[1] ?? '';
 
-// The shared page head (D13 in writing.md).
+// The shared page head (D13 in publications.md).
 const head = (html) => ({
   eyebrow: texts(html, 'p', 'page-head__eyebrow'),
   h1: texts(html, 'h1'),
@@ -142,11 +142,11 @@ test('ABOUT-06: the About page downloads its own text, and no other page’s', (
     {
       home: holding('en/about', 'I build software, and prove its protocols hold.'),
       software: holding('en/about', 'A monitor that holds a coding agent to its TDD protocol'),
-      writing: holding('en/about', 'Papers on session types, and on tools that check code against its specification'),
+      publications: holding('en/about', 'Papers on session types, and on tools that check code against its specification'),
       research: holding('en/about', 'The state space of every well-formed session type forms a lattice.'),
-      fromOthers: ['home', 'software', 'writing', 'research'].flatMap((other) => holding(`en/${other}`, own)),
+      fromOthers: ['home', 'software', 'publications', 'research'].flatMap((other) => holding(`en/${other}`, own)),
     },
-    { home: [], software: [], writing: [], research: [], fromOthers: [] },
+    { home: [], software: [], publications: [], research: [], fromOthers: [] },
   );
 });
 

@@ -173,9 +173,9 @@ const READ_TRANSFORMS = () =>
   );
 
 for (const [lang, words] of [
-  ['en', ['software', 'research', 'writing', 'about']],
-  ['de', ['Software', 'Forschung', 'Texte', 'Über mich']],
-  ['pt', ['software', 'investigação', 'textos', 'sobre']],
+  ['en', ['software', 'research', 'publications', 'about']],
+  ['de', ['Software', 'Forschung', 'Publikationen', 'Über mich']],
+  ['pt', ['software', 'investigação', 'publicações', 'sobre']],
 ]) {
   for (const width of [1280, 390]) {
     test(`SHELL-16 (D45, D46): at ${width} in ${lang}, the menu's words are its text, with no text-transform`, async () => {
@@ -328,7 +328,7 @@ for (const lang of ['en', 'de', 'pt']) {
   });
 }
 
-for (const route of ['/en/software', '/de/writing', '/pt/research']) {
+for (const route of ['/en/software', '/de/publications', '/pt/research']) {
   for (const width of [390, 768, 1280, 1440]) {
     test(`SHELL-14 (D48): at ${width} on ${route}, header, heading and footer share the column's edges`, async () => {
       const e = EDGE[width];

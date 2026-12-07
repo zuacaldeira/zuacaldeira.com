@@ -1,5 +1,5 @@
-// Acceptance tests for the Writing page in a real browser: on a phone, by keyboard, and the list's
-// contrast in light and dark (WR-PAGE-11 to 13, WR-LIST-14 in docs/examples/writing.md).
+// Acceptance tests for the Publications page in a real browser: on a phone, by keyboard, and the list's
+// contrast in light and dark (WR-PAGE-11 to 13, WR-LIST-14 in docs/examples/publications.md).
 // Run `npm run build` first, then `npm run acceptance:browser`. CHROMIUM_PATH picks a Chromium of
 // your own, as in shell-phone.test.mjs.
 import { test, before, after } from 'node:test';
@@ -71,8 +71,8 @@ const open = async (path, width, colorScheme = 'light') => {
 };
 
 for (const lang of ['en', 'de', 'pt']) {
-  test(`WR-PAGE-11: /${lang}/writing fits a 390 px phone: no sideways scroll, nothing in main past 390`, async () => {
-    const { context, page } = await open(`/${lang}/writing`, 390);
+  test(`WR-PAGE-11: /${lang}/publications fits a 390 px phone: no sideways scroll, nothing in main past 390`, async () => {
+    const { context, page } = await open(`/${lang}/publications`, 390);
     try {
       const measured = await page.evaluate(() => ({
         page: document.documentElement.scrollWidth,
@@ -88,17 +88,17 @@ for (const lang of ['en', 'de', 'pt']) {
   });
 }
 
-test('WR-PAGE-12: every link on the Writing page is at least 44 px tall at 390 px', async () => {
+test('WR-PAGE-12: every link on the Publications page is at least 44 px tall at 390 px', async () => {
   for (const lang of ['en', 'de', 'pt']) {
-    const { context, page } = await open(`/${lang}/writing`, 390);
+    const { context, page } = await open(`/${lang}/publications`, 390);
     try {
       const links = await page.evaluate(() =>
         [...document.querySelectorAll('main a')]
           .filter((el) => el.getClientRects().length > 0)
           .map((el) => ({ text: el.textContent.trim().slice(0, 30), height: el.getBoundingClientRect().height })),
       );
-      assert.equal(links.length, 4, `/${lang}/writing: the four texts' links are read`);
-      assert.deepEqual(links.filter(({ height }) => height < 44), [], `/${lang}/writing`);
+      assert.equal(links.length, 4, `/${lang}/publications: the four texts' links are read`);
+      assert.deepEqual(links.filter(({ height }) => height < 44), [], `/${lang}/publications`);
     } finally {
       await context.close();
     }
@@ -106,15 +106,15 @@ test('WR-PAGE-12: every link on the Writing page is at least 44 px tall at 390 p
 });
 
 for (const width of [390, 1280]) {
-  test(`WR-PAGE-13: on /de/writing at ${width} px, Tab then Enter moves focus to the main content`, async () => {
-    const { context, page } = await open('/de/writing', width);
+  test(`WR-PAGE-13: on /de/publications at ${width} px, Tab then Enter moves focus to the main content`, async () => {
+    const { context, page } = await open('/de/publications', width);
     try {
       await page.keyboard.press('Tab');
       const first = await page.evaluate(() => document.activeElement?.textContent?.trim());
       assert.equal(first, 'Zum Hauptinhalt springen');
       await page.keyboard.press('Enter');
       await page.waitForFunction(() => document.activeElement?.id === 'main-content', null, { timeout: 5000 });
-      assert.equal(new URL(page.url()).pathname, '/de/writing');
+      assert.equal(new URL(page.url()).pathname, '/de/publications');
     } finally {
       await context.close();
     }
@@ -123,8 +123,8 @@ for (const width of [390, 1280]) {
 
 for (const lang of ['en', 'de']) {
   for (const theme of ['light', 'dark']) {
-    test(`WR-LIST-14: on /${lang}/writing (1280, ${theme}), every text in the list is at 4.5:1 or more`, async () => {
-      const { context, page } = await open(`/${lang}/writing`, 1280, theme);
+    test(`WR-LIST-14: on /${lang}/publications (1280, ${theme}), every text in the list is at 4.5:1 or more`, async () => {
+      const { context, page } = await open(`/${lang}/publications`, 1280, theme);
       try {
         const texts = await contrastsIn(page, 'section.wr-texts');
         assert.ok(

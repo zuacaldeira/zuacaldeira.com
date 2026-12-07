@@ -23,7 +23,7 @@ const texts = (html, tag, cls) =>
     .filter(([, attrs]) => !cls || new RegExp(`class="[^"]*\\b${cls}\\b`).test(attrs))
     .map(([, , inner]) => text(inner));
 
-// The shared page head (D13 in writing.md).
+// The shared page head (D13 in publications.md).
 const head = (html) => ({
   eyebrow: texts(html, 'p', 'page-head__eyebrow'),
   h1: texts(html, 'h1'),
@@ -174,10 +174,10 @@ test('RS-PAGE-06 (D11): the Research page downloads its own text, and no other p
     {
       home: holding('en/research', 'I build software, and prove its protocols hold.'),
       software: holding('en/research', 'A monitor that holds a coding agent to its TDD protocol'),
-      writing: holding('en/research', 'Papers on session types, and on tools that check code against its specification'),
+      publications: holding('en/research', 'Papers on session types, and on tools that check code against its specification'),
       fromHome: holding('en/home', own),
     },
-    { home: [], software: [], writing: [], fromHome: [] },
+    { home: [], software: [], publications: [], fromHome: [] },
   );
 });
 
@@ -460,7 +460,7 @@ test('RS-MORE-01: the page ends with earlier papers and the research profile', (
       last: 'rs-more',
       heading: ['More research'],
       links: [
-        { label: 'Earlier papers (2007–2010)', href: '/en/writing', target: null },
+        { label: 'Earlier papers (2007–2010)', href: '/en/publications', target: null },
         { label: 'ResearchGate', href: RESEARCHGATE, target: '_blank' },
       ],
     },
@@ -547,7 +547,7 @@ test('RS-MORE-03: on de and pt the words around the links are translated, Resear
   const closing = (heading, earlier, lang) => ({
     heading: [heading],
     links: [
-      { label: earlier, href: `/${lang}/writing`, target: null },
+      { label: earlier, href: `/${lang}/publications`, target: null },
       { label: 'ResearchGate', href: RESEARCHGATE, target: '_blank' },
     ],
   });

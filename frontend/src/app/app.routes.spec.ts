@@ -18,7 +18,7 @@ describe('App Routes', () => {
     it.each(['en', 'de', 'pt'])('should give %s its own route tree', (lang) => {
       const tree = routes.find((r) => r.path === lang);
       const paths = tree?.children?.map((r) => r.path);
-      expect(paths).toEqual(['home', 'about', 'software', 'research', 'writing', 'running', 'contact']);
+      expect(paths).toEqual(['home', 'about', 'software', 'research', 'publications', 'running', 'contact']);
     });
 
     it('SHELL-09: should have the pages the language links know, SITE_PAGES', () => {
@@ -47,7 +47,7 @@ describe('App Routes', () => {
       ['about', 'About'],
       ['software', 'Software'],
       ['research', 'Research'],
-      ['writing', 'Writing'],
+      ['publications', 'Publications'],
       ['running', 'Running'],
       ['contact', 'Contact'],
     ])('%s should resolve to %s component', async (path, componentName) => {
@@ -99,10 +99,10 @@ describe('App Routes', () => {
       expect(TestBed.inject(DOCUMENT).documentElement.lang).toBe('de');
     });
 
-    it('WR-PAGE-01: should show /de/writing as the Writing page, in German', async () => {
+    it('WR-PAGE-01: should show /de/publications as the Publications page, in German', async () => {
       TestBed.inject(I18nService).setLanguage('en');
-      const harness = await RouterTestingHarness.create('/de/writing');
-      expect(harness.routeNativeElement?.tagName).toBe('APP-WRITING');
+      const harness = await RouterTestingHarness.create('/de/publications');
+      expect(harness.routeNativeElement?.tagName).toBe('APP-PUBLICATIONS');
       expect(TestBed.inject(DOCUMENT).documentElement.lang).toBe('de');
     });
 
@@ -124,7 +124,7 @@ describe('App Routes', () => {
 
     it.each([
       ['/de/software', 'h1', 'heading de'],
-      ['/de/writing', 'h1', 'writing heading de'],
+      ['/de/publications', 'h1', 'publications heading de'],
       ['/pt/home', 'h1', 'headline pt'],
       ['/', 'h1', 'headline en'],
     ])('SW-PAGE-14: %s brings its own text with its route', async (url, selector, text) => {
