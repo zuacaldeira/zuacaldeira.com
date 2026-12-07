@@ -12,6 +12,8 @@ const SECTIONS = [
   ['software', 'proof'],
   ['publications', 'head'],
   ['publications', 'texts'],
+  ['blog', 'head'],
+  ['blog', 'empty'],
   ['research', 'head'],
   ['research', 'paper'],
   ['research', 'results'],

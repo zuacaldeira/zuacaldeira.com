@@ -105,6 +105,7 @@ const everything = () => {
     shared: { paper: all(paperIn) },
     software: { head: all(headIn), lead: all(leadIn), work: all(workIn), how: all(howIn), proof: all(proofIn) },
     publications: { head: all(headIn), texts: all(textsIn) },
+    blog: { head: all(headIn), empty: all((lang) => ({ heading: `heading ${lang}` })) },
     research: {
       head: all(headIn),
       paper: all((lang) => ({ kind: `kind ${lang}`, abstract: 'We prove …' })),
@@ -194,6 +195,28 @@ test('WR-PAGE-09: the Publications list missing in pt stops the build, naming pa
 
   await assert.rejects(fetchContent(api.url), {
     message: 'No content for page publications, section texts, language pt (404)',
+  });
+});
+
+test('BLOG-PAGE-08: a Blog head missing in de stops the build, naming page, section and language', async (t) => {
+  const stored = everything();
+  delete stored.blog.head.de;
+  const api = await fakeApi(stored);
+  t.after(api.close);
+
+  await assert.rejects(fetchContent(api.url), {
+    message: 'No content for page blog, section head, language de (404)',
+  });
+});
+
+test('BLOG-PAGE-08: the Blog empty state missing in pt stops the build, naming page, section and language', async (t) => {
+  const stored = everything();
+  delete stored.blog.empty.pt;
+  const api = await fakeApi(stored);
+  t.after(api.close);
+
+  await assert.rejects(fetchContent(api.url), {
+    message: 'No content for page blog, section empty, language pt (404)',
   });
 });
 
