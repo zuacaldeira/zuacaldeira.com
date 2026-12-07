@@ -1,6 +1,6 @@
 # Build spec: Blog page, a post page, and Publications (Writing renamed)
 
-Status: **mock-up for Zua's decision (BLOG-01, 2026-12-07), made in batch: nothing below is agreed.**
+Status: **option A taken on 2026-12-07 by the session in Zua's seat (the recommendation), with every default below; Zua may change any of them.** Cases in `docs/examples/blog.md`.
 The recommendation is option A. Defaults for every open question are under "Defaults for Zua",
 each one changeable. Visual reference: `blog.html` beside this file (`#opt=a&p=list`), or
 `index.html` to compare; screenshots in `screenshots/`. Mock-ups are not production code: do not
