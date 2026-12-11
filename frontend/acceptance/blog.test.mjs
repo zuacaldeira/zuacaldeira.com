@@ -142,75 +142,87 @@ test('BLOG-PAGE-07: the Blog page downloads only its own text', () => {
   );
 });
 
-const EMPTY = {
-  en: [
-    'No posts yet',
-    'The first one is on its way. After that, about one a week: what I am learning, and what the lab is trying out.',
-    'Weekly, from December 2026',
-    'Read the papers',
-    'Follow on LinkedIn',
-    'opens in a new tab',
-  ],
-  de: [
-    'Noch keine Beiträge',
-    'Der erste ist unterwegs. Danach etwa einer pro Woche: was ich gerade lerne und was im Labor ausprobiert wird.',
-    'Wöchentlich, ab Dezember 2026',
-    'Die Paper lesen',
-    'Auf LinkedIn folgen',
-    'öffnet in einem neuen Tab',
-  ],
-  pt: [
-    'Ainda não há posts',
-    'O primeiro está a caminho. Depois, mais ou menos um por semana: o que estou a aprender e o que o laboratório anda a experimentar.',
-    'Semanal, a partir de dezembro de 2026',
-    'Ler os artigos',
-    'Seguir no LinkedIn',
-    'abre num novo separador',
-  ],
+// Slice 2 (BLOG-02): the seed holds one post, the sample, so the built pages show the list and
+// no empty card. The empty card's cases (BLOG-EMPTY-01 to 03) are held by the unit specs with
+// content that has no posts (blog.spec.ts).
+const SAMPLE = {
+  title: 'Sample post: how a post will look here',
+  summary: "A placeholder on the preview only: it shows a post's row and tile until the first real post replaces it.",
+};
+const ROW = {
+  en: { date: '11 Dec 2026', topic: 'Lab', mins: '1 min read', lang: null, linkedin: 'Also on LinkedIn', newTab: 'opens in a new tab', sample: 'Sample', panel: '1 post, one tile', topics: ['Learning', 'Lab'] },
+  de: { date: '11. Dez. 2026', topic: 'Labor', mins: '1 Min. Lesezeit', lang: 'Auf Englisch', linkedin: 'Auch auf LinkedIn', newTab: 'öffnet in einem neuen Tab', sample: 'Beispiel', panel: '1 Beitrag, eine Kachel', topics: ['Lernen', 'Labor'] },
+  pt: { date: '11 dez. 2026', topic: 'Laboratório', mins: '1 min de leitura', lang: 'Em inglês', linkedin: 'Também no LinkedIn', newTab: 'abre num novo separador', sample: 'Exemplo', panel: '1 post, um azulejo', topics: ['Aprendizagem', 'Laboratório'] },
 };
 
-test('BLOG-EMPTY-01: with no posts the page says so in its language, and has no list of posts', () => {
+// The list's <section class="post-rows"> and its rows.
+const list = (html) => html.match(/<section\b[^>]*class="[^"]*\bpost-rows\b[^"]*"[^>]*>(.*?)<\/section>/s)?.[1] ?? '';
+const rows = (html) => [...list(html).matchAll(/<li\b[^>]*class="[^"]*\bpost\b[^"]*"[^>]*>(.*?)<\/li>/gs)].map(([, inner]) => inner);
+
+test('BLOG-LIST-01: with a post, the page lists it under a hidden heading and shows no empty card', () => {
+  const html = page('en/blog');
+  assert.equal(rows(html).length, 1);
+  assert.match(list(html), /<h2\b[^>]*class="[^"]*\bvisually-hidden\b[^"]*"[^>]*>\s*Blog\s*<\/h2>/);
+  assert.doesNotMatch(html, /class="[^"]*\bblog-empty\b/);
+});
+
+test('BLOG-LIST-02 to 04, SAMPLE-01: a row shows the date, topic, sample tag, title and summary in the page language', () => {
   for (const lang of LANGS) {
-    const card = empty(page(`${lang}/blog`));
-    const [heading, sentence, when] = EMPTY[lang];
+    const [row] = rows(page(`${lang}/blog`));
+    const want = ROW[lang];
+    assert.match(row, /<time\b[^>]*datetime="2026-12-11"[^>]*>/, lang);
     assert.deepEqual(
-      { h2: texts(card, 'h2'), p: texts(card, 'p').slice(0, 2) },
-      { h2: [heading], p: [sentence, when] },
+      {
+        date: texts(row, 'time'),
+        topic: texts(row, 'span', 'post__topic'),
+        sample: texts(row, 'span', 'post__sample'),
+        title: texts(row, 'h3', 'post__title'),
+        summary: texts(row, 'p', 'post__summary'),
+      },
+      { date: [want.date], topic: [want.topic], sample: [want.sample], title: [SAMPLE.title], summary: [SAMPLE.summary] },
       lang,
     );
-    assert.doesNotMatch(page(`${lang}/blog`), /class="[^"]*\bpost-rows\b/, `${lang}: a list of posts`);
+    const english = [...row.matchAll(/<(h3|p)\b[^>]*class="[^"]*\bpost__(title|summary)\b[^"]*"([^>]*)>/g)].map(
+      ([tag]) => /\slang="en"/.test(tag),
+    );
+    assert.deepEqual(english, lang === 'en' ? [false, false] : [true, true], `${lang}: lang="en"`);
+    assert.doesNotMatch(row, /2026-12-11<|>\s*2026-12-11/, `${lang}: the ISO date as text`);
   }
 });
 
-test('BLOG-EMPTY-02: the card leads to Publications in this tab and to LinkedIn in a new tab, and says so', () => {
+test('BLOG-LIST-05, 06: a row says its reading time, that it is English, and links LinkedIn in a new tab', () => {
   for (const lang of LANGS) {
-    const [, , , papers, follow, newTab] = EMPTY[lang];
-    const card = empty(page(`${lang}/blog`));
+    const [row] = rows(page(`${lang}/blog`));
+    const want = ROW[lang];
+    assert.deepEqual(texts(row, 'p', 'post__mins'), [want.mins], lang);
+    assert.deepEqual(texts(row, 'p', 'post__lang'), want.lang ? [want.lang] : [], lang);
     assert.deepEqual(
-      links(card),
+      links(row),
       [
-        { href: `/${lang}/publications`, target: null, rel: null, text: papers },
         {
           href: 'https://linkedin.com/in/zuacaldeira',
           target: '_blank',
           rel: 'noopener noreferrer',
-          text: `${follow} ↗ (${newTab})`,
+          text: `${want.linkedin} ↗ (${want.newTab})`,
         },
       ],
       lang,
     );
-    assert.match(card, /<span[^>]*aria-hidden="true"[^>]*>↗<\/span>/, `${lang}: the arrow is read aloud`);
   }
 });
 
-test('BLOG-EMPTY-03: the untiled panel is a picture: hidden from screen readers, six tiles, its legend in words', () => {
-  const LEGEND = { en: 'One tile per post', de: 'Eine Kachel pro Beitrag', pt: 'Um azulejo por post' };
+test('BLOG-TILES-01, 02, 04: one tile per post named by it, the hidden "next" tile, the legend in words', () => {
   for (const lang of LANGS) {
     const html = page(`${lang}/blog`);
-    const panel = html.match(/<div\b[^>]*class="[^"]*\bpost-tiles\b[^"]*"[^>]*>(.*?)<\/div>\s*<p\b/s);
-    assert.ok(panel, `${lang}: no tile panel`);
-    assert.match(panel[0], /^<div\b[^>]*aria-hidden="true"/, `${lang}: the panel is read aloud`);
-    assert.equal([...panel[1].matchAll(/class="[^"]*\bpost-tile\b/g)].length, 6, `${lang}: tiles`);
-    assert.deepEqual(texts(html, 'p', 'post-tiles__legend'), [LEGEND[lang]], lang);
+    const want = ROW[lang];
+    const panel = html.match(/<ul\b([^>]*class="[^"]*\bpost-tiles\b[^"]*"[^>]*)>(.*?)<\/ul>/s);
+    assert.ok(panel, `${lang}: no tile list`);
+    assert.match(panel[1], new RegExp(`aria-label="${want.panel}"`), lang);
+    const tiles = [...panel[2].matchAll(/<li\b([^>]*)>/g)].map(([, attrs]) => attrs);
+    assert.equal(tiles.length, 2, `${lang}: the post's tile and the next tile`);
+    assert.match(panel[2], new RegExp(`role="img"[^>]*aria-label="${SAMPLE.title} \\(${want.date}\\)"|aria-label="${SAMPLE.title} \\(${want.date}\\)"[^>]*role="img"`), lang);
+    assert.match(tiles[1], /aria-hidden="true"/, `${lang}: the next tile is read aloud`);
+    assert.doesNotMatch(panel[2], /post-tile--ghost/, `${lang}: ghost tiles`);
+    assert.deepEqual(texts(html, 'span', 'post-tiles__legend-item'), [want.panel, ...want.topics], lang);
   }
 });

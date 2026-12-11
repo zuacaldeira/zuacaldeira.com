@@ -258,10 +258,41 @@ export interface BlogEmpty {
   readonly tiles: string;
 }
 
-/** The Blog page's text, `@page-content/blog` (docs/examples/blog.md); posts join in slice 2. */
+/** One post in the list, English in every language (BLOG-LIST-01 to 08, S4 in blog.md). */
+export interface BlogPost {
+  readonly slug: string;
+  /** ISO date, shown only through `postDate` (BLOG-LIST-02). */
+  readonly date: string;
+  readonly topic: 'learn' | 'lab';
+  readonly title: string;
+  readonly summary: string;
+  readonly minutes: number;
+  readonly linkedin: string | null;
+  /** The preview's sample post, tagged on the page and refused by production's build (S1, S2). */
+  readonly sample?: boolean;
+}
+
+/** One language's list of posts, `blog/posts`: the labels in that language, the posts in English. */
+export interface BlogPosts {
+  readonly topics: Readonly<Record<BlogPost['topic'], string>>;
+  /** `{n}` stands for the minutes. */
+  readonly minutes: string;
+  readonly inEnglish: string;
+  readonly linkedin: string;
+  readonly newTab: string;
+  readonly sample: string;
+  /** The panel's name and legend for one post and for several; `{n}` stands for the count. */
+  readonly panelOne: string;
+  readonly panelMany: string;
+  /** Newest first. */
+  readonly items: readonly BlogPost[];
+}
+
+/** The Blog page's text, `@page-content/blog` (docs/examples/blog.md). */
 export interface BlogContent {
   readonly head: Readonly<Record<Language, PageHead>>;
   readonly empty: Readonly<Record<Language, BlogEmpty>>;
+  readonly posts: Readonly<Record<Language, BlogPosts>>;
 }
 
 /** The content the build took from the API before prerendering (D25: scripts/fetch-content.mjs). */

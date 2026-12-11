@@ -6,6 +6,7 @@ import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.util.List;
 import java.util.Map;
 import java.util.stream.Stream;
 
@@ -100,6 +101,64 @@ class BlogSeedIntegrationTest {
     @DisplayName("BLOG-HEAD-04 the seed answers the Blog page's empty state in every language")
     void answersTheSeededEmptyState(String lang, Map<String, String> expected) throws Exception {
         assertSeeded("/api/content/blog/empty?lang=" + lang, expected);
+    }
+
+    /** The one post in the seed: the sample, on the preview only (BLOG-SAMPLE-01 to 05, S1, S2). */
+    private static final Map<String, Object> SAMPLE = Map.of(
+            "slug", "sample-post",
+            "date", "2026-12-11",
+            "topic", "lab",
+            "title", "Sample post: how a post will look here",
+            "summary", "A placeholder on the preview only: it shows a post's row and tile until the first real"
+                    + " post replaces it.",
+            "minutes", 1,
+            "linkedin", "https://linkedin.com/in/zuacaldeira",
+            "sample", true);
+
+    static Stream<Arguments> posts() {
+        return Stream.of(
+                Arguments.of("en", Map.of(
+                        "topics", Map.of("learn", "Learning", "lab", "Lab"),
+                        "minutes", "{n} min read",
+                        "inEnglish", "In English",
+                        "linkedin", "Also on LinkedIn",
+                        "newTab", "opens in a new tab",
+                        "sample", "Sample",
+                        "panelOne", "{n} post, one tile",
+                        "panelMany", "{n} posts, one tile each",
+                        "items", List.of(SAMPLE))),
+                Arguments.of("de", Map.of(
+                        "topics", Map.of("learn", "Lernen", "lab", "Labor"),
+                        "minutes", "{n} Min. Lesezeit",
+                        "inEnglish", "Auf Englisch",
+                        "linkedin", "Auch auf LinkedIn",
+                        "newTab", "öffnet in einem neuen Tab",
+                        "sample", "Beispiel",
+                        "panelOne", "{n} Beitrag, eine Kachel",
+                        "panelMany", "{n} Beiträge, je eine Kachel",
+                        "items", List.of(SAMPLE))),
+                Arguments.of("pt", Map.of(
+                        "topics", Map.of("learn", "Aprendizagem", "lab", "Laboratório"),
+                        "minutes", "{n} min de leitura",
+                        "inEnglish", "Em inglês",
+                        "linkedin", "Também no LinkedIn",
+                        "newTab", "abre num novo separador",
+                        "sample", "Exemplo",
+                        "panelOne", "{n} post, um azulejo",
+                        "panelMany", "{n} posts, um azulejo cada",
+                        "items", List.of(SAMPLE))));
+    }
+
+    @ParameterizedTest(name = "{0}")
+    @MethodSource("posts")
+    @DisplayName("BLOG-LIST-08 the seed answers the posts with the labels in every language, the posts in English")
+    void answersTheSeededPosts(String lang, Map<String, Object> expected) throws Exception {
+        HttpResponse<String> response = get("/api/content/blog/posts?lang=" + lang);
+
+        assertThat(response.statusCode()).isEqualTo(200);
+        Map<String, Object> body = JsonMapper.builder().build().readValue(response.body(),
+                new TypeReference<Map<String, Object>>() {});
+        assertThat(body).isEqualTo(expected);
     }
 
     private void assertSeeded(String path, Map<String, String> expected) throws Exception {
