@@ -76,8 +76,11 @@ jobs:
 
       - run: npm ci
 
+      # A sample post is for the preview only (BLOG-SAMPLE-05): main's build refuses it.
       - name: Take the content snapshot
         run: npm run content
+        env:
+          ALLOW_SAMPLE_POSTS: ${{ inputs.preview && '1' || '' }}
 
       - run: npx ng build --configuration production
 

@@ -14,6 +14,7 @@ const SECTIONS = [
   ['publications', 'texts'],
   ['blog', 'head'],
   ['blog', 'empty'],
+  ['blog', 'posts'],
   ['research', 'head'],
   ['research', 'paper'],
   ['research', 'results'],
@@ -28,7 +29,7 @@ const SECTIONS = [
 ];
 const LANGUAGES = ['en', 'de', 'pt'];
 
-export async function fetchContent(api) {
+export async function fetchContent(api, { allowSamplePosts = false } = {}) {
   const snapshot = {};
   for (const [page, section] of SECTIONS) {
     for (const lang of LANGUAGES) {
@@ -44,6 +45,13 @@ export async function fetchContent(api) {
       const body = await response.json();
       if (strings(body).some((s) => s.includes('[['))) {
         throw new Error(`Unfinished text (a gap marker) in page ${page}, section ${section}, language ${lang}`);
+      }
+      // A sample post is for the preview only (BLOG-SAMPLE-03, S2 in blog.md): production refuses it.
+      const sample = !allowSamplePosts && (body.items ?? []).find((item) => page === 'blog' && item.sample);
+      if (sample) {
+        throw new Error(
+          `Sample post ${sample.slug} in blog/posts: the preview only (ALLOW_SAMPLE_POSTS=1); replace it with a real post before building for production`,
+        );
       }
       ((snapshot[page] ??= {})[section] ??= {})[lang] = body;
     }
@@ -73,7 +81,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const api = process.env.CONTENT_API ?? 'http://127.0.0.1:8081';
   const out = fileURLToPath(new URL('../src/app/content/generated', import.meta.url));
   try {
-    writeSnapshot(await fetchContent(api), out);
+    writeSnapshot(await fetchContent(api, { allowSamplePosts: process.env.ALLOW_SAMPLE_POSTS === '1' }), out);
     console.log(`Content snapshot from ${api} written to ${out}`);
   } catch (error) {
     console.error(error.message);

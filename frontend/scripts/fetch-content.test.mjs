@@ -105,7 +105,11 @@ const everything = () => {
     shared: { paper: all(paperIn) },
     software: { head: all(headIn), lead: all(leadIn), work: all(workIn), how: all(howIn), proof: all(proofIn) },
     publications: { head: all(headIn), texts: all(textsIn) },
-    blog: { head: all(headIn), empty: all((lang) => ({ heading: `heading ${lang}` })) },
+    blog: {
+      head: all(headIn),
+      empty: all((lang) => ({ heading: `heading ${lang}` })),
+      posts: all((lang) => ({ minutes: `{n} min ${lang}`, items: [{ slug: 'a-real-post', title: 'A real post' }] })),
+    },
     research: {
       head: all(headIn),
       paper: all((lang) => ({ kind: `kind ${lang}`, abstract: 'We prove …' })),
@@ -272,4 +276,49 @@ test('HOME-HERO-17: an API that cannot be reached stops the build, naming its UR
   await assert.rejects(fetchContent(api.url), {
     message: `The content API cannot be reached at ${api.url}/api/content/home/hero?lang=en`,
   });
+});
+
+const withSample = () => {
+  const stored = everything();
+  for (const lang of ['en', 'de', 'pt'])
+    stored.blog.posts[lang].items.unshift({ slug: 'sample-post', title: 'Sample', sample: true });
+  return stored;
+};
+
+test('BLOG-SAMPLE-03: a sample post stops the build unless it is a preview, naming the post', async (t) => {
+  const api = await fakeApi(withSample());
+  t.after(api.close);
+
+  await assert.rejects(fetchContent(api.url), {
+    message:
+      'Sample post sample-post in blog/posts: the preview only (ALLOW_SAMPLE_POSTS=1); replace it with a real post before building for production',
+  });
+});
+
+test('BLOG-SAMPLE-04: the preview build takes the sample post', async (t) => {
+  const stored = withSample();
+  const api = await fakeApi(stored);
+  t.after(api.close);
+
+  assert.deepEqual(await fetchContent(api.url, { allowSamplePosts: true }), stored);
+});
+
+test('BLOG-LIST-08: the Blog posts missing in de stop the build, naming page, section and language', async (t) => {
+  const stored = everything();
+  delete stored.blog.posts.de;
+  const api = await fakeApi(stored);
+  t.after(api.close);
+
+  await assert.rejects(fetchContent(api.url), {
+    message: 'No content for page blog, section posts, language de (404)',
+  });
+});
+
+test('BLOG-SAMPLE-05: only the preview build allows sample posts', () => {
+  const workflow = readFileSync(join(import.meta.dirname, '../../.github/workflows/build-site.yml'), 'utf8');
+  const lines = workflow.split('\n').filter((line) => line.includes('ALLOW_SAMPLE_POSTS'));
+  assert.deepEqual(
+    lines.map((line) => line.trim()),
+    ["ALLOW_SAMPLE_POSTS: ${{ inputs.preview && '1' || '' }}"],
+  );
 });
