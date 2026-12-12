@@ -149,6 +149,251 @@
   font-family: var(--zc-font-mono);
 }
 
+/* Slice 2: the panel as a list of the posts' tiles (BLOG-TILES-01 to 04). */
+ul.post-tiles {
+  margin: 0;
+  list-style: none;
+}
+
+.post-tile__face {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* The glyphs, one per topic (blog-spec.md "The tile panel"); graphics, so --zc-ochre, not the text token. */
+.glyph {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.glyph--learn .glyph__lz {
+  fill: var(--zc-azul-wash);
+  stroke: var(--zc-azul);
+  stroke-width: 2;
+}
+
+.glyph--learn line {
+  stroke: var(--zc-azul);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.glyph--learn circle {
+  fill: var(--zc-azul);
+}
+
+.glyph--learn .glyph__top {
+  fill: var(--zc-ochre);
+}
+
+.glyph--lab .glyph__lz {
+  fill: var(--zc-azul);
+  stroke: var(--zc-azul);
+  stroke-width: 2;
+}
+
+.glyph--lab polyline {
+  fill: none;
+  stroke: var(--zc-on-accent);
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.glyph--lab circle {
+  fill: var(--zc-ochre);
+}
+
+.glyph--next .glyph__lz {
+  fill: none;
+  stroke: var(--zc-edge);
+  stroke-width: 1.6;
+  stroke-dasharray: 4 3;
+}
+
+.glyph--next line {
+  stroke: var(--zc-edge);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+/* The legend: the count, then each glyph with its word, so colour is never the only cue. */
+.post-tiles__legend:has(.post-tiles__legend-item) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--zc-space-2) var(--zc-space-4);
+}
+
+.post-tiles__legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+}
+
+.post-tiles__legend-item .glyph {
+  width: 16px;
+  height: 16px;
+}
+
+/* The list: the Publications row's grid, the date where the year was (blog-spec.md "PostRows"). */
+.post-rows__in {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: clamp(32px, 5vw, 64px) 24px clamp(40px, 6vw, 80px);
+}
+
+.post-rows__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.post {
+  display: grid;
+  gap: var(--zc-space-2);
+  padding-block: var(--zc-space-6);
+  border-top: 1px solid var(--zc-border-light);
+}
+
+.post:last-child {
+  border-bottom: 1px solid var(--zc-border-light);
+}
+
+.post__when {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--zc-space-2) var(--zc-space-3);
+}
+
+.post__date {
+  font-family: var(--zc-font-mono);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--zc-text-heading);
+  white-space: nowrap;
+}
+
+.post__topic {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  font-family: var(--zc-font-mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.02em;
+  color: var(--zc-ochre-text);
+  white-space: nowrap;
+}
+
+.post__topic .glyph {
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+
+/* The sample's tag (S1): plain to see, in the site's tokens (the mock-up's red tag was a note). */
+.post__sample {
+  align-self: flex-start;
+  padding: 1px 6px;
+  border: 1px solid var(--zc-ochre-text);
+  font-family: var(--zc-font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--zc-ochre-text);
+  white-space: nowrap;
+}
+
+.post__body,
+.post__side {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.post__body {
+  gap: var(--zc-space-2);
+}
+
+.post__body > *,
+.post__side > * {
+  margin: 0;
+}
+
+.post__title {
+  font-family: var(--zc-font-heading);
+  font-optical-sizing: auto;
+  font-weight: 600;
+  font-size: 1.375rem;
+  line-height: 1.18;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  color: var(--zc-text-heading);
+}
+
+.post__summary {
+  max-width: 60ch;
+  font-family: var(--zc-font-body);
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--zc-text-body);
+}
+
+.post__side {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--zc-space-4);
+}
+
+.post__mins,
+.post__lang {
+  font-family: var(--zc-font-mono);
+  font-size: 0.8125rem;
+  color: var(--zc-text-muted);
+}
+
+/* An outside link, underlined, 44 px tall, its arrow in the mono face (as WR-LIST-06). */
+.post__linkedin {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  min-height: 44px;
+  font-family: var(--zc-font-body);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--zc-azul);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.post__out {
+  font-family: var(--zc-font-mono);
+  text-decoration: none;
+}
+
+@media (min-width: 900px) {
+  .post {
+    grid-template-columns: 9rem minmax(0, 1fr) minmax(0, 11rem);
+    gap: var(--zc-space-2) clamp(24px, 3vw, 48px);
+  }
+
+  .post__when {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .post__side {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .post-tile {
     animation: none;
@@ -160,7 +405,8 @@
 }
 
 @media (max-width: 599.98px) {
-  .blog-empty__in {
+  .blog-empty__in,
+  .post-rows__in {
     padding-inline: 16px;
   }
 

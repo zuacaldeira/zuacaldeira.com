@@ -9,6 +9,7 @@ export const BLOG_ROUTES: Routes = [
   {
     path: '',
     component: Blog,
-    providers: [{ provide: BLOG_CONTENT, useValue: blog satisfies BlogContent }],
+    // A JSON import reads a post's topic as a string; the API and its seed test hold it to learn | lab.
+    providers: [{ provide: BLOG_CONTENT, useValue: blog as BlogContent }],
   },
 ];

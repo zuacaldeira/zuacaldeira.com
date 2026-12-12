@@ -1,5 +1,7 @@
-// Acceptance tests for the Blog page in a real browser: on a phone, and the empty card's contrast in
-// light and dark (BLOG-PAGE-09, BLOG-EMPTY-04 in docs/examples/blog.md).
+// Acceptance tests for the Blog page in a real browser: on a phone, the list's contrast in light and
+// dark, and the tiles without motion (BLOG-PAGE-09, BLOG-LIST-09, 10, BLOG-TILES-05 in
+// docs/examples/blog.md). Since slice 2 the seed holds one post (the sample), so the built page shows
+// the list; BLOG-EMPTY-04's card is no longer built (its words are held by the unit specs).
 // Run `npm run build` first, then `npm run acceptance:browser`. CHROMIUM_PATH picks a Chromium of
 // your own, as in shell-phone.test.mjs.
 import { test, before, after } from 'node:test';
@@ -61,8 +63,8 @@ after(async () => {
 });
 
 // Opens a page at a width and theme, once Angular has taken over the prerendered page.
-const open = async (path, width, colorScheme = 'light') => {
-  const context = await browser.newContext({ viewport: { width, height: 844 }, colorScheme });
+const open = async (path, width, colorScheme = 'light', reducedMotion = 'no-preference') => {
+  const context = await browser.newContext({ viewport: { width, height: 844 }, colorScheme, reducedMotion });
   const page = await context.newPage();
   await page.goto(`${origin}${path}`, { waitUntil: 'networkidle' });
   await page.waitForFunction(() => document.querySelectorAll('[ngh]').length === 0, null, { timeout: 15000 });
@@ -71,7 +73,7 @@ const open = async (path, width, colorScheme = 'light') => {
 };
 
 for (const lang of ['en', 'de', 'pt']) {
-  test(`BLOG-PAGE-09: /${lang}/blog fits a 390 px phone, every link in main at least 44 px tall`, async () => {
+  test(`BLOG-PAGE-09, BLOG-LIST-09: /${lang}/blog fits a 390 px phone, every link in main at least 44 px tall`, async () => {
     const { context, page } = await open(`/${lang}/blog`, 390);
     try {
       const measured = await page.evaluate(() => {
@@ -89,7 +91,8 @@ for (const lang of ['en', 'de', 'pt']) {
             .map((el) => el.textContent.trim()),
         };
       });
-      assert.deepEqual(measured, { page: 390, past: [], links: 2, short: [] });
+      // One link in main: the sample post's LinkedIn link (titles are not links until slice 3).
+      assert.deepEqual(measured, { page: 390, past: [], links: 1, short: [] });
     } finally {
       await context.close();
     }
@@ -98,14 +101,14 @@ for (const lang of ['en', 'de', 'pt']) {
 
 for (const lang of ['en', 'de']) {
   for (const theme of ['light', 'dark']) {
-    test(`BLOG-EMPTY-04: on /${lang}/blog (1280, ${theme}), every text in the empty card is at 4.5:1 or more`, async () => {
+    test(`BLOG-LIST-10: on /${lang}/blog (1280, ${theme}), every text in the list and the legend is at 4.5:1 or more`, async () => {
       const { context, page } = await open(`/${lang}/blog`, 1280, theme);
       try {
         const texts = [
-          ...(await contrastsIn(page, 'section.blog-empty')),
+          ...(await contrastsIn(page, 'section.post-rows')),
           ...(await contrastsIn(page, '.post-tiles__legend')),
         ];
-        assert.ok(texts.length >= 6, `the card is read: ${JSON.stringify(texts)}`);
+        assert.ok(texts.length >= 8, `the list is read: ${JSON.stringify(texts)}`);
         assert.deepEqual(texts.filter(({ contrast }) => contrast < 4.5), [], JSON.stringify(texts));
       } finally {
         await context.close();
@@ -113,3 +116,16 @@ for (const lang of ['en', 'de']) {
     });
   }
 }
+
+test('BLOG-TILES-05: with reduced motion wanted, no tile is laid in', async () => {
+  const { context, page } = await open('/en/blog', 1280, 'light', 'reduce');
+  try {
+    const animated = await page.evaluate(() =>
+      [...document.querySelectorAll('.post-tile')].map((el) => getComputedStyle(el).animationName),
+    );
+    assert.ok(animated.length >= 2, `tiles: ${animated.length}`);
+    assert.deepEqual(animated.filter((name) => name !== 'none'), []);
+  } finally {
+    await context.close();
+  }
+});

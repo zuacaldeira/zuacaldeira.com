@@ -188,6 +188,19 @@ export const TEST_CONTENT: ContentSnapshot = {
       newTab: `empty new tab ${lang}`,
       tiles: `empty tiles ${lang}`,
     })),
+    // No posts in the default test content, so the empty card's specs hold (BLOG-EMPTY-01 to 03);
+    // the list's specs give their own items (blog.spec.ts).
+    posts: inEvery((lang) => ({
+      topics: { learn: `learn ${lang}`, lab: `lab ${lang}` },
+      minutes: `{n} min ${lang}`,
+      inEnglish: `in English ${lang}`,
+      linkedin: `linkedin ${lang}`,
+      newTab: `new tab ${lang}`,
+      sample: `sample ${lang}`,
+      panelOne: `{n} post ${lang}`,
+      panelMany: `{n} posts ${lang}`,
+      items: [],
+    })),
   },
   research: {
     head: inEvery(researchHeadIn),
