@@ -96,7 +96,7 @@ describe('Blog', () => {
     });
 
     it('BLOG-LIST-02, 03: dates each row in the page language and names its topic in words', () => {
-      withPosts([post(8), post(2)]);
+      withPosts([post(8, { topic: 'lab' }), post(2, { topic: 'learn' })]);
       const [lab, learn] = rows(render('de'));
       expect(lab.querySelector('time')!.getAttribute('datetime')).toBe('2027-01-08');
       expect(texts(lab, 'time')).toEqual(['8. Jan. 2027']);
@@ -166,7 +166,7 @@ describe('Blog', () => {
     });
 
     it('BLOG-TILES-01, 02: one tile per post named by title and date, then the hidden next tile', () => {
-      withPosts([post(8), post(2)]);
+      withPosts([post(8, { topic: 'lab' }), post(2, { topic: 'learn' })]);
       const page = render('en');
       const panel = page.querySelector('ul.post-tiles')!;
       expect(panel.getAttribute('aria-label')).toBe('2 posts en');
