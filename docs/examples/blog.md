@@ -295,26 +295,26 @@ Decided by the session (no one waits on Zua; Zua may change each):
 
 | ID | In plain words | Given | When | Then | Covered |
 |----|----------------|-------|------|------|---------|
-| BLOG-POST-01 | Every post has a page in every language. | the sample post | the site is built | `/en/blog/sample-post/index.html`, `/de/…`, `/pt/…`, `<html lang>` en, de, pt | |
-| BLOG-POST-02 | The browser tab names the post. | the same | `<title>` is read | "Sample post: how a post will look here — Alexandre Zua Caldeira" | |
-| BLOG-POST-03 | Search engines see one text, the English page. | `/de/blog/sample-post` | the head is read | one `<link rel="canonical" href="https://zuacaldeira.com/en/blog/sample-post">`; the same on en and pt | |
-| BLOG-POST-04 | The menu still says you are in the Blog. | `/pt/blog/sample-post` | the menu is read | blog `aria-current="page"`, no other | |
-| BLOG-POST-05 | The page opens with a way back, the date, the topic and the reading time. | `/de/blog/sample-post` | the head is read | "← Alle Beiträge" → `/de/blog` (44 px), then `<time datetime="2026-12-11">` "11. Dezember 2026", "Labor", "1 Min. Lesezeit"; en "11 December 2026", pt "11 de dezembro de 2026"; the sample's tag | |
-| BLOG-POST-06 | Then the title, the summary and who wrote it. | the same | read | one `<h1>` with the title and the summary as the lede, both `lang="en"` on de and pt; "Von Alexandre Zua Caldeira" (en "By", pt "Por") with "Auch auf LinkedIn ↗" beside it (new tab, said in words) when the post has a URL; "Auf Englisch" on de and pt | |
-| BLOG-POST-07 | The text is the post's, in English. | the same | `<article>` is read | the body's blocks in order, paragraphs as `<p>`, headings as `<h2 id>`; the article `lang="en"` on de and pt | |
-| BLOG-POST-08 | From 900 px a rail lists the post's sections. | a post with two `h2` blocks | the page is read | a `<nav>` named "Auf dieser Seite" (en "On this page", pt "Nesta página"), one link per `h2` to `#<id>`, each 44 px; no rail when the post has no `h2` | |
-| BLOG-POST-09 | The page ends with LinkedIn and the other posts. | a post with a LinkedIn URL, between an older and a newer one | the end is read | "Comment on LinkedIn ↗" (new tab, said in words); a card for the older post ("Older", its title, → its page), one for the newer ("Newer"), and "All posts → Blog" → `/l/blog` | |
-| BLOG-POST-10 | The newest and the oldest post have one neighbour card. | one post | the end is read | no older, no newer card; "All posts" stays | |
-| BLOG-POST-11 | In the web server a post opens straight away. | the web image's nginx | `/de/blog/sample-post`, with a slash | `200` with no redirect; with the slash one `301` | |
-| BLOG-POST-13 | The language links of a post lead to the same post. | `/de/blog/sample-post` | EN, DE, PT are read | `/en/blog/sample-post`, `/de/…` (current), `/pt/…`; found on the first build, where they led to `/l/blog` | |
-| BLOG-POST-12 | A post page fits a phone and reads in light and dark. | `/de/blog/sample-post` at 390; `/en/…` at 1280 light and dark | measured | no horizontal scroll, links 44 px; text 4.5:1 or more | |
+| BLOG-POST-01 | Every post has a page in every language. | the sample post | the site is built | `/en/blog/sample-post/index.html`, `/de/…`, `/pt/…`, `<html lang>` en, de, pt || yes (build, unit, 2026-12-12) |
+| BLOG-POST-02 | The browser tab names the post. | the same | `<title>` is read | "Sample post: how a post will look here — Alexandre Zua Caldeira" || yes (build, unit, 2026-12-12) |
+| BLOG-POST-03 | Search engines see one text, the English page. | `/de/blog/sample-post` | the head is read | one `<link rel="canonical" href="https://zuacaldeira.com/en/blog/sample-post">`; the same on en and pt || yes (build, unit, 2026-12-12) |
+| BLOG-POST-04 | The menu still says you are in the Blog. | `/pt/blog/sample-post` | the menu is read | blog `aria-current="page"`, no other || yes (build, unit, 2026-12-12) |
+| BLOG-POST-05 | The page opens with a way back, the date, the topic and the reading time. | `/de/blog/sample-post` | the head is read | "← Alle Beiträge" → `/de/blog` (44 px), then `<time datetime="2026-12-11">` "11. Dezember 2026", "Labor", "1 Min. Lesezeit"; en "11 December 2026", pt "11 de dezembro de 2026"; the sample's tag || yes (build, unit, 2026-12-12) |
+| BLOG-POST-06 | Then the title, the summary and who wrote it. | the same | read | one `<h1>` with the title and the summary as the lede, both `lang="en"` on de and pt; "Von Alexandre Zua Caldeira" (en "By", pt "Por") with "Auch auf LinkedIn ↗" beside it (new tab, said in words) when the post has a URL; "Auf Englisch" on de and pt || yes (build, unit, 2026-12-12) |
+| BLOG-POST-07 | The text is the post's, in English. | the same | `<article>` is read | the body's blocks in order, paragraphs as `<p>`, headings as `<h2 id>`; the article `lang="en"` on de and pt || yes (build, unit, 2026-12-12) |
+| BLOG-POST-08 | From 900 px a rail lists the post's sections. | a post with two `h2` blocks | the page is read | a `<nav>` named "Auf dieser Seite" (en "On this page", pt "Nesta página"), one link per `h2` to `#<id>`, each 44 px; no rail when the post has no `h2` || yes (build, unit, browser at 1280, 2026-12-12) |
+| BLOG-POST-09 | The page ends with LinkedIn and the other posts. | a post with a LinkedIn URL, between an older and a newer one | the end is read | "Comment on LinkedIn ↗" (new tab, said in words); a card for the older post ("Older", its title, → its page), one for the newer ("Newer"), and "All posts → Blog" → `/l/blog` || yes (unit; build for the one post, 2026-12-12) |
+| BLOG-POST-10 | The newest and the oldest post have one neighbour card. | one post | the end is read | no older, no newer card; "All posts" stays || yes (build, unit, 2026-12-12) |
+| BLOG-POST-11 | In the web server a post opens straight away. | the web image's nginx | `/de/blog/sample-post`, with a slash | `200` with no redirect; with the slash one `301` || yes (nginx, 2026-12-12) |
+| BLOG-POST-13 | The language links of a post lead to the same post. | `/de/blog/sample-post` | EN, DE, PT are read | `/en/blog/sample-post`, `/de/…` (current), `/pt/…`; found on the first build, where they led to `/l/blog` || yes (build, unit, 2026-12-12) |
+| BLOG-POST-12 | A post page fits a phone and reads in light and dark. | `/de/blog/sample-post` at 390; `/en/…` at 1280 light and dark | measured | no horizontal scroll, links 44 px; text 4.5:1 or more || yes (browser, light and dark, 2026-12-12) |
 
 ## 8. The list links its posts (S3 lifted)
 
 | ID | In plain words | Given | When | Then | Covered |
 |----|----------------|-------|------|------|---------|
-| BLOG-LIST-11 | A row's title is the link to its post. | the sample post on /pt/blog | its title is read | `<h3><a href="/pt/blog/sample-post">` with the title, 44 px | |
-| BLOG-TILES-06 | A tile is a link to its post, named by it. | the same | the tile is read | `<a href="/pt/blog/sample-post" aria-label="<title> (<date>)">`, lifting on hover and focus (not under reduced motion) | |
+| BLOG-LIST-11 | A row's title is the link to its post. | the sample post on /pt/blog | its title is read | `<h3><a href="/pt/blog/sample-post">` with the title, 44 px || yes (build, unit, 2026-12-12) |
+| BLOG-TILES-06 | A tile is a link to its post, named by it. | the same | the tile is read | `<a href="/pt/blog/sample-post" aria-label="<title> (<date>)">`, lifting on hover and focus (not under reduced motion) || yes (build, unit, 2026-12-12) |
 
 ## Slice 3: test list
 
@@ -327,3 +327,17 @@ Decided by the session (no one waits on Zua; Zua may change each):
   U6 canonical set and removed on leaving; U7 the list's links (LIST-11, TILES-06); U8 the prerender
   params (every post in every language).
 - **nginx:** BLOG-POST-11. **Browser:** BLOG-POST-12.
+
+**Done 2026-12-12.** Red first: the acceptance file on slice 2's build 9 of 9; the unit specs 16 of 33
+on stubs; `BlogSeedIntegrationTest` 3 of 9 on the test commit (no body, no post labels). The first
+build found three things the specs had not: the language links of a post led to `/l/blog`
+(BLOG-POST-13, red in a unit spec, then fixed), the site's fonts hold no `←` (SHELL-13b; the back
+arrow is drawn), and the page's own `<footer>` misled SHELL-07 (now a `<section>`); SHELL-02 and
+SHELL-04 now walk every built post page too. Compared with the mock-up before the push: the head's
+tile, LinkedIn beside the byline and the end in the text's column were added. Green: unit 319
+(SHELL-12, a focus timing check, timed out in the full run under the client turn's load and passed
+alone), backend 9, `acceptance` 169, `acceptance:browser` 237, `acceptance:nginx` 17. Built pages in
+`docs/mockups/blog/built/post-*.png` and `list-*.png`. Left out (Zua may ask for them): the rail's
+current-section mark and the row-and-tile wash (both need a script, S7), arrows on the Older and
+Newer cards, posts in the sitemap (S6), quotes, code and figures in a body (S5).
+

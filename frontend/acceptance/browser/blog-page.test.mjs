@@ -142,8 +142,8 @@ test('BLOG-POST-12: /de/blog/sample-post fits a 390 px phone, every link in main
         short: links.filter((el) => el.getBoundingClientRect().height < 44).map((el) => el.textContent.trim()),
       };
     });
-    // The way back, Comment on LinkedIn, All posts; the rail is left out under 900 px.
-    assert.deepEqual(measured, { page: 390, links: 3, short: [] });
+    // The way back, Also on LinkedIn, Comment on LinkedIn, All posts; no rail under 900 px.
+    assert.deepEqual(measured, { page: 390, links: 4, short: [] });
   } finally {
     await context.close();
   }
