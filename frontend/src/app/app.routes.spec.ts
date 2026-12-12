@@ -114,6 +114,13 @@ describe('App Routes', () => {
       expect(TestBed.inject(DOCUMENT).documentElement.lang).toBe('de');
     });
 
+    it('BLOG-POST-01: should show /de/blog/<slug> as a post page, in German', async () => {
+      TestBed.inject(I18nService).setLanguage('en');
+      const harness = await RouterTestingHarness.create('/de/blog/some-post');
+      expect(harness.routeNativeElement?.tagName).toBe('APP-POST-PAGE');
+      expect(TestBed.inject(DOCUMENT).documentElement.lang).toBe('de');
+    });
+
     it.each(['de', 'pt'])('HOME-PAGE-01: should set the language from the /%s prefix', async (lang) => {
       TestBed.inject(I18nService).setLanguage('en');
       await RouterTestingHarness.create(`/${lang}/home`);

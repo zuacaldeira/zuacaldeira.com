@@ -50,11 +50,18 @@ SET @posts = JSON_ARRAY(
         'title', 'Sample post: how a post will look here',
         'summary', 'A placeholder on the preview only: it shows a post''s row and tile until the first real post replaces it.',
         'minutes', 1, 'linkedin', 'https://linkedin.com/in/zuacaldeira',
-        'sample', CAST('true' AS JSON)));
+        'sample', CAST('true' AS JSON),
+        'body', JSON_ARRAY(
+            JSON_OBJECT('type', 'p', 'text', 'This is a sample post. It is here so that the post page can be seen on the preview before the first real post, which replaces it.'),
+            JSON_OBJECT('type', 'h2', 'id', 'what-a-post-page-holds', 'text', 'What a post page holds'),
+            JSON_OBJECT('type', 'p', 'text', 'A head with the date, the topic and the reading time; the text, with its sections listed beside it on a wide screen; at the end, a link to comment on LinkedIn and links to the other posts.'),
+            JSON_OBJECT('type', 'h2', 'id', 'where-posts-come-from', 'text', 'Where the posts come from'),
+            JSON_OBJECT('type', 'p', 'text', 'Each post is written by Zua, about once a week: what is being learned, or what the lab is trying out.'))));
 
 INSERT INTO content_section (page, section, lang, body) VALUES
     ('blog', 'posts', 'en', JSON_OBJECT(
         'topics', JSON_OBJECT('learn', 'Learning', 'lab', 'Lab'),
+        'post', JSON_OBJECT('back', 'All posts', 'toc', 'On this page', 'by', 'By', 'discuss', 'Comment on LinkedIn', 'older', 'Older', 'newer', 'Newer'),
         'minutes', '{n} min read',
         'inEnglish', 'In English',
         'linkedin', 'Also on LinkedIn',
@@ -65,6 +72,7 @@ INSERT INTO content_section (page, section, lang, body) VALUES
         'items', CAST(@posts AS JSON))),
     ('blog', 'posts', 'de', JSON_OBJECT(
         'topics', JSON_OBJECT('learn', 'Lernen', 'lab', 'Labor'),
+        'post', JSON_OBJECT('back', 'Alle Beiträge', 'toc', 'Auf dieser Seite', 'by', 'Von', 'discuss', 'Auf LinkedIn kommentieren', 'older', 'Älter', 'newer', 'Neuer'),
         'minutes', '{n} Min. Lesezeit',
         'inEnglish', 'Auf Englisch',
         'linkedin', 'Auch auf LinkedIn',
@@ -75,6 +83,7 @@ INSERT INTO content_section (page, section, lang, body) VALUES
         'items', CAST(@posts AS JSON))),
     ('blog', 'posts', 'pt', JSON_OBJECT(
         'topics', JSON_OBJECT('learn', 'Aprendizagem', 'lab', 'Laboratório'),
+        'post', JSON_OBJECT('back', 'Todos os posts', 'toc', 'Nesta página', 'by', 'Por', 'discuss', 'Comentar no LinkedIn', 'older', 'Anterior', 'newer', 'Seguinte'),
         'minutes', '{n} min de leitura',
         'inEnglish', 'Em inglês',
         'linkedin', 'Também no LinkedIn',

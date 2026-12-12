@@ -1,0 +1,65 @@
+/* The glyphs, one per topic (blog-spec.md "The tile panel"); graphics, so --zc-ochre, not the text token. */
+:host {
+  display: inline-block;
+  flex: none;
+  width: 100%;
+  height: 100%;
+}
+
+.glyph {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.glyph--learn .glyph__lz {
+  fill: var(--zc-azul-wash);
+  stroke: var(--zc-azul);
+  stroke-width: 2;
+}
+
+.glyph--learn line {
+  stroke: var(--zc-azul);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.glyph--learn circle {
+  fill: var(--zc-azul);
+}
+
+.glyph--learn .glyph__top {
+  fill: var(--zc-ochre);
+}
+
+.glyph--lab .glyph__lz {
+  fill: var(--zc-azul);
+  stroke: var(--zc-azul);
+  stroke-width: 2;
+}
+
+.glyph--lab polyline {
+  fill: none;
+  stroke: var(--zc-on-accent);
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.glyph--lab circle {
+  fill: var(--zc-ochre);
+}
+
+.glyph--next .glyph__lz {
+  fill: none;
+  stroke: var(--zc-edge);
+  stroke-width: 1.6;
+  stroke-dasharray: 4 3;
+}
+
+.glyph--next line {
+  stroke: var(--zc-edge);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+

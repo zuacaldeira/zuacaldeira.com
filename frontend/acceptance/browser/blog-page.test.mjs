@@ -129,3 +129,36 @@ test('BLOG-TILES-05: with reduced motion wanted, no tile is laid in', async () =
     await context.close();
   }
 });
+
+test('BLOG-POST-12: /de/blog/sample-post fits a 390 px phone, every link in main at least 44 px tall', async () => {
+  const { context, page } = await open('/de/blog/sample-post', 390);
+  try {
+    const measured = await page.evaluate(() => {
+      const shown = (el) => el.getClientRects().length > 0;
+      const links = [...document.querySelectorAll('main a')].filter(shown);
+      return {
+        page: document.documentElement.scrollWidth,
+        links: links.length,
+        short: links.filter((el) => el.getBoundingClientRect().height < 44).map((el) => el.textContent.trim()),
+      };
+    });
+    // The way back, Comment on LinkedIn, All posts; the rail is left out under 900 px.
+    assert.deepEqual(measured, { page: 390, links: 3, short: [] });
+  } finally {
+    await context.close();
+  }
+});
+
+for (const theme of ['light', 'dark']) {
+  test(`BLOG-POST-12: on /en/blog/sample-post (1280, ${theme}), every text is at 4.5:1 or more, the rail shown`, async () => {
+    const { context, page } = await open('/en/blog/sample-post', 1280, theme);
+    try {
+      const texts = [...(await contrastsIn(page, 'main'))];
+      assert.ok(texts.length >= 12, `the page is read: ${texts.length}`);
+      assert.deepEqual(texts.filter(({ contrast }) => contrast < 4.5), [], JSON.stringify(texts.filter(({ contrast }) => contrast < 4.5)));
+      assert.ok(await page.locator('nav.post-page__rail').isVisible(), 'the rail is hidden at 1280');
+    } finally {
+      await context.close();
+    }
+  });
+}

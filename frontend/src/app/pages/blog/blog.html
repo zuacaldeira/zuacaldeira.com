@@ -1,54 +1,25 @@
-<!-- A tile's glyph (blog-spec.md): learning = an outlined lozenge holding the lattice, lab = a
-     filled one holding a trace, next = a dashed one with a plus. Always a picture: the words are
-     beside it or in the tile's name. -->
-<ng-template #glyph let-kind>
-  <svg class="glyph glyph--{{ kind }}" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
-    <path class="glyph__lz" d="M24 3 45 24 24 45 3 24z" />
-    @switch (kind) {
-      @case ('learn') {
-        <line x1="24" y1="14" x2="16" y2="24" />
-        <line x1="24" y1="14" x2="32" y2="24" />
-        <line x1="16" y1="24" x2="24" y2="34" />
-        <line x1="32" y1="24" x2="24" y2="34" />
-        <circle class="glyph__top" cx="24" cy="14" r="3" />
-        <circle cx="16" cy="24" r="2.6" />
-        <circle cx="32" cy="24" r="2.6" />
-        <circle cx="24" cy="34" r="2.6" />
-      }
-      @case ('lab') {
-        <polyline points="13,27 19,27 22,19 27,31 30,24 35,24" />
-        <circle cx="35" cy="24" r="2.8" />
-      }
-      @default {
-        <line x1="24" y1="17" x2="24" y2="31" />
-        <line x1="17" y1="24" x2="31" y2="24" />
-      }
-    }
-  </svg>
-</ng-template>
-
 <app-page-head [head]="head">
   <div class="blog-panel">
     @if (items.length) {
       <ul class="post-tiles" [attr.aria-label]="panelLabel">
         @for (post of tiles; track post.slug; let i = $index) {
           <li class="post-tile post-tile--{{ post.topic }}" [style]="'--i: ' + i">
-            <span class="post-tile__face" role="img" [attr.aria-label]="post.title + ' (' + date(post) + ')'">
-              <ng-container *ngTemplateOutlet="glyph; context: { $implicit: post.topic }" />
-            </span>
+            <a class="post-tile__face" [routerLink]="href(post)" [attr.aria-label]="post.title + ' (' + date(post) + ')'">
+              <app-post-glyph [kind]="post.topic" />
+            </a>
           </li>
         }
         <li class="post-tile post-tile--next" aria-hidden="true" [style]="'--i: ' + tiles.length">
-          <ng-container *ngTemplateOutlet="glyph; context: { $implicit: 'next' }" />
+          <app-post-glyph [kind]="'next'" />
         </li>
       </ul>
       <p class="post-tiles__legend">
         <span class="post-tiles__legend-item">{{ panelLabel }}</span>
         <span class="post-tiles__legend-item"
-          ><ng-container *ngTemplateOutlet="glyph; context: { $implicit: 'learn' }" />{{ posts.topics.learn }}</span
+          ><app-post-glyph [kind]="'learn'" />{{ posts.topics.learn }}</span
         >
         <span class="post-tiles__legend-item"
-          ><ng-container *ngTemplateOutlet="glyph; context: { $implicit: 'lab' }" />{{ posts.topics.lab }}</span
+          ><app-post-glyph [kind]="'lab'" />{{ posts.topics.lab }}</span
         >
       </p>
     } @else {
@@ -80,7 +51,7 @@
             <div class="post__when">
               <time class="post__date" [attr.datetime]="post.date">{{ date(post) }}</time>
               <span class="post__topic"
-                ><ng-container *ngTemplateOutlet="glyph; context: { $implicit: post.topic }" />{{
+                ><app-post-glyph [kind]="post.topic" />{{
                   posts.topics[post.topic]
                 }}</span
               >
@@ -89,7 +60,9 @@
               }
             </div>
             <div class="post__body">
-              <h3 class="post__title" translate="no" [attr.lang]="englishPage ? null : 'en'">{{ post.title }}</h3>
+              <h3 class="post__title" translate="no" [attr.lang]="englishPage ? null : 'en'">
+                <a [routerLink]="href(post)">{{ post.title }}</a>
+              </h3>
               <p class="post__summary" [attr.lang]="englishPage ? null : 'en'">{{ post.summary }}</p>
             </div>
             <div class="post__side">
