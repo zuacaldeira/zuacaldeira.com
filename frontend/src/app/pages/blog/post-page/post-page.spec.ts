@@ -1,0 +1,149 @@
+import { DOCUMENT } from '@angular/common';
+import { TestBed } from '@angular/core/testing';
+import { Title } from '@angular/platform-browser';
+import { ActivatedRoute, convertToParamMap, provideRouter } from '@angular/router';
+import { BLOG_CONTENT, BlogPost } from '../../../content/content';
+import { provideTestContent, TEST_CONTENT } from '../../../content/content.testing';
+import { I18nService } from '../../../services/i18n.service';
+import { PostPage } from './post-page';
+
+const post = (n: number, extra: Partial<BlogPost> = {}): BlogPost => ({
+  slug: `post-${n}`,
+  date: `2027-01-0${n}`,
+  topic: 'lab',
+  title: `Title ${n}`,
+  summary: `Summary ${n}.`,
+  minutes: n,
+  linkedin: `https://www.linkedin.com/posts/post-${n}`,
+  body: [
+    { type: 'p', text: `Opening ${n}.` },
+    { type: 'h2', id: 'first', text: 'First' },
+    { type: 'p', text: 'One.' },
+    { type: 'h2', id: 'second', text: 'Second' },
+  ],
+  ...extra,
+});
+
+describe('PostPage', () => {
+  const setUp = (items: BlogPost[], slug: string) => {
+    const posts = Object.fromEntries(
+      Object.entries(TEST_CONTENT.blog.posts).map(([lang, labels]) => [lang, { ...labels, items }]),
+    );
+    TestBed.configureTestingModule({
+      providers: [
+        provideTestContent(),
+        provideRouter([]),
+        { provide: ActivatedRoute, useValue: { snapshot: { paramMap: convertToParamMap({ slug }) } } },
+      ],
+    });
+    TestBed.overrideProvider(BLOG_CONTENT, { useValue: { ...TEST_CONTENT.blog, posts } });
+  };
+  const render = (lang: 'en' | 'de' | 'pt') => {
+    TestBed.inject(I18nService).setLanguage(lang);
+    const fixture = TestBed.createComponent(PostPage);
+    fixture.detectChanges();
+    return { page: fixture.nativeElement as HTMLElement, fixture };
+  };
+  const texts = (root: Element, selector: string) =>
+    [...root.querySelectorAll(selector)].map((el) => el.textContent?.replace(/\s+/g, ' ').trim());
+
+  it('BLOG-POST-02: names the tab after the post', () => {
+    setUp([post(3)], 'post-3');
+    render('de');
+    expect(TestBed.inject(Title).getTitle()).toBe('Title 3 — Alexandre Zua Caldeira');
+  });
+
+  it('BLOG-POST-05: opens with the way back, the long date, the topic, the reading time', () => {
+    setUp([post(3, { sample: true })], 'post-3');
+    const head = render('de').page.querySelector('header.post-page__head')!;
+    const back = head.querySelector('a.post-page__back')!;
+    expect(back.getAttribute('href')).toBe('/de/blog');
+    expect(back.textContent?.replace(/\s+/g, ' ').trim()).toBe('back de');
+    expect(head.querySelector('time')!.getAttribute('datetime')).toBe('2027-01-03');
+    expect(texts(head, 'time')).toEqual(['3. Januar 2027']);
+    expect(texts(head, '.post__topic')).toEqual(['lab de']);
+    expect(texts(head, '.post-page__mins')).toEqual(['3 min de']);
+    expect(texts(head, '.post__sample')).toEqual(['sample de']);
+  });
+
+  it('BLOG-POST-06: then the title, the lede, the byline; English said on de', () => {
+    setUp([post(3)], 'post-3');
+    const head = render('de').page.querySelector('header.post-page__head')!;
+    expect(texts(head, 'h1')).toEqual(['Title 3']);
+    expect(head.querySelector('h1')!.getAttribute('lang')).toBe('en');
+    expect(texts(head, '.post-page__lede')).toEqual(['Summary 3.']);
+    expect(texts(head, '.post-page__by')).toEqual(['by de Alexandre Zua Caldeira']);
+    expect(texts(head, '.post-page__lang')).toEqual(['in English de']);
+    const out = head.querySelector('a.post-page__out')!;
+    expect(out.getAttribute('href')).toBe('https://www.linkedin.com/posts/post-3');
+    expect(out.getAttribute('target')).toBe('_blank');
+    expect(out.textContent?.replace(/\s+/g, ' ').trim()).toBe('linkedin de ↗ (new tab de)');
+  });
+
+  it('BLOG-POST-06: on the English page no lang of its own and no language line', () => {
+    setUp([post(3)], 'post-3');
+    const head = render('en').page.querySelector('header.post-page__head')!;
+    expect(head.querySelector('h1')!.getAttribute('lang')).toBeNull();
+    expect(head.querySelector('.post-page__lang')).toBeNull();
+  });
+
+  it('BLOG-POST-07: the article holds the blocks in order, headings with their ids', () => {
+    setUp([post(3)], 'post-3');
+    const article = render('pt').page.querySelector('article')!;
+    expect(article.getAttribute('lang')).toBe('en');
+    expect([...article.children].map((el) => `${el.tagName.toLowerCase()}${el.id ? '#' + el.id : ''} ${el.textContent?.trim()}`)).toEqual([
+      'p Opening 3.',
+      'h2#first First',
+      'p One.',
+      'h2#second Second',
+    ]);
+  });
+
+  it('BLOG-POST-08: the rail links each section, named in the page language', () => {
+    setUp([post(3)], 'post-3');
+    const rail = render('de').page.querySelector('nav.post-page__rail')!;
+    expect(rail.getAttribute('aria-label')).toBe('toc de');
+    expect([...rail.querySelectorAll('a')].map((a) => `${a.textContent?.trim()} → ${a.getAttribute('href')}`)).toEqual([
+      'First → #first',
+      'Second → #second',
+    ]);
+  });
+
+  it('BLOG-POST-08: no rail for a post without sections', () => {
+    setUp([post(3, { body: [{ type: 'p', text: 'Only.' }] })], 'post-3');
+    expect(render('en').page.querySelector('nav.post-page__rail')).toBeNull();
+  });
+
+  it('BLOG-POST-09: the end links LinkedIn, the older and the newer post, and all posts', () => {
+    setUp([post(4), post(3), post(2)], 'post-3');
+    const end = render('en').page.querySelector('section.post-page__end')!;
+    expect(
+      [...end.querySelectorAll('a')].map((a) => ({
+        href: a.getAttribute('href'),
+        target: a.getAttribute('target'),
+        text: a.textContent?.replace(/\s+/g, ' ').trim(),
+      })),
+    ).toEqual([
+      { href: 'https://www.linkedin.com/posts/post-3', target: '_blank', text: 'discuss en ↗ (new tab en)' },
+      { href: '/en/blog/post-2', target: null, text: 'older en Title 2' },
+      { href: '/en/blog/post-4', target: null, text: 'newer en Title 4' },
+      { href: '/en/blog', target: null, text: 'back en → blog heading en' },
+    ]);
+  });
+
+  it('BLOG-POST-10: the newest post has no newer card, and no LinkedIn link without a URL', () => {
+    setUp([post(4, { linkedin: null }), post(3)], 'post-4');
+    const end = render('en').page.querySelector('section.post-page__end')!;
+    expect([...end.querySelectorAll('a')].map((a) => a.getAttribute('href'))).toEqual(['/en/blog/post-3', '/en/blog']);
+  });
+
+  it('BLOG-POST-03: points search engines to the English page, and takes the link away on leaving', () => {
+    setUp([post(3)], 'post-3');
+    const { fixture } = render('pt');
+    const document = TestBed.inject(DOCUMENT);
+    const canonical = () => [...document.head.querySelectorAll('link[rel="canonical"]')].map((l) => l.getAttribute('href'));
+    expect(canonical()).toEqual(['https://zuacaldeira.com/en/blog/post-3']);
+    fixture.destroy();
+    expect(canonical()).toEqual([]);
+  });
+});

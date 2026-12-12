@@ -1,0 +1,310 @@
+/* A post's page (blog-spec.md "PostPage"), in the site's tokens; no new colour. */
+/* The head on the lozenge tile, as the shared page head draws it (page-head.css). */
+.post-page__head {
+  --grout: color-mix(in oklab, var(--zc-edge) 28%, transparent);
+  background-image:
+    repeating-linear-gradient(45deg, transparent 0 31px, var(--grout) 31px 32px),
+    repeating-linear-gradient(-45deg, transparent 0 31px, var(--grout) 31px 32px);
+  border-bottom: 1px solid var(--zc-border-light);
+}
+
+.post-page__byline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--zc-space-6);
+}
+
+.post-page__byline > p {
+  margin: 0;
+}
+
+.post-page__out {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  min-height: 44px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--zc-azul);
+  text-underline-offset: 3px;
+}
+
+.post-page__head-in,
+.post-page__body {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 24px;
+}
+
+.post-page__head-in {
+  display: flex;
+  flex-direction: column;
+  gap: var(--zc-space-3);
+  padding-block: var(--zc-space-8) var(--zc-space-12);
+}
+
+.post-page__head-in > p {
+  margin: 0;
+}
+
+.post-page__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  align-self: flex-start;
+  min-height: 44px;
+  font-family: var(--zc-font-mono);
+  font-size: 0.875rem;
+  color: var(--zc-azul);
+}
+
+.post-page__arrow {
+  width: 1em;
+  height: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.post-page__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--zc-space-2) var(--zc-space-4);
+}
+
+.post-page__date {
+  font-family: var(--zc-font-mono);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--zc-text-heading);
+}
+
+.post__topic {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  font-family: var(--zc-font-mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.02em;
+  color: var(--zc-ochre-text);
+}
+
+.post__topic app-post-glyph {
+  width: 14px;
+  height: 14px;
+}
+
+.post-page__mins,
+.post-page__lang {
+  font-family: var(--zc-font-mono);
+  font-size: 0.8125rem;
+  color: var(--zc-text-muted);
+}
+
+.post__sample {
+  padding: 1px 6px;
+  border: 1px solid var(--zc-ochre-text);
+  font-family: var(--zc-font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--zc-ochre-text);
+}
+
+.post-page__title {
+  margin: var(--zc-space-2) 0 0;
+  max-width: 24ch;
+  font-family: var(--zc-font-heading);
+  font-optical-sizing: auto;
+  font-weight: 600;
+  font-size: clamp(2.1rem, 4.4vw, 3.5rem);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  color: var(--zc-text-heading);
+}
+
+.post-page__lede {
+  max-width: 60ch;
+  font-size: 1.1875rem;
+  line-height: 1.55;
+  color: var(--zc-text-body);
+}
+
+.post-page__by {
+  font-size: 0.9375rem;
+  color: var(--zc-text-body);
+}
+
+/* The text at 65ch; from 900 px a 13 rem rail of its sections beside it. */
+.post-page__body {
+  display: grid;
+  gap: var(--zc-space-8);
+  padding-block: var(--zc-space-12);
+}
+
+.post-page__rail {
+  display: none;
+}
+
+.post-page__text {
+  max-width: 65ch;
+  font-family: var(--zc-font-body);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--zc-text-body);
+}
+
+.post-page__text p {
+  margin: 0 0 var(--zc-space-6);
+}
+
+.post-page__text h2 {
+  margin: var(--zc-space-12) 0 var(--zc-space-4);
+  scroll-margin-top: 96px;
+  font-family: var(--zc-font-heading);
+  font-weight: 600;
+  font-size: 1.625rem;
+  line-height: 1.2;
+  color: var(--zc-text-heading);
+}
+
+@media (min-width: 900px) {
+  .post-page__body--rail {
+    grid-template-columns: 13rem minmax(0, 65ch);
+    gap: clamp(32px, 5vw, 72px);
+  }
+
+  .post-page__rail {
+    display: block;
+    align-self: start;
+    position: sticky;
+    top: 96px;
+  }
+}
+
+.post-page__rail-label {
+  margin: 0 0 var(--zc-space-2);
+  font-family: var(--zc-font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--zc-text-muted);
+}
+
+.post-page__rail ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-left: 1px solid var(--zc-border-light);
+}
+
+.post-page__rail a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline-start: var(--zc-space-3);
+  font-size: 0.9375rem;
+  line-height: 1.3;
+  color: var(--zc-text-body);
+  text-decoration: none;
+}
+
+.post-page__rail a:hover {
+  color: var(--zc-azul);
+  box-shadow: inset 3px 0 0 var(--zc-ochre);
+}
+
+/* The end, in the text's column: LinkedIn, then the cards to the other posts and to all posts. */
+.post-page__column {
+  min-width: 0;
+  max-width: 65ch;
+}
+
+.post-page__end {
+  margin-top: var(--zc-space-8);
+  border-top: 1px solid var(--zc-border-light);
+}
+
+.post-page__end-in {
+  display: flex;
+  flex-direction: column;
+  gap: var(--zc-space-6);
+  padding-block: var(--zc-space-6) var(--zc-space-8);
+}
+
+.post-page__discuss {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  align-self: flex-start;
+  min-height: 44px;
+  font-weight: 500;
+  color: var(--zc-azul);
+  text-underline-offset: 3px;
+}
+
+.post-page__more {
+  display: grid;
+  gap: var(--zc-space-4);
+}
+
+@media (min-width: 600px) {
+  .post-page__more {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.post-page__card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--zc-space-2);
+  min-height: 44px;
+  padding: var(--zc-space-6);
+  background: var(--zc-bg-white);
+  border: 1px solid var(--zc-border-light);
+  color: var(--zc-text-heading);
+  text-decoration: none;
+  transition: border-color var(--zc-transition-fast);
+}
+
+.post-page__card:hover {
+  border-color: var(--zc-azul);
+}
+
+.post-page__card--all {
+  grid-column: -2;
+  align-items: flex-end;
+  text-align: end;
+}
+
+.post-page__card-label {
+  font-family: var(--zc-font-mono);
+  font-size: 0.8125rem;
+  color: var(--zc-text-muted);
+}
+
+.post-page__card-title {
+  font-family: var(--zc-font-heading);
+  font-weight: 600;
+  font-size: 1.25rem;
+  line-height: 1.2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .post-page__card {
+    transition: none;
+  }
+}
+
+@media (max-width: 599.98px) {
+  .post-page__head-in,
+  .post-page__body {
+    padding-inline: 16px;
+  }
+}

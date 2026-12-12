@@ -124,6 +124,14 @@ test('BLOG-PAGE-06: the Blog page opens straight away in every language; with a 
   await assertMovedTo('/de/blog/', '/de/blog');
 });
 
+test('BLOG-POST-11: a post opens straight away in every language; with a slash, one 301', async () => {
+  for (const lang of ['en', 'de', 'pt']) {
+    const html = await assertServedDirectly(`/${lang}/blog/sample-post`);
+    assert.ok(html.includes(`<html lang="${lang}"`), `/${lang}/blog/sample-post is not the ${lang} page`);
+  }
+  await assertMovedTo('/de/blog/sample-post/', '/de/blog/sample-post');
+});
+
 test('PUB-04: an old link to the Writing page arrives at Publications in one hop, the query kept', async () => {
   await assertMovedTo('/de/writing', '/de/publications');
   await assertMovedTo('/de/writing/', '/de/publications');

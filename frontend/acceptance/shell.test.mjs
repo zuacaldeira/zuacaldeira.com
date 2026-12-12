@@ -2,7 +2,7 @@
 // Run `npm run build` first, then `npm run acceptance`. Examples: docs/examples/shell.md.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { menu } from './menu.mjs';
 
@@ -16,6 +16,12 @@ const PAGES = [
       `${lang}/${name}`,
       lang,
     ]),
+  ),
+  // Every post's page (BLOG-POST-01), as the build has them.
+  ...['en', 'de', 'pt'].flatMap((lang) =>
+    readdirSync(join(browser, lang, 'blog'), { withFileTypes: true })
+      .filter((entry) => entry.isDirectory())
+      .map((entry) => [`${lang}/blog/${entry.name}`, lang]),
   ),
   ['.', 'en'],
   ['404', 'en'],
@@ -40,7 +46,7 @@ const wrongLinks = (html, route, pageLang) =>
     .filter(({ href, fragment }) => !(fragment && href === (route === '.' ? '/' : `/${route}`)))
     .filter(
       ({ href, lang }) =>
-        !new RegExp(`^/${lang}/[a-z-]+$`).test(href) ||
+        !new RegExp(`^/${lang}/([a-z-]+|blog/[a-z0-9-]+)$`).test(href) ||
         !existsSync(join(browser, href, 'index.html')),
     )
     .map(({ href }) => `${route} → ${href}`);
@@ -154,7 +160,7 @@ test("SHELL-05: on every built page the header has one contact button, in the pa
 test('SHELL-02: on every built page EN, DE and PT lead to the same page in their language, the current one marked', () => {
   for (const [route, lang] of PAGES) {
     const notFound = route === '404';
-    const name = route === '.' || notFound ? 'home' : route.split('/')[1];
+    const name = route === '.' || notFound ? 'home' : route.split('/').slice(1).join('/'); // a post: blog/<slug>
     const expected = ['de', 'en', 'pt'].map(
       (l) => `${l} /${l}/${name}${l === lang && !notFound ? ' current' : ''}`,
     );

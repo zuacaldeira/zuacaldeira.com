@@ -114,6 +114,13 @@ describe('App Routes', () => {
       expect(TestBed.inject(DOCUMENT).documentElement.lang).toBe('de');
     });
 
+    it('BLOG-POST-01: should show /de/blog/<slug> as a post page, in German', async () => {
+      TestBed.inject(I18nService).setLanguage('en');
+      const harness = await RouterTestingHarness.create('/de/blog/some-post');
+      expect(harness.routeNativeElement?.tagName).toBe('APP-POST-PAGE');
+      expect(TestBed.inject(DOCUMENT).documentElement.lang).toBe('de');
+    });
+
     it.each(['de', 'pt'])('HOME-PAGE-01: should set the language from the /%s prefix', async (lang) => {
       TestBed.inject(I18nService).setLanguage('en');
       await RouterTestingHarness.create(`/${lang}/home`);
@@ -200,10 +207,9 @@ describe('App Routes', () => {
   });
 
   describe('server routes', () => {
-    it('should have a catch-all prerender route', () => {
-      expect(serverRoutes).toHaveLength(1);
-      expect(serverRoutes[0].path).toBe('**');
-      expect(serverRoutes[0].renderMode).toBe(RenderMode.Prerender);
+    it('should prerender everything: the post pages of each language, then a catch-all', () => {
+      expect(serverRoutes.map((r) => r.path)).toEqual(['en/blog/:slug', 'de/blog/:slug', 'pt/blog/:slug', '**']);
+      expect(serverRoutes.every((r) => r.renderMode === RenderMode.Prerender)).toBe(true);
     });
   });
 });

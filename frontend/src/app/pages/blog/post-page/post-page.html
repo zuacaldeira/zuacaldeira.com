@@ -1,0 +1,83 @@
+@if (post; as post) {
+  <header class="post-page__head">
+    <div class="post-page__head-in">
+      <a class="post-page__back" [routerLink]="blog"
+        ><svg class="post-page__arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+          <path d="M14 8H3M7 3.5 2.5 8 7 12.5" /></svg
+        >{{ labels.post.back }}</a
+      >
+      <p class="post-page__meta">
+        <time class="post-page__date" [attr.datetime]="post.date">{{ date(post, 'long') }}</time>
+        <span class="post__topic"><app-post-glyph [kind]="post.topic" />{{ labels.topics[post.topic] }}</span>
+        <span class="post-page__mins">{{ minutes(post) }}</span>
+        @if (post.sample) {
+          <span class="post__sample">{{ labels.sample }}</span>
+        }
+      </p>
+      <h1 class="post-page__title" translate="no" [attr.lang]="englishPage ? null : 'en'">{{ post.title }}</h1>
+      <p class="post-page__lede" [attr.lang]="englishPage ? null : 'en'">{{ post.summary }}</p>
+      <div class="post-page__byline">
+        <p class="post-page__by">{{ labels.post.by }} Alexandre Zua Caldeira</p>
+        @if (post.linkedin) {
+          <a class="post-page__out" [href]="post.linkedin" target="_blank" rel="noopener noreferrer"
+            >{{ labels.linkedin }} <span aria-hidden="true">↗</span
+            ><span class="visually-hidden"> ({{ labels.newTab }})</span></a
+          >
+        }
+      </div>
+      @if (!englishPage) {
+        <p class="post-page__lang">{{ labels.inEnglish }}</p>
+      }
+    </div>
+  </header>
+
+  <div class="post-page__body" [class.post-page__body--rail]="sections.length">
+    @if (sections.length) {
+      <nav class="post-page__rail" [attr.aria-label]="labels.post.toc">
+        <p class="post-page__rail-label" aria-hidden="true">{{ labels.post.toc }}</p>
+        <ul>
+          @for (section of sections; track section.id) {
+            <li><a [href]="'#' + section.id">{{ section.text }}</a></li>
+          }
+        </ul>
+      </nav>
+    }
+    <div class="post-page__column">
+      <article class="post-page__text" [attr.lang]="englishPage ? null : 'en'">
+        @for (block of post.body; track $index) {
+          @if (block.type === 'h2') {
+            <h2 [id]="block.id">{{ block.text }}</h2>
+          } @else {
+            <p>{{ block.text }}</p>
+          }
+        }
+      </article>
+      <section class="post-page__end">
+        <div class="post-page__end-in">
+          @if (post.linkedin) {
+            <a class="post-page__discuss" [href]="post.linkedin" target="_blank" rel="noopener noreferrer"
+              >{{ labels.post.discuss }} <span aria-hidden="true">↗</span
+              ><span class="visually-hidden"> ({{ labels.newTab }})</span></a
+            >
+          }
+          <div class="post-page__more">
+            @if (older; as older) {
+              <a class="post-page__card" [routerLink]="href(older)"
+                ><span class="post-page__card-label">{{ labels.post.older }}</span>{{ ' ' }}<span class="post-page__card-title" [attr.lang]="englishPage ? null : 'en'">{{ older.title }}</span></a
+              >
+            }
+            @if (newer; as newer) {
+              <a class="post-page__card" [routerLink]="href(newer)"
+                ><span class="post-page__card-label">{{ labels.post.newer }}</span>{{ ' ' }}<span class="post-page__card-title" [attr.lang]="englishPage ? null : 'en'">{{ newer.title }}</span></a
+              >
+            }
+            <a class="post-page__card post-page__card--all" [routerLink]="blog"
+              ><span class="post-page__card-label">{{ labels.post.back }} <span aria-hidden="true">→</span></span
+              >{{ ' ' }}<span class="post-page__card-title">{{ heading }}</span></a
+            >
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+}

@@ -270,6 +270,23 @@ export interface BlogPost {
   readonly linkedin: string | null;
   /** The preview's sample post, tagged on the page and refused by production's build (S1, S2). */
   readonly sample?: boolean;
+  /** The text, as blocks (S5): paragraphs and section headings, English. */
+  readonly body: readonly PostBlock[];
+}
+
+/** One block of a post's text (BLOG-POST-07; S5 in blog.md). */
+export type PostBlock =
+  | { readonly type: 'p'; readonly text: string }
+  | { readonly type: 'h2'; readonly id: string; readonly text: string };
+
+/** The post page's labels (BLOG-POST-05 to 10). */
+export interface PostLabels {
+  readonly back: string;
+  readonly toc: string;
+  readonly by: string;
+  readonly discuss: string;
+  readonly older: string;
+  readonly newer: string;
 }
 
 /** One language's list of posts, `blog/posts`: the labels in that language, the posts in English. */
@@ -284,6 +301,7 @@ export interface BlogPosts {
   /** The panel's name and legend for one post and for several; `{n}` stands for the count. */
   readonly panelOne: string;
   readonly panelMany: string;
+  readonly post: PostLabels;
   /** Newest first. */
   readonly items: readonly BlogPost[];
 }

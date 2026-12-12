@@ -1,5 +1,6 @@
 import { Component, inject } from '@angular/core';
-import { NgTemplateOutlet } from '@angular/common';
+import { RouterLink } from '@angular/router';
+import { PostGlyph } from './post-glyph/post-glyph';
 import { Title } from '@angular/platform-browser';
 import { BLOG_CONTENT, BlogPost } from '../../content/content';
 import { pagePath } from '../../models/i18n';
@@ -14,12 +15,11 @@ const MAX_TILES = 11;
 /**
  * The Blog page (docs/examples/blog.md; build spec docs/mockups/blog/blog-spec.md, option A).
  * With posts: one tile per post beside the head and one row per post under it (slice 2); without:
- * the untiled panel and the empty card (slice 1). Titles and tiles become links with the post's
- * page (slice 3; S3 in blog.md).
+ * the untiled panel and the empty card (slice 1). Titles and tiles link to the post's page (slice 3).
  */
 @Component({
   selector: 'app-blog',
-  imports: [PageHead, NgTemplateOutlet],
+  imports: [PageHead, PostGlyph, RouterLink],
   templateUrl: './blog.html',
   styleUrl: './blog.css',
 })
@@ -49,6 +49,10 @@ export class Blog {
 
   date(post: BlogPost): string {
     return postDate(post.date, this.lang);
+  }
+
+  href(post: BlogPost): string {
+    return `${pagePath(this.lang, 'blog')}/${post.slug}`;
   }
 
   minutes(post: BlogPost): string {

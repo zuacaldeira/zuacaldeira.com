@@ -1,5 +1,6 @@
 import { provideTestContent } from '../../content/content.testing';
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { Title } from '@angular/platform-browser';
 import { Blog } from './blog';
 import { BLOG_CONTENT, BlogPost } from '../../content/content';
@@ -8,7 +9,7 @@ import { I18nService } from '../../services/i18n.service';
 
 describe('Blog', () => {
   beforeEach(() => {
-    TestBed.configureTestingModule({ providers: [provideTestContent()] });
+    TestBed.configureTestingModule({ providers: [provideTestContent(), provideRouter([])] });
   });
 
   const render = (lang: 'en' | 'de' | 'pt') => {
@@ -77,6 +78,7 @@ describe('Blog', () => {
       summary: `Summary ${n}.`,
       minutes: n,
       linkedin: `https://www.linkedin.com/posts/post-${n}`,
+      body: [],
       ...extra,
     });
     const withPosts = (items: BlogPost[]) => {
@@ -133,7 +135,7 @@ describe('Blog', () => {
 
     it('BLOG-LIST-06: links LinkedIn in a new tab and says so in the page language', () => {
       withPosts([post(5)]);
-      const links = [...rows(render('pt'))[0].querySelectorAll('a')];
+      const links = [...rows(render('pt'))[0].querySelectorAll('a.post__linkedin')];
       expect(
         links.map((a) => ({
           href: a.getAttribute('href'),
@@ -153,9 +155,24 @@ describe('Blog', () => {
       ]);
     });
 
-    it('BLOG-LIST-07: a post without LinkedIn has no link in its row (S3: titles are not links yet)', () => {
+    it('BLOG-LIST-07: a post without LinkedIn has no LinkedIn link, only its title', () => {
       withPosts([post(5, { linkedin: null })]);
-      expect(rows(render('en'))[0].querySelectorAll('a')).toHaveLength(0);
+      expect(rows(render('en'))[0].querySelectorAll('a')).toHaveLength(1);
+      expect(rows(render('en'))[0].querySelector('.post__linkedin')).toBeNull();
+    });
+
+    it('BLOG-LIST-11: the title is the link to its post, in the page language', () => {
+      withPosts([post(5)]);
+      const title = rows(render('pt'))[0].querySelector('h3.post__title a')!;
+      expect(title.getAttribute('href')).toBe('/pt/blog/post-5');
+      expect(title.textContent?.trim()).toBe('Title 5');
+    });
+
+    it('BLOG-TILES-06: a tile is the link to its post, named by title and date', () => {
+      withPosts([post(5)]);
+      const tile = render('de').querySelector('ul.post-tiles li a')!;
+      expect(tile.getAttribute('href')).toBe('/de/blog/post-5');
+      expect(tile.getAttribute('aria-label')).toBe('Title 5 (5. Jan. 2027)');
     });
 
     it('BLOG-SAMPLE-01, 02: tags the sample post in the page language, and no other', () => {
@@ -172,7 +189,7 @@ describe('Blog', () => {
       expect(panel.getAttribute('aria-label')).toBe('2 posts en');
       expect(panel.getAttribute('aria-hidden')).toBeNull();
       const tiles = [...panel.querySelectorAll('li')];
-      expect(tiles.map((li) => li.querySelector('[role="img"]')?.getAttribute('aria-label') ?? null)).toEqual([
+      expect(tiles.map((li) => li.querySelector('a')?.getAttribute('aria-label') ?? null)).toEqual([
         'Title 8 (8 Jan 2027)',
         'Title 2 (2 Jan 2027)',
         null,
@@ -185,7 +202,7 @@ describe('Blog', () => {
     it('BLOG-TILES-03: shows the newest eleven tiles at most, and every post in the list', () => {
       withPosts(Array.from({ length: 12 }, (_, i) => post(12 - i)));
       const page = render('en');
-      expect(page.querySelectorAll('ul.post-tiles li [role="img"]')).toHaveLength(11);
+      expect(page.querySelectorAll('ul.post-tiles li a')).toHaveLength(11);
       expect(page.querySelector('ul.post-tiles [aria-label^="Title 1 ("]')).toBeNull();
       expect(rows(page)).toHaveLength(12);
     });
