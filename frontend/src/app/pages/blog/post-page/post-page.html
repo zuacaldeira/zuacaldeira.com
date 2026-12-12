@@ -1,7 +1,11 @@
 @if (post; as post) {
   <header class="post-page__head">
     <div class="post-page__head-in">
-      <a class="post-page__back" [routerLink]="blog"><span aria-hidden="true">←</span> {{ labels.post.back }}</a>
+      <a class="post-page__back" [routerLink]="blog"
+        ><svg class="post-page__arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+          <path d="M14 8H3M7 3.5 2.5 8 7 12.5" /></svg
+        >{{ labels.post.back }}</a
+      >
       <p class="post-page__meta">
         <time class="post-page__date" [attr.datetime]="post.date">{{ date(post, 'long') }}</time>
         <span class="post__topic"><app-post-glyph [kind]="post.topic" />{{ labels.topics[post.topic] }}</span>
@@ -41,7 +45,7 @@
     </article>
   </div>
 
-  <footer class="post-page__end">
+  <section class="post-page__end">
     <div class="post-page__end-in">
       @if (post.linkedin) {
         <a class="post-page__discuss" [href]="post.linkedin" target="_blank" rel="noopener noreferrer"
@@ -65,5 +69,5 @@
         >
       </div>
     </div>
-  </footer>
+  </section>
 }

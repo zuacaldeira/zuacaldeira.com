@@ -25,9 +25,9 @@ const SLUG = 'sample-post';
 const TITLE = 'Sample post: how a post will look here';
 const SUMMARY = "A placeholder on the preview only: it shows a post's row and tile until the first real post replaces it.";
 const HEAD = {
-  en: { back: '← All posts', date: '11 December 2026', topic: 'Lab', mins: '1 min read', sample: 'Sample', by: 'By Alexandre Zua Caldeira', lang: [] },
-  de: { back: '← Alle Beiträge', date: '11. Dezember 2026', topic: 'Labor', mins: '1 Min. Lesezeit', sample: 'Beispiel', by: 'Von Alexandre Zua Caldeira', lang: ['Auf Englisch'] },
-  pt: { back: '← Todos os posts', date: '11 de dezembro de 2026', topic: 'Laboratório', mins: '1 min de leitura', sample: 'Exemplo', by: 'Por Alexandre Zua Caldeira', lang: ['Em inglês'] },
+  en: { back: 'All posts', date: '11 December 2026', topic: 'Lab', mins: '1 min read', sample: 'Sample', by: 'By Alexandre Zua Caldeira', lang: [] },
+  de: { back: 'Alle Beiträge', date: '11. Dezember 2026', topic: 'Labor', mins: '1 Min. Lesezeit', sample: 'Beispiel', by: 'Von Alexandre Zua Caldeira', lang: ['Auf Englisch'] },
+  pt: { back: 'Todos os posts', date: '11 de dezembro de 2026', topic: 'Laboratório', mins: '1 min de leitura', sample: 'Exemplo', by: 'Por Alexandre Zua Caldeira', lang: ['Em inglês'] },
 };
 const postHead = (html) => html.match(/<header\b[^>]*class="[^"]*\bpost-page__head\b[^"]*"[^>]*>(.*?)<\/header>/s)?.[1] ?? '';
 const article = (html) => html.match(/<article\b([^>]*)>(.*?)<\/article>/s);
@@ -101,13 +101,19 @@ test('BLOG-POST-07: the article holds the body in order, English on de and pt', 
     tag === 'h2' ? `h2#${a.match(/\sid="([^"]*)"/)?.[1]} ${text(body)}` : `p ${text(body).slice(0, 30)}`,
   );
   assert.deepEqual(blocks, [
-    'p This is a sample post. It is ',
+    'p This is a sample post. It is h',
     'h2#what-a-post-page-holds What a post page holds',
     'p A head with the date, the topi',
     'h2#where-posts-come-from Where the posts come from',
     'p Each post is written by Zua, a',
   ]);
   assert.doesNotMatch(article(page(`en/blog/${SLUG}`))[1], /\slang="en"/);
+});
+
+test('BLOG-POST-13: the language links of a post page lead to the same post', () => {
+  const html = page(`de/blog/${SLUG}`);
+  const hrefs = [...html.matchAll(/<a\b[^>]*hreflang="([a-z]+)"[^>]*href="([^"]*)"/g)].map(([, l, h]) => `${l} ${h}`);
+  assert.deepEqual([...new Set(hrefs)], LANGS.map((l) => `${l} /${l}/blog/${SLUG}`));
 });
 
 test('BLOG-POST-08: the rail lists the sections in the page language', () => {
@@ -123,7 +129,7 @@ test('BLOG-POST-08: the rail lists the sections in the page language', () => {
 
 test('BLOG-POST-09, 10: the end: LinkedIn in a new tab, no neighbours for the one post, all posts', () => {
   const html = page(`en/blog/${SLUG}`);
-  const end = html.match(/<footer\b[^>]*class="[^"]*\bpost-page__end\b[^"]*"[^>]*>(.*?)<\/footer>/s)?.[1] ?? '';
+  const end = html.match(/<section\b[^>]*class="[^"]*\bpost-page__end\b[^"]*"[^>]*>(.*?)<\/section>/s)?.[1] ?? '';
   assert.deepEqual(links(end), [
     { href: 'https://linkedin.com/in/zuacaldeira', target: '_blank', text: 'Comment on LinkedIn ↗ (opens in a new tab)' },
     { href: '/en/blog', target: null, text: 'All posts →' },

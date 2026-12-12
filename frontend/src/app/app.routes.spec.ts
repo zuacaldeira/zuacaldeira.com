@@ -207,10 +207,9 @@ describe('App Routes', () => {
   });
 
   describe('server routes', () => {
-    it('should have a catch-all prerender route', () => {
-      expect(serverRoutes).toHaveLength(1);
-      expect(serverRoutes[0].path).toBe('**');
-      expect(serverRoutes[0].renderMode).toBe(RenderMode.Prerender);
+    it('should prerender everything: the post pages of each language, then a catch-all', () => {
+      expect(serverRoutes.map((r) => r.path)).toEqual(['en/blog/:slug', 'de/blog/:slug', 'pt/blog/:slug', '**']);
+      expect(serverRoutes.every((r) => r.renderMode === RenderMode.Prerender)).toBe(true);
     });
   });
 });

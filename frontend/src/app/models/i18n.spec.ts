@@ -1,6 +1,14 @@
 import { Language, LANGUAGES, languageLinks, pagePath } from './i18n';
 
 describe('languageLinks', () => {
+  it('BLOG-POST-13: on a post page, leads to the same post in each language', () => {
+    expect(languageLinks('/de/blog/sample-post#main-content')).toEqual([
+      { lang: 'en', href: '/en/blog/sample-post', current: false },
+      { lang: 'de', href: '/de/blog/sample-post', current: true },
+      { lang: 'pt', href: '/pt/blog/sample-post', current: false },
+    ]);
+  });
+
   it('SHELL-02: leads to the same page in each language, the page’s own current, /de/research', () => {
     expect(languageLinks('/de/research')).toEqual([
       { lang: 'en', href: '/en/research', current: false },

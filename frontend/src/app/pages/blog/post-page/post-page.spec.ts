@@ -58,7 +58,7 @@ describe('PostPage', () => {
     const head = render('de').page.querySelector('header.post-page__head')!;
     const back = head.querySelector('a.post-page__back')!;
     expect(back.getAttribute('href')).toBe('/de/blog');
-    expect(back.textContent?.replace(/\s+/g, ' ').trim()).toBe('← back de');
+    expect(back.textContent?.replace(/\s+/g, ' ').trim()).toBe('back de');
     expect(head.querySelector('time')!.getAttribute('datetime')).toBe('2027-01-03');
     expect(texts(head, 'time')).toEqual(['3. Januar 2027']);
     expect(texts(head, '.post__topic')).toEqual(['lab de']);
@@ -112,7 +112,7 @@ describe('PostPage', () => {
 
   it('BLOG-POST-09: the end links LinkedIn, the older and the newer post, and all posts', () => {
     setUp([post(4), post(3), post(2)], 'post-3');
-    const end = render('en').page.querySelector('footer.post-page__end')!;
+    const end = render('en').page.querySelector('section.post-page__end')!;
     expect(
       [...end.querySelectorAll('a')].map((a) => ({
         href: a.getAttribute('href'),
@@ -129,7 +129,7 @@ describe('PostPage', () => {
 
   it('BLOG-POST-10: the newest post has no newer card, and no LinkedIn link without a URL', () => {
     setUp([post(4, { linkedin: null }), post(3)], 'post-4');
-    const end = render('en').page.querySelector('footer.post-page__end')!;
+    const end = render('en').page.querySelector('section.post-page__end')!;
     expect([...end.querySelectorAll('a')].map((a) => a.getAttribute('href'))).toEqual(['/en/blog/post-3', '/en/blog']);
   });
 

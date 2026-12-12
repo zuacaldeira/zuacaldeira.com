@@ -57,12 +57,14 @@ export interface LanguageLink {
 export function languageLinks(url: string): LanguageLink[] {
   // The site root is the English home itself (D1 in home.md).
   const path = url.split(/[#?]/)[0];
-  const [, here, page] = (path === '/' ? '/en/home' : path).split('/');
+  const [, here, page, post] = (path === '/' ? '/en/home' : path).split('/');
   // Not a page of the site: the 404 page leads to the home pages (SHELL-09).
   const found = (LANGUAGES as string[]).includes(here) && SITE_PAGES.includes(page);
+  // A post's page keeps its post in every language (BLOG-POST-13).
+  const target = found && page === 'blog' && post ? `blog/${post}` : page;
   return LANGUAGES.map((lang) => ({
     lang,
-    href: pagePath(lang, found ? page : 'home'),
+    href: pagePath(lang, found ? target : 'home'),
     current: found && lang === here,
   }));
 }
