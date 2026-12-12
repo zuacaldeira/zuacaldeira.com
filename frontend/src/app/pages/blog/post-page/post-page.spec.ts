@@ -74,6 +74,10 @@ describe('PostPage', () => {
     expect(texts(head, '.post-page__lede')).toEqual(['Summary 3.']);
     expect(texts(head, '.post-page__by')).toEqual(['by de Alexandre Zua Caldeira']);
     expect(texts(head, '.post-page__lang')).toEqual(['in English de']);
+    const out = head.querySelector('a.post-page__out')!;
+    expect(out.getAttribute('href')).toBe('https://www.linkedin.com/posts/post-3');
+    expect(out.getAttribute('target')).toBe('_blank');
+    expect(out.textContent?.replace(/\s+/g, ' ').trim()).toBe('linkedin de ↗ (new tab de)');
   });
 
   it('BLOG-POST-06: on the English page no lang of its own and no language line', () => {
@@ -123,7 +127,7 @@ describe('PostPage', () => {
       { href: 'https://www.linkedin.com/posts/post-3', target: '_blank', text: 'discuss en ↗ (new tab en)' },
       { href: '/en/blog/post-2', target: null, text: 'older en Title 2' },
       { href: '/en/blog/post-4', target: null, text: 'newer en Title 4' },
-      { href: '/en/blog', target: null, text: 'back en →' },
+      { href: '/en/blog', target: null, text: 'back en → blog heading en' },
     ]);
   });
 

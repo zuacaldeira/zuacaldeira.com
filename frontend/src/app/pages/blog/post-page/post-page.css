@@ -1,12 +1,37 @@
 /* A post's page (blog-spec.md "PostPage"), in the site's tokens; no new colour. */
+/* The head on the lozenge tile, as the shared page head draws it (page-head.css). */
 .post-page__head {
-  background-color: var(--zc-bg-light);
+  --grout: color-mix(in oklab, var(--zc-edge) 28%, transparent);
+  background-image:
+    repeating-linear-gradient(45deg, transparent 0 31px, var(--grout) 31px 32px),
+    repeating-linear-gradient(-45deg, transparent 0 31px, var(--grout) 31px 32px);
   border-bottom: 1px solid var(--zc-border-light);
 }
 
+.post-page__byline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--zc-space-6);
+}
+
+.post-page__byline > p {
+  margin: 0;
+}
+
+.post-page__out {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  min-height: 44px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--zc-azul);
+  text-underline-offset: 3px;
+}
+
 .post-page__head-in,
-.post-page__body,
-.post-page__end-in {
+.post-page__body {
   max-width: 1200px;
   margin-inline: auto;
   padding-inline: 24px;
@@ -167,6 +192,8 @@
   margin: 0 0 var(--zc-space-2);
   font-family: var(--zc-font-mono);
   font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   color: var(--zc-text-muted);
 }
 
@@ -193,8 +220,14 @@
   box-shadow: inset 3px 0 0 var(--zc-ochre);
 }
 
-/* The end: LinkedIn, then the cards to the other posts and to all posts. */
+/* The end, in the text's column: LinkedIn, then the cards to the other posts and to all posts. */
+.post-page__column {
+  min-width: 0;
+  max-width: 65ch;
+}
+
 .post-page__end {
+  margin-top: var(--zc-space-8);
   border-top: 1px solid var(--zc-border-light);
 }
 
@@ -202,7 +235,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--zc-space-6);
-  padding-block: var(--zc-space-8) var(--zc-space-16);
+  padding-block: var(--zc-space-6) var(--zc-space-8);
 }
 
 .post-page__discuss {
@@ -221,9 +254,9 @@
   gap: var(--zc-space-4);
 }
 
-@media (min-width: 900px) {
+@media (min-width: 600px) {
   .post-page__more {
-    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -245,10 +278,9 @@
 }
 
 .post-page__card--all {
-  flex-direction: row;
-  align-items: center;
-  font-weight: 500;
-  color: var(--zc-azul);
+  grid-column: -2;
+  align-items: flex-end;
+  text-align: end;
 }
 
 .post-page__card-label {
@@ -272,8 +304,7 @@
 
 @media (max-width: 599.98px) {
   .post-page__head-in,
-  .post-page__body,
-  .post-page__end-in {
+  .post-page__body {
     padding-inline: 16px;
   }
 }

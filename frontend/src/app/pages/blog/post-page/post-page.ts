@@ -23,7 +23,10 @@ const SITE_URL = 'https://zuacaldeira.com';
 })
 export class PostPage {
   private readonly lang = inject(I18nService).language();
-  private readonly posts = inject(BLOG_CONTENT).posts[this.lang];
+  private readonly content = inject(BLOG_CONTENT);
+  private readonly posts = this.content.posts[this.lang];
+  /** The Blog's heading, the title of the card to all posts. */
+  readonly heading = this.content.head[this.lang].heading;
   private readonly slug = inject(ActivatedRoute).snapshot.paramMap.get('slug');
   private readonly index = this.posts.items.findIndex((p) => p.slug === this.slug);
   readonly labels = this.posts;

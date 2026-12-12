@@ -132,7 +132,7 @@ test('BLOG-POST-09, 10: the end: LinkedIn in a new tab, no neighbours for the on
   const end = html.match(/<section\b[^>]*class="[^"]*\bpost-page__end\b[^"]*"[^>]*>(.*?)<\/section>/s)?.[1] ?? '';
   assert.deepEqual(links(end), [
     { href: 'https://linkedin.com/in/zuacaldeira', target: '_blank', text: 'Comment on LinkedIn ↗ (opens in a new tab)' },
-    { href: '/en/blog', target: null, text: 'All posts →' },
+    { href: '/en/blog', target: null, text: 'All posts → Blog' },
   ]);
 });
 

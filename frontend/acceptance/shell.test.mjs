@@ -160,7 +160,7 @@ test("SHELL-05: on every built page the header has one contact button, in the pa
 test('SHELL-02: on every built page EN, DE and PT lead to the same page in their language, the current one marked', () => {
   for (const [route, lang] of PAGES) {
     const notFound = route === '404';
-    const name = route === '.' || notFound ? 'home' : route.split('/')[1];
+    const name = route === '.' || notFound ? 'home' : route.split('/').slice(1).join('/'); // a post: blog/<slug>
     const expected = ['de', 'en', 'pt'].map(
       (l) => `${l} /${l}/${name}${l === lang && !notFound ? ' current' : ''}`,
     );
