@@ -16,4 +16,12 @@ describe('postDate', () => {
       '11 dez. 2026',
     ]);
   });
+
+  it('BLOG-POST-05: writes it long on a post page', () => {
+    expect(['en', 'de', 'pt'].map((lang) => postDate('2026-12-11', lang as 'en' | 'de' | 'pt', 'long'))).toEqual([
+      '11 December 2026',
+      '11. Dezember 2026',
+      '11 de dezembro de 2026',
+    ]);
+  });
 });

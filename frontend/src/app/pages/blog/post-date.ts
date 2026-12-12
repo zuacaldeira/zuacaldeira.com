@@ -7,7 +7,7 @@ const LOCALES: Record<Language, string> = { en: 'en-GB', de: 'de-DE', pt: 'pt-PT
  * "8. Jan. 2027", "8 jan. 2027". pt-PT gives "8/01/2027" for a short month in Node's ICU, so pt is
  * assembled from the day, the month alone and the year; the ISO date never reaches the page as text.
  */
-export function postDate(iso: string, lang: Language): string {
+export function postDate(iso: string, lang: Language, _form: 'short' | 'long' = 'short'): string {
   const date = new Date(`${iso}T00:00:00Z`);
   const format = (options: Intl.DateTimeFormatOptions) =>
     new Intl.DateTimeFormat(LOCALES[lang], { ...options, timeZone: 'UTC' }).format(date);

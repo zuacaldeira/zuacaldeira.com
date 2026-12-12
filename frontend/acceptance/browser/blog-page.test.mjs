@@ -91,8 +91,8 @@ for (const lang of ['en', 'de', 'pt']) {
             .map((el) => el.textContent.trim()),
         };
       });
-      // One link in main: the sample post's LinkedIn link (titles are not links until slice 3).
-      assert.deepEqual(measured, { page: 390, past: [], links: 1, short: [] });
+      // Three links in main: the sample post's tile, its title and its LinkedIn link.
+      assert.deepEqual(measured, { page: 390, past: [], links: 3, short: [] });
     } finally {
       await context.close();
     }

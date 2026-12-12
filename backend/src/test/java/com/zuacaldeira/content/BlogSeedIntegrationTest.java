@@ -113,12 +113,24 @@ class BlogSeedIntegrationTest {
                     + " post replaces it.",
             "minutes", 1,
             "linkedin", "https://linkedin.com/in/zuacaldeira",
-            "sample", true);
+            "sample", true,
+            "body", List.of(
+                    Map.of("type", "p", "text", "This is a sample post. It is here so that the post page can be"
+                            + " seen on the preview before the first real post, which replaces it."),
+                    Map.of("type", "h2", "id", "what-a-post-page-holds", "text", "What a post page holds"),
+                    Map.of("type", "p", "text", "A head with the date, the topic and the reading time; the text,"
+                            + " with its sections listed beside it on a wide screen; at the end, a link to comment"
+                            + " on LinkedIn and links to the other posts."),
+                    Map.of("type", "h2", "id", "where-posts-come-from", "text", "Where the posts come from"),
+                    Map.of("type", "p", "text", "Each post is written by Zua, about once a week: what is being"
+                            + " learned, or what the lab is trying out.")));
 
     static Stream<Arguments> posts() {
         return Stream.of(
                 Arguments.of("en", Map.of(
                         "topics", Map.of("learn", "Learning", "lab", "Lab"),
+                        "post", Map.of("back", "All posts", "toc", "On this page", "by", "By", "discuss", "Comment on LinkedIn",
+                                "older", "Older", "newer", "Newer"),
                         "minutes", "{n} min read",
                         "inEnglish", "In English",
                         "linkedin", "Also on LinkedIn",
@@ -129,6 +141,8 @@ class BlogSeedIntegrationTest {
                         "items", List.of(SAMPLE))),
                 Arguments.of("de", Map.of(
                         "topics", Map.of("learn", "Lernen", "lab", "Labor"),
+                        "post", Map.of("back", "Alle Beiträge", "toc", "Auf dieser Seite", "by", "Von", "discuss", "Auf LinkedIn kommentieren",
+                                "older", "Älter", "newer", "Neuer"),
                         "minutes", "{n} Min. Lesezeit",
                         "inEnglish", "Auf Englisch",
                         "linkedin", "Auch auf LinkedIn",
@@ -139,6 +153,8 @@ class BlogSeedIntegrationTest {
                         "items", List.of(SAMPLE))),
                 Arguments.of("pt", Map.of(
                         "topics", Map.of("learn", "Aprendizagem", "lab", "Laboratório"),
+                        "post", Map.of("back", "Todos os posts", "toc", "Nesta página", "by", "Por", "discuss", "Comentar no LinkedIn",
+                                "older", "Anterior", "newer", "Seguinte"),
                         "minutes", "{n} min de leitura",
                         "inEnglish", "Em inglês",
                         "linkedin", "Também no LinkedIn",

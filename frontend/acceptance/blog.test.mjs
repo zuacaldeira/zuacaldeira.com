@@ -197,7 +197,7 @@ test('BLOG-LIST-05, 06: a row says its reading time, that it is English, and lin
     assert.deepEqual(texts(row, 'p', 'post__mins'), [want.mins], lang);
     assert.deepEqual(texts(row, 'p', 'post__lang'), want.lang ? [want.lang] : [], lang);
     assert.deepEqual(
-      links(row),
+      links(row).filter(({ target }) => target),
       [
         {
           href: 'https://linkedin.com/in/zuacaldeira',
@@ -220,7 +220,8 @@ test('BLOG-TILES-01, 02, 04: one tile per post named by it, the hidden "next" ti
     assert.match(panel[1], new RegExp(`aria-label="${want.panel}"`), lang);
     const tiles = [...panel[2].matchAll(/<li\b([^>]*)>/g)].map(([, attrs]) => attrs);
     assert.equal(tiles.length, 2, `${lang}: the post's tile and the next tile`);
-    assert.match(panel[2], new RegExp(`role="img"[^>]*aria-label="${SAMPLE.title} \\(${want.date}\\)"|aria-label="${SAMPLE.title} \\(${want.date}\\)"[^>]*role="img"`), lang);
+    // Since slice 3 the tile is the link to its post, named by it (BLOG-TILES-06).
+    assert.match(panel[2], new RegExp(`<a\\b[^>]*aria-label="${SAMPLE.title} \\(${want.date}\\)"`), lang);
     assert.match(tiles[1], /aria-hidden="true"/, `${lang}: the next tile is read aloud`);
     assert.doesNotMatch(panel[2], /post-tile--ghost/, `${lang}: ghost tiles`);
     assert.deepEqual(texts(html, 'span', 'post-tiles__legend-item'), [want.panel, ...want.topics], lang);
