@@ -94,20 +94,42 @@ test('BLOG-POST-06: the title, the summary as lede, the byline, English said on 
   }
 });
 
-test('BLOG-POST-07: the article holds the body in order, English on de and pt', () => {
+// The article's top-level blocks: p, h2 (with its id), the quote and figure (by class), pre.
+const blocks = (inner) =>
+  [...inner.matchAll(/<(p|h2|figure|pre)\b([^>]*)>(.*?)<\/\1>/gs)].map(([, tag, a, body]) => {
+    if (tag === 'h2') return `h2#${a.match(/\sid="([^"]*)"/)?.[1]} ${text(body)}`;
+    if (tag === 'p') return `p ${text(body).slice(0, 30)}`;
+    return `${tag}.${a.match(/\bclass="([^"]*)"/)?.[1]}`;
+  });
+
+test('BLOG-POST-07, BLOG-BODY-07: the article holds the body in order, English on de and pt', () => {
   const [, attrs, inner] = article(page(`de/blog/${SLUG}`));
   assert.match(attrs, /\slang="en"/);
-  const blocks = [...inner.matchAll(/<(p|h2)\b([^>]*)>(.*?)<\/\1>/gs)].map(([, tag, a, body]) =>
-    tag === 'h2' ? `h2#${a.match(/\sid="([^"]*)"/)?.[1]} ${text(body)}` : `p ${text(body).slice(0, 30)}`,
-  );
-  assert.deepEqual(blocks, [
+  assert.deepEqual(blocks(inner), [
     'p This is a sample post. It is h',
     'h2#what-a-post-page-holds What a post page holds',
     'p A head with the date, the topi',
+    'figure.post-page__quote',
+    'pre.post-page__code',
+    'figure.post-page__figure',
     'h2#where-posts-come-from Where the posts come from',
     'p Each post is written by Zua, a',
   ]);
   assert.doesNotMatch(article(page(`en/blog/${SLUG}`))[1], /\slang="en"/);
+});
+
+test("BLOG-BODY-07: the sample's quote, code and figure, its picture in the build", () => {
+  const [, , inner] = article(page(`de/blog/${SLUG}`));
+  assert.deepEqual(texts(inner, 'blockquote'), ['Shorter and less finished than the papers.']);
+  assert.deepEqual(texts(inner, 'figcaption'), ['The Blog page', 'A post page on a wide screen.']);
+  assert.equal(inner.match(/<code\b[^>]*>(.*?)<\/code>/s)?.[1], 'body:\n  - p\n  - h2\n  - quote\n  - code\n  - figure');
+  const img = inner.match(/<img\b([^>]*)>/)?.[1] ?? '';
+  const attr = (name) => img.match(new RegExp(`\\s${name}="([^"]*)"`))?.[1];
+  assert.deepEqual(
+    ['src', 'alt', 'width', 'height', 'loading'].map(attr),
+    ['/blog/sample-post/post-page.svg', 'A sketch of a post page: the head, the text in a column, and its sections listed beside it.', '640', '400', 'lazy'],
+  );
+  assert.ok(existsSync(join(browser, 'blog/sample-post/post-page.svg')), 'the picture is in the build');
 });
 
 test('BLOG-POST-13: the language links of a post page lead to the same post', () => {

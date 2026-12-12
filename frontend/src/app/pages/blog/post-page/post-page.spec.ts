@@ -114,6 +114,81 @@ describe('PostPage', () => {
     expect(render('en').page.querySelector('nav.post-page__rail')).toBeNull();
   });
 
+  describe('quotes, code and figures (slice 4)', () => {
+    const withBody = (body: BlogPost['body']) => {
+      setUp([post(3, { body })], 'post-3');
+      return render('de').page.querySelector('article')!;
+    };
+
+    it('BLOG-BODY-01: a quote stands apart, with its source', () => {
+      const article = withBody([{ type: 'quote', text: 'Said once.', source: 'Someone, 2026' }]);
+      const quote = article.querySelector(':scope > figure.post-page__quote')!;
+      expect(quote.querySelector('blockquote > p')!.textContent).toBe('Said once.');
+      expect(quote.querySelector('figcaption')!.textContent!.trim()).toBe('Someone, 2026');
+    });
+
+    it('BLOG-BODY-01: a quote without a source has no caption', () => {
+      const article = withBody([{ type: 'quote', text: 'Said once.' }]);
+      expect(article.querySelector('figure.post-page__quote blockquote')).not.toBeNull();
+      expect(article.querySelector('figure.post-page__quote figcaption')).toBeNull();
+    });
+
+    it('BLOG-BODY-02, P-01: code keeps its lines and its spacing exactly', () => {
+      const text = 'body:\n  - p\n    - nested';
+      const article = withBody([{ type: 'code', text }]);
+      const code = article.querySelector(':scope > pre.post-page__code > code')!;
+      expect(code.textContent).toBe(text);
+    });
+
+    it('BLOG-BODY-03: a figure shows its picture, described and sized, with its caption', () => {
+      const article = withBody([
+        { type: 'figure', src: '/blog/post-3/a.svg', alt: 'A sketch.', width: 640, height: 400, caption: 'The caption.' },
+      ]);
+      const figure = article.querySelector(':scope > figure.post-page__figure')!;
+      const img = figure.querySelector('img')!;
+      expect(['src', 'alt', 'width', 'height', 'loading'].map((a) => img.getAttribute(a))).toEqual([
+        '/blog/post-3/a.svg',
+        'A sketch.',
+        '640',
+        '400',
+        'lazy',
+      ]);
+      expect(figure.querySelector('figcaption')!.textContent!.trim()).toBe('The caption.');
+    });
+
+    it('BLOG-BODY-03: a figure without a caption has none', () => {
+      const article = withBody([{ type: 'figure', src: '/blog/post-3/a.svg', alt: 'A sketch.', width: 640, height: 400 }]);
+      expect(article.querySelector('figure.post-page__figure img')).not.toBeNull();
+      expect(article.querySelector('figure.post-page__figure figcaption')).toBeNull();
+    });
+
+    it('BLOG-BODY-04: the blocks keep their order, and the rail lists only the section', () => {
+      setUp(
+        [
+          post(3, {
+            body: [
+              { type: 'p', text: 'One.' },
+              { type: 'quote', text: 'Two.' },
+              { type: 'h2', id: 'three', text: 'Three' },
+              { type: 'code', text: 'four' },
+              { type: 'figure', src: '/blog/post-3/five.svg', alt: 'Five.', width: 10, height: 10 },
+            ],
+          }),
+        ],
+        'post-3',
+      );
+      const page = render('en').page;
+      expect([...page.querySelector('article')!.children].map((el) => `${el.tagName.toLowerCase()}.${el.className}`)).toEqual([
+        'p.',
+        'figure.post-page__quote',
+        'h2.',
+        'pre.post-page__code',
+        'figure.post-page__figure',
+      ]);
+      expect(texts(page.querySelector('nav.post-page__rail')!, 'a')).toEqual(['Three']);
+    });
+  });
+
   it('BLOG-POST-09: the end links LinkedIn, the older and the newer post, and all posts', () => {
     setUp([post(4), post(3), post(2)], 'post-3');
     const end = render('en').page.querySelector('section.post-page__end')!;

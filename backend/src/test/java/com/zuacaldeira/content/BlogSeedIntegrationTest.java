@@ -121,6 +121,14 @@ class BlogSeedIntegrationTest {
                     Map.of("type", "p", "text", "A head with the date, the topic and the reading time; the text,"
                             + " with its sections listed beside it on a wide screen; at the end, a link to comment"
                             + " on LinkedIn and links to the other posts."),
+                    // Slice 4 (S8): one quote, one code block and one figure, so the preview shows them.
+                    Map.of("type", "quote", "text", "Shorter and less finished than the papers.",
+                            "source", "The Blog page"),
+                    Map.of("type", "code", "text", "body:\n  - p\n  - h2\n  - quote\n  - code\n  - figure"),
+                    Map.of("type", "figure", "src", "/blog/sample-post/post-page.svg",
+                            "alt", "A sketch of a post page: the head, the text in a column, and its sections listed"
+                                    + " beside it.",
+                            "width", 640, "height", 400, "caption", "A post page on a wide screen."),
                     Map.of("type", "h2", "id", "where-posts-come-from", "text", "Where the posts come from"),
                     Map.of("type", "p", "text", "Each post is written by Zua, about once a week: what is being"
                             + " learned, or what the lab is trying out.")));

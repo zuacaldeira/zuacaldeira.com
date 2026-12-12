@@ -3,9 +3,10 @@
 // Run: npm run test:scripts. Examples: docs/examples/home.md.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { createServer } from 'node:http';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { fetchContent, writeSnapshot } from './fetch-content.mjs';
 
 const heroIn = (lang) => ({ headline: `headline ${lang}`, lede: `lede ${lang}` });
@@ -321,4 +322,61 @@ test('BLOG-SAMPLE-05: only the preview build allows sample posts', () => {
     lines.map((line) => line.trim()),
     ["ALLOW_SAMPLE_POSTS: ${{ inputs.preview && '1' || '' }}"],
   );
+});
+
+// Slice 4 (S8, S10 in blog.md): what a post's body may hold, checked before the build.
+const withBody = (body) => {
+  const stored = everything();
+  for (const lang of ['en', 'de', 'pt'])
+    stored.blog.posts[lang].items.unshift({ slug: 'a-post', title: 'A post', body });
+  return stored;
+};
+const publicWith = (t, ...files) => {
+  const dir = mkdtempSync(join(tmpdir(), 'public-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  for (const file of files) {
+    mkdirSync(join(dir, dirname(file)), { recursive: true });
+    writeFileSync(join(dir, file), '<svg/>');
+  }
+  return dir;
+};
+const FIGURE = { type: 'figure', src: '/blog/a-post/sketch.svg', alt: 'A sketch.', width: 640, height: 400 };
+
+test('BLOG-BODY-05: a block the page cannot show stops the build, naming the post, the block and its type', async (t) => {
+  const api = await fakeApi(withBody([{ type: 'p', text: 'One.' }, { type: 'table', rows: [] }]));
+  t.after(api.close);
+
+  await assert.rejects(fetchContent(api.url, { publicDir: publicWith(t) }), {
+    message: 'Post a-post, block 2: type table cannot be shown (p, h2, quote, code, figure)',
+  });
+});
+
+for (const [what, figure, message] of [
+  ['without its description', { ...FIGURE, alt: ' ' }, 'Post a-post, block 1: a figure needs its alt text'],
+  ['without its size', { ...FIGURE, width: undefined }, 'Post a-post, block 1: a figure needs its width and height'],
+  ['outside the post', { ...FIGURE, src: 'https://example.com/x.png' }, 'Post a-post, block 1: a figure\'s src must be under /blog/a-post/'],
+  ['without its file', { ...FIGURE, src: '/blog/a-post/gone.svg' }, 'Post a-post, block 1: /blog/a-post/gone.svg is not in the site (public/)'],
+]) {
+  test(`BLOG-BODY-06: a figure ${what} stops the build, naming the post and what is wrong`, async (t) => {
+    const api = await fakeApi(withBody([figure]));
+    t.after(api.close);
+
+    await assert.rejects(fetchContent(api.url, { publicDir: publicWith(t, 'blog/a-post/sketch.svg') }), { message });
+  });
+}
+
+test('BLOG-BODY-06: a post with a quote, code and a figure whose file is there is taken', async (t) => {
+  const stored = withBody([
+    { type: 'quote', text: 'Said.', source: 'Someone' },
+    { type: 'code', text: 'a\n  b' },
+    { ...FIGURE, caption: 'A caption.' },
+  ]);
+  const api = await fakeApi(stored);
+  t.after(api.close);
+
+  assert.deepEqual(await fetchContent(api.url, { publicDir: publicWith(t, 'blog/a-post/sketch.svg') }), stored);
+});
+
+test('BLOG-BODY-07: the sample post\'s figure is in the site', () => {
+  assert.ok(existsSync(join(import.meta.dirname, '../public/blog/sample-post/post-page.svg')));
 });

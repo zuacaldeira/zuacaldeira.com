@@ -149,8 +149,31 @@ test('BLOG-POST-12: /de/blog/sample-post fits a 390 px phone, every link in main
   }
 });
 
+test('BLOG-BODY-08: on a 390 px phone the code and the figure stay inside the column', async () => {
+  const { context, page } = await open('/de/blog/sample-post', 390);
+  try {
+    const measured = await page.evaluate(() => {
+      const column = document.querySelector('article').getBoundingClientRect();
+      const inside = (sel) => {
+        const r = document.querySelector(sel).getBoundingClientRect();
+        return r.left >= column.left - 0.5 && r.right <= column.right + 0.5;
+      };
+      return {
+        page: document.documentElement.scrollWidth,
+        code: inside('pre.post-page__code'),
+        codeScrolls: (() => { const pre = document.querySelector('pre.post-page__code'); return pre.scrollWidth > pre.clientWidth; })(),
+        figure: inside('figure.post-page__figure img'),
+        quote: inside('figure.post-page__quote'),
+      };
+    });
+    assert.deepEqual(measured, { page: 390, code: true, codeScrolls: false, figure: true, quote: true });
+  } finally {
+    await context.close();
+  }
+});
+
 for (const theme of ['light', 'dark']) {
-  test(`BLOG-POST-12: on /en/blog/sample-post (1280, ${theme}), every text is at 4.5:1 or more, the rail shown`, async () => {
+  test(`BLOG-POST-12, BLOG-BODY-08: on /en/blog/sample-post (1280, ${theme}), every text (quote, code, caption included) is at 4.5:1 or more, the rail shown`, async () => {
     const { context, page } = await open('/en/blog/sample-post', 1280, theme);
     try {
       const texts = [...(await contrastsIn(page, 'main'))];

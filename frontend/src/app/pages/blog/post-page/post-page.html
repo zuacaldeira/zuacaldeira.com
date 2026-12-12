@@ -47,7 +47,7 @@
         @for (block of post.body; track $index) {
           @if (block.type === 'h2') {
             <h2 [id]="block.id">{{ block.text }}</h2>
-          } @else {
+          } @else if (block.type === 'p') {
             <p>{{ block.text }}</p>
           }
         }
