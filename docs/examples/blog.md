@@ -178,42 +178,42 @@ Decided by the session (no one waits on Zua; Zua may change each):
 
 | ID | In plain words | Given | When | Then | Covered |
 |----|----------------|-------|------|------|---------|
-| BLOG-LIST-01 | With posts, the page lists them, newest first, and no empty card. | posts dated 2026-12-18 and 2026-12-11 | the page is rendered | a section with a visually hidden `<h2>` (the page's heading) and a `<ul>`, one `<li class="post">` per post, 18.12 first; no `blog-empty` | |
-| BLOG-LIST-02 | A row shows the date in the reader's language. | a post dated 2027-01-08 | its row is read on en, de, pt | `<time datetime="2027-01-08">` reading "8 Jan 2027", "8. Jan. 2027", "8 jan. 2027"; never the ISO date as text | |
-| BLOG-LIST-03 | A row says its topic in words, with its glyph. | a Lab post and a Learning post | the rows are read on de | "Labor", "Lernen" (en Lab, Learning; pt Laboratório, Aprendizagem), each after an `aria-hidden` glyph | |
-| BLOG-LIST-04 | A row shows the title and one sentence. | the sample post | its row is read on /de/blog | `<h3>` with the title and `<p>` with the summary, both `lang="en"`; on /en/blog no `lang` on them | |
-| BLOG-LIST-05 | A row says how long the post takes to read, and that it is English. | a 7-minute post | its side is read | "7 min read" / "7 Min. Lesezeit" / "7 min de leitura"; on de and pt also "Auf Englisch" / "Em inglês", on en not | |
-| BLOG-LIST-06 | A post on LinkedIn links there, in a new tab, said in words. | a post with a LinkedIn URL | its side is read on pt | "Também no LinkedIn" → the URL, `target="_blank"`, `rel="noopener noreferrer"`, a hidden "(abre num novo separador)", the `↗` `aria-hidden` | |
-| BLOG-LIST-07 | A post without LinkedIn has no LinkedIn link. | a post without a LinkedIn URL | its row is read | no link in its side | |
-| BLOG-LIST-08 | The fresh database gives the posts in every language. | an empty MySQL with the `seed` profile | `GET /api/content/blog/posts?lang=l` | 200: the labels in `l`, one item, the sample post, English in every language | |
+| BLOG-LIST-01 | With posts, the page lists them, newest first, and no empty card. | posts dated 2026-12-18 and 2026-12-11 | the page is rendered | a section with a visually hidden `<h2>` (the page's heading) and a `<ul>`, one `<li class="post">` per post, 18.12 first; no `blog-empty` || yes (build, unit, 2026-12-12) |
+| BLOG-LIST-02 | A row shows the date in the reader's language. | a post dated 2027-01-08 | its row is read on en, de, pt | `<time datetime="2027-01-08">` reading "8 Jan 2027", "8. Jan. 2027", "8 jan. 2027"; never the ISO date as text || yes (build, unit, 2026-12-12) |
+| BLOG-LIST-03 | A row says its topic in words, with its glyph. | a Lab post and a Learning post | the rows are read on de | "Labor", "Lernen" (en Lab, Learning; pt Laboratório, Aprendizagem), each after an `aria-hidden` glyph || yes (build, unit, 2026-12-12) |
+| BLOG-LIST-04 | A row shows the title and one sentence. | the sample post | its row is read on /de/blog | `<h3>` with the title and `<p>` with the summary, both `lang="en"`; on /en/blog no `lang` on them || yes (build, unit, 2026-12-12) |
+| BLOG-LIST-05 | A row says how long the post takes to read, and that it is English. | a 7-minute post | its side is read | "7 min read" / "7 Min. Lesezeit" / "7 min de leitura"; on de and pt also "Auf Englisch" / "Em inglês", on en not || yes (build, unit, 2026-12-12) |
+| BLOG-LIST-06 | A post on LinkedIn links there, in a new tab, said in words. | a post with a LinkedIn URL | its side is read on pt | "Também no LinkedIn" → the URL, `target="_blank"`, `rel="noopener noreferrer"`, a hidden "(abre num novo separador)", the `↗` `aria-hidden` || yes (build, unit, 2026-12-12) |
+| BLOG-LIST-07 | A post without LinkedIn has no LinkedIn link. | a post without a LinkedIn URL | its row is read | no link in its side || yes (build, unit, 2026-12-12) |
+| BLOG-LIST-08 | The fresh database gives the posts in every language. | an empty MySQL with the `seed` profile | `GET /api/content/blog/posts?lang=l` | 200: the labels in `l`, one item, the sample post, English in every language || yes (backend, script, 2026-12-12) |
 
 ## 5. The tiles
 
 | ID | In plain words | Given | When | Then | Covered |
 |----|----------------|-------|------|------|---------|
-| BLOG-TILES-01 | One tile per post, newest first, then the "next" tile. | two posts, Lab then Learning | the panel is read | a `<ul>` named "2 posts, one tile each" (de "2 Beiträge, je eine Kachel", pt "2 posts, um azulejo cada"), a Lab tile, a Learning tile, then the "next" tile `aria-hidden`; no ghost tiles | |
-| BLOG-TILES-02 | Each tile is named by its post. | the same | a tile is read | `aria-label` "<title> (<date in the page's format>)", `role="img"` | |
-| BLOG-TILES-03 | The panel shows the newest eleven at most. | twelve posts | the panel is read | eleven post tiles and the "next" tile; the list still has twelve rows | |
-| BLOG-TILES-04 | The legend says the count and what the two glyphs mean. | posts | the legend is read on en | "1 posts, one tile each" is never shown: "1 post, one tile" for one; then "Learning" and "Lab", each after its glyph | |
-| BLOG-TILES-05 | Without motion wanted, the tiles are simply there. | `prefers-reduced-motion: reduce` | the page is loaded | no tile animates (browser) | |
+| BLOG-TILES-01 | One tile per post, newest first, then the "next" tile. | two posts, Lab then Learning | the panel is read | a `<ul>` named "2 posts, one tile each" (de "2 Beiträge, je eine Kachel", pt "2 posts, um azulejo cada"), a Lab tile, a Learning tile, then the "next" tile `aria-hidden`; no ghost tiles || yes (build, unit, 2026-12-12) |
+| BLOG-TILES-02 | Each tile is named by its post. | the same | a tile is read | `aria-label` "<title> (<date in the page's format>)", `role="img"` || yes (build, unit, 2026-12-12) |
+| BLOG-TILES-03 | The panel shows the newest eleven at most. | twelve posts | the panel is read | eleven post tiles and the "next" tile; the list still has twelve rows || yes (unit, 2026-12-12) |
+| BLOG-TILES-04 | The legend says the count and what the two glyphs mean. | posts | the legend is read on en | "1 posts, one tile each" is never shown: "1 post, one tile" for one; then "Learning" and "Lab", each after its glyph || yes (build, unit, 2026-12-12) |
+| BLOG-TILES-05 | Without motion wanted, the tiles are simply there. | `prefers-reduced-motion: reduce` | the page is loaded | no tile animates (browser) || yes (browser, 2026-12-12) |
 
 ## 6. The sample
 
 | ID | In plain words | Given | When | Then | Covered |
 |----|----------------|-------|------|------|---------|
-| BLOG-SAMPLE-01 | The sample post says it is a sample. | the sample post | its row is read on en, de, pt | a "Sample" / "Beispiel" / "Exemplo" tag beside its topic | |
-| BLOG-SAMPLE-02 | A real post has no sample tag. | a post without `sample` | its row is read | no tag | |
-| BLOG-SAMPLE-03 | The production build refuses the sample. | the seed with the sample post | the snapshot is taken without `ALLOW_SAMPLE_POSTS=1` | it fails: "Sample post sample-post in blog/posts: the preview only (ALLOW_SAMPLE_POSTS=1); replace it with a real post before building for production" | |
-| BLOG-SAMPLE-04 | The preview build takes it. | the same | with `ALLOW_SAMPLE_POSTS=1` | the snapshot holds the sample post | |
-| BLOG-SAMPLE-05 | Only the preview's workflow allows samples. | `build-site.yml` | read | `ALLOW_SAMPLE_POSTS` is set only from `inputs.preview` | |
-| BLOG-SAMPLE-P-01 | A sample without its tag is refused. | the built `/en/blog` | the tag is taken out of the sample's row | BLOG-SAMPLE-01 goes red | |
+| BLOG-SAMPLE-01 | The sample post says it is a sample. | the sample post | its row is read on en, de, pt | a "Sample" / "Beispiel" / "Exemplo" tag beside its topic || yes (build, unit, 2026-12-12) |
+| BLOG-SAMPLE-02 | A real post has no sample tag. | a post without `sample` | its row is read | no tag || yes (build, unit, 2026-12-12) |
+| BLOG-SAMPLE-03 | The production build refuses the sample. | the seed with the sample post | the snapshot is taken without `ALLOW_SAMPLE_POSTS=1` | it fails: "Sample post sample-post in blog/posts: the preview only (ALLOW_SAMPLE_POSTS=1); replace it with a real post before building for production" || yes (script; the real API: production refused, preview taken, 2026-12-12) |
+| BLOG-SAMPLE-04 | The preview build takes it. | the same | with `ALLOW_SAMPLE_POSTS=1` | the snapshot holds the sample post || yes (script; the real API: production refused, preview taken, 2026-12-12) |
+| BLOG-SAMPLE-05 | Only the preview's workflow allows samples. | `build-site.yml` | read | `ALLOW_SAMPLE_POSTS` is set only from `inputs.preview` || yes (script, 2026-12-12) |
+| BLOG-SAMPLE-P-01 | A sample without its tag is refused. | the built `/en/blog` | the tag is taken out of the sample's row | BLOG-SAMPLE-01 goes red || yes (break in the build: the tag taken out of /en/blog, 2026-12-12) |
 
 ## In the browser, slice 2
 
 | ID | In plain words | Given | When | Then | Covered |
 |----|----------------|-------|------|------|---------|
-| BLOG-LIST-09 | The list fits a phone. | `/de/blog` at 390 | measured | no horizontal scroll; every link in `<main>` at least 44 px | |
-| BLOG-LIST-10 | The row's text reads in light and dark. | `/en/blog` at 1280 | measured | date, topic, title, summary, reading time and tag at 4.5:1 or more | |
+| BLOG-LIST-09 | The list fits a phone. | `/de/blog` at 390 | measured | no horizontal scroll; every link in `<main>` at least 44 px || yes (browser, 2026-12-12) |
+| BLOG-LIST-10 | The row's text reads in light and dark. | `/en/blog` at 1280 | measured | date, topic, title, summary, reading time and tag at 4.5:1 or more || yes (browser, light and dark, 2026-12-12) |
 
 BLOG-EMPTY-01 to 03 stay as cases; with the sample in the seed they are checked by the unit specs
 (content without posts), and the built pages hold the one-post state (BLOG-LIST-01).
@@ -266,3 +266,13 @@ G = Build → API : get(blog, posts, l) .
   to 04); U6 sample tag or none (SAMPLE-01, 02); U7 empty card when no posts (EMPTY-01 to 03 kept).
 - **Browser:** BLOG-LIST-09, 10, BLOG-TILES-05.
 - **Protocol row:** BLOG-SAMPLE-P-01 by a break in a copy of the built page.
+
+**Done 2026-12-12.** Red first, each for its own reason: the scripts 5 of 24; the unit specs 14 of 19
+on a stub (the five slice-1 specs held); `BlogSeedIntegrationTest` 3 of 9 (no `blog/posts`); the
+acceptance file on the test commit's build with the branch's snapshot 4 of 12 (no list). Green:
+scripts 41, blog specs 19, the whole unit suite 303 (one timing check, SHELL-12, failed under the
+client turn's load and passed alone twice), backend 9, `acceptance` 159, `acceptance:browser` 234,
+`acceptance:nginx` 16. Against the real API, the snapshot without `ALLOW_SAMPLE_POSTS` stopped
+naming `sample-post`. Built pages beside the mock-up in `docs/mockups/blog/built/list-*.png`;
+departures: S1's tag in the site's tokens, S3's titles and tiles not yet links.
+
