@@ -362,15 +362,15 @@ session (Zua may change each):
 
 | ID | In plain words | Given | When | Then | Covered |
 |----|----------------|-------|------|------|---------|
-| BLOG-BODY-01 | A quote stands apart, with where it is from. | a `quote` block with a source | the article is read | `<figure class="post-page__quote"><blockquote><p>` the text, then `<figcaption>` the source; without a source no `<figcaption>` | |
-| BLOG-BODY-02 | Code keeps its lines and its spacing. | a `code` block of two lines, one indented | the article is read | `<pre class="post-page__code"><code>` with the text exactly, line break and spaces kept | |
-| BLOG-BODY-03 | A figure shows its picture with a description and a caption. | a `figure` block | the article is read | `<figure class="post-page__figure">`, `<img>` with its `src`, `alt`, `width`, `height`, `loading="lazy"`, then `<figcaption>` the caption; without a caption none | |
-| BLOG-BODY-04 | The blocks stay in the post's order, and the rail still lists only sections. | a body p, quote, h2, code, figure | the page is read | the article's children in that order; the rail one link, the `h2` | |
-| BLOG-BODY-05 | A block the page cannot show stops the build. | a post with a block of type `table` | the snapshot is taken | it fails naming the post, the block's number and its type | |
-| BLOG-BODY-06 | A figure without its description, its size or its picture stops the build. | a figure with an empty `alt`; one without `width`; one whose `src` is not under `/blog/<slug>/`; one whose file is missing | the snapshot is taken | each fails naming the post and what is wrong | |
-| BLOG-BODY-07 | The sample shows one of each on the preview. | the built `/de/blog/sample-post` | the article is read | its blocks in order: p, h2, p, quote, code, figure, h2, p; the figure's image is in the build | |
-| BLOG-BODY-08 | On a phone nothing scrolls sideways, and a quote, code and the caption read in light and dark. | `/de/blog/sample-post` at 390; `/en/…` at 1280 light and dark | measured | no horizontal scroll, the figure no wider than the column; every text 4.5:1 or more | |
-| BLOG-BODY-P-01 | Code that loses its indentation is refused. | the same | the `<code>`'s spaces are collapsed | BLOG-BODY-02 goes red | |
+| BLOG-BODY-01 | A quote stands apart, with where it is from. | a `quote` block with a source | the article is read | `<figure class="post-page__quote"><blockquote><p>` the text, then `<figcaption>` the source; without a source no `<figcaption>` || yes (unit, build, 2026-12-12) |
+| BLOG-BODY-02 | Code keeps its lines and its spacing. | a `code` block of two lines, one indented | the article is read | `<pre class="post-page__code"><code>` with the text exactly, line break and spaces kept || yes (unit, build, 2026-12-12) |
+| BLOG-BODY-03 | A figure shows its picture with a description and a caption. | a `figure` block | the article is read | `<figure class="post-page__figure">`, `<img>` with its `src`, `alt`, `width`, `height`, `loading="lazy"`, then `<figcaption>` the caption; without a caption none || yes (unit, build, 2026-12-12) |
+| BLOG-BODY-04 | The blocks stay in the post's order, and the rail still lists only sections. | a body p, quote, h2, code, figure | the page is read | the article's children in that order; the rail one link, the `h2` || yes (unit, 2026-12-12) |
+| BLOG-BODY-05 | A block the page cannot show stops the build. | a post with a block of type `table` | the snapshot is taken | it fails naming the post, the block's number and its type || yes (the snapshot script, 2026-12-12) |
+| BLOG-BODY-06 | A figure without its description, its size or its picture stops the build. | a figure with an empty `alt`; one without `width`; one whose `src` is not under `/blog/<slug>/`; one whose file is missing | the snapshot is taken | each fails naming the post and what is wrong || yes (the snapshot script, 2026-12-12) |
+| BLOG-BODY-07 | The sample shows one of each on the preview. | the built `/de/blog/sample-post` | the article is read | its blocks in order: p, h2, p, quote, code, figure, h2, p; the figure's image is in the build || yes (build, backend, 2026-12-12) |
+| BLOG-BODY-08 | On a phone nothing scrolls sideways, and a quote, code and the caption read in light and dark. | `/de/blog/sample-post` at 390; `/en/…` at 1280 light and dark | measured | no horizontal scroll, the figure no wider than the column; every text 4.5:1 or more || yes (browser, light and dark, 2026-12-12) |
+| BLOG-BODY-P-01 | Code that loses its indentation is refused. | the same | the `<code>`'s spaces are collapsed | BLOG-BODY-02 goes red || yes (break in the unit spec: spaces collapsed, 2026-12-12) |
 
 ## Slice 4: test list
 
@@ -382,3 +382,12 @@ session (Zua may change each):
   without caption (03); U4 order and rail (04).
 - **Backend:** B1 the sample's body in `BlogSeedIntegrationTest`.
 - **Browser:** BLOG-BODY-08 in `acceptance/browser/blog-page.test.mjs`.
+
+**Done 2026-12-12.** Red first: unit 5 of 16 on the stub, scripts 6 of 31, acceptance 2 of 11 on
+slice 3's build. Green: unit 326 (whole frontend suite; SHELL-12 held under this turn's load), scripts
+48, backend `BlogSeedIntegrationTest` 9 and `PublicationsSeedIntegrationTest` 8 (the first run of
+every IT found a stale `R__writing.sql` in a local `target/classes`, left from PUB-01's rename; gone
+with it, not in the source), `acceptance` 170 on a local production build, `acceptance/browser/
+blog-page` 12. Built pages in `docs/mockups/blog/built/blocks-*.png`. The sketch is an SVG with
+its own paper and hex colours (an asset, not a component), so it reads the same in light and dark.
+`post-page.css` was over its 4 kB budget before this slice (a warning); now 5.7 kB.

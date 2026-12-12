@@ -47,7 +47,23 @@
         @for (block of post.body; track $index) {
           @if (block.type === 'h2') {
             <h2 [id]="block.id">{{ block.text }}</h2>
-          } @else if (block.type === 'p') {
+          } @else if (block.type === 'quote') {
+            <figure class="post-page__quote">
+              <blockquote><p>{{ block.text }}</p></blockquote>
+              @if (block.source) {
+                <figcaption>{{ block.source }}</figcaption>
+              }
+            </figure>
+          } @else if (block.type === 'code') {
+            <pre class="post-page__code"><code>{{ block.text }}</code></pre>
+          } @else if (block.type === 'figure') {
+            <figure class="post-page__figure">
+              <img [src]="block.src" [alt]="block.alt" [attr.width]="block.width" [attr.height]="block.height" loading="lazy" decoding="async" />
+              @if (block.caption) {
+                <figcaption>{{ block.caption }}</figcaption>
+              }
+            </figure>
+          } @else {
             <p>{{ block.text }}</p>
           }
         }

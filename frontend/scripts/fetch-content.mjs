@@ -1,5 +1,5 @@
 // Takes the build's content snapshot from the content API (D25).
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -29,7 +29,27 @@ const SECTIONS = [
 ];
 const LANGUAGES = ['en', 'de', 'pt'];
 
-export async function fetchContent(api, { allowSamplePosts = false } = {}) {
+const PUBLIC_DIR = fileURLToPath(new URL('../public', import.meta.url));
+const BLOCKS = ['p', 'h2', 'quote', 'code', 'figure'];
+
+// What a post's body may hold (BLOG-BODY-05, 06; S8, S10 in blog.md): only blocks the page shows,
+// and figures described, sized and in the site under /blog/<slug>/.
+function checkBody(post, publicDir) {
+  (post.body ?? []).forEach((block, i) => {
+    const fail = (what) => {
+      throw new Error(`Post ${post.slug}, block ${i + 1}: ${what}`);
+    };
+    if (!BLOCKS.includes(block.type)) fail(`type ${block.type} cannot be shown (${BLOCKS.join(', ')})`);
+    if (block.type !== 'figure') return;
+    if (!block.alt?.trim()) fail('a figure needs its alt text');
+    if (!(block.width > 0 && block.height > 0)) fail('a figure needs its width and height');
+    const folder = `/blog/${post.slug}/`;
+    if (!block.src?.startsWith(folder) || block.src.includes('..')) fail(`a figure's src must be under ${folder}`);
+    if (!existsSync(join(publicDir, block.src))) fail(`${block.src} is not in the site (public/)`);
+  });
+}
+
+export async function fetchContent(api, { allowSamplePosts = false, publicDir = PUBLIC_DIR } = {}) {
   const snapshot = {};
   for (const [page, section] of SECTIONS) {
     for (const lang of LANGUAGES) {
@@ -53,6 +73,7 @@ export async function fetchContent(api, { allowSamplePosts = false } = {}) {
           `Sample post ${sample.slug} in blog/posts: the preview only (ALLOW_SAMPLE_POSTS=1); replace it with a real post before building for production`,
         );
       }
+      if (page === 'blog' && section === 'posts') (body.items ?? []).forEach((post) => checkBody(post, publicDir));
       ((snapshot[page] ??= {})[section] ??= {})[lang] = body;
     }
   }
