@@ -55,6 +55,11 @@ SET @posts = JSON_ARRAY(
             JSON_OBJECT('type', 'p', 'text', 'This is a sample post. It is here so that the post page can be seen on the preview before the first real post, which replaces it.'),
             JSON_OBJECT('type', 'h2', 'id', 'what-a-post-page-holds', 'text', 'What a post page holds'),
             JSON_OBJECT('type', 'p', 'text', 'A head with the date, the topic and the reading time; the text, with its sections listed beside it on a wide screen; at the end, a link to comment on LinkedIn and links to the other posts.'),
+            JSON_OBJECT('type', 'quote', 'text', 'Shorter and less finished than the papers.', 'source', 'The Blog page'),
+            JSON_OBJECT('type', 'code', 'text', 'body:\n  - p\n  - h2\n  - quote\n  - code\n  - figure'),
+            JSON_OBJECT('type', 'figure', 'src', '/blog/sample-post/post-page.svg',
+                'alt', 'A sketch of a post page: the head, the text in a column, and its sections listed beside it.',
+                'width', 640, 'height', 400, 'caption', 'A post page on a wide screen.'),
             JSON_OBJECT('type', 'h2', 'id', 'where-posts-come-from', 'text', 'Where the posts come from'),
             JSON_OBJECT('type', 'p', 'text', 'Each post is written by Zua, about once a week: what is being learned, or what the lab is trying out.'))));
 

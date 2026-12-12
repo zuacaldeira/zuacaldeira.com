@@ -270,14 +270,25 @@ export interface BlogPost {
   readonly linkedin: string | null;
   /** The preview's sample post, tagged on the page and refused by production's build (S1, S2). */
   readonly sample?: boolean;
-  /** The text, as blocks (S5): paragraphs and section headings, English. */
+  /** The text, as blocks (S5, S8): paragraphs, section headings, quotes, code and figures, English. */
   readonly body: readonly PostBlock[];
 }
 
-/** One block of a post's text (BLOG-POST-07; S5 in blog.md). */
+/** One block of a post's text (BLOG-POST-07, BLOG-BODY-01 to 04; S5, S8 in blog.md). */
 export type PostBlock =
   | { readonly type: 'p'; readonly text: string }
-  | { readonly type: 'h2'; readonly id: string; readonly text: string };
+  | { readonly type: 'h2'; readonly id: string; readonly text: string }
+  | { readonly type: 'quote'; readonly text: string; readonly source?: string }
+  | { readonly type: 'code'; readonly text: string }
+  | {
+      readonly type: 'figure';
+      /** A file under `/blog/<slug>/` in `public/` (S10), checked by the snapshot. */
+      readonly src: string;
+      readonly alt: string;
+      readonly width: number;
+      readonly height: number;
+      readonly caption?: string;
+    };
 
 /** The post page's labels (BLOG-POST-05 to 10). */
 export interface PostLabels {
