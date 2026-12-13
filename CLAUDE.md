@@ -87,8 +87,10 @@ Routes defined in `src/app/app.routes.ts`. All lazy-loaded:
   (HOME-PAGE-06)
 - The old paths (`/home`, `/about`, `/research`, `/running`, `/contact`) answer `301` to their
   English pages in nginx, not in Angular (HOME-PAGE-05)
-- `public/sitemap.xml` is written by hand and lists every page in en, de and pt; the acceptance
-  tests check it against the build (HOME-PAGE-07, 08)
+- `public/sitemap.xml` is written by `npm run content` (`scripts/sitemap.mjs`, git-ignored): every
+  page in en, de and pt, then every post that is not a sample at its English address, dated (S11 to
+  S13 in `docs/examples/blog.md`); the acceptance tests check it against the build (HOME-PAGE-07, 08,
+  BLOG-SITEMAP-05)
 - Links inside the site keep the page's language: `pagePath(lang, page)` in `models/i18n.ts`
   makes `/de/about` from the current language and a page name (`NavItem.page`, `about`). Never
   write `routerLink="/about"`; the old path answers `301`. `/` and the 404 page are English, so
