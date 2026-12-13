@@ -185,3 +185,102 @@ for (const theme of ['light', 'dark']) {
     }
   });
 }
+
+// Slice 5 (S14 in blog.md): scrolling marks the section being read in the rail.
+test('BLOG-RAIL-07: on /en/blog/sample-post at 1280, scrolling to the second section marks it, back at the top none', async () => {
+  const { context, page } = await open('/en/blog/sample-post', 1280);
+  const marked = () =>
+    page.evaluate(() =>
+      [...document.querySelectorAll('nav.post-page__rail a')].map((a) => ({
+        current: a.getAttribute('aria-current'),
+        rule: getComputedStyle(a).boxShadow,
+      })),
+    );
+  try {
+    const before = await marked();
+    assert.ok(before.length >= 2, `rail links: ${before.length}`);
+    assert.deepEqual(before.map(({ current }) => current), before.map(() => null));
+    await page.evaluate(() => {
+      const second = document.querySelectorAll('article h2')[1];
+      window.scrollTo(0, second.getBoundingClientRect().top + window.scrollY - 40);
+    });
+    await page.waitForFunction(() => document.querySelector('nav.post-page__rail a[aria-current]'), null, { timeout: 3000 });
+    const after = await marked();
+    assert.deepEqual(after.map(({ current }) => current), after.map((_, i) => (i === 1 ? 'location' : null)));
+    assert.match(after[1].rule, /inset 3px 0px 0px/);
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.waitForFunction(() => !document.querySelector('nav.post-page__rail a[aria-current]'), null, { timeout: 3000 });
+  } finally {
+    await context.close();
+  }
+});
+
+// Slice 5 (S15 in blog.md): a row and its tile answer each other.
+for (const motion of ['no-preference', 'reduce']) {
+  test(`BLOG-WASH-05: on /en/blog (1280, motion ${motion}), resting on a row washes it${motion === 'reduce' ? ', the tile stays still' : ' and lifts its tile'}`, async () => {
+    const { context, page } = await open('/en/blog', 1280, 'light', motion);
+    const look = () =>
+      page.evaluate(() => ({
+        row: getComputedStyle(document.querySelector('li.post')).backgroundImage,
+        tile: getComputedStyle(document.querySelector('.post-tile__face')).transform,
+      }));
+    try {
+      const calm = await look();
+      assert.deepEqual(calm, { row: 'none', tile: 'none' });
+      await page.hover('li.post .post__summary');
+      await page.waitForTimeout(400);
+      const on = await look();
+      assert.notEqual(on.row, 'none', 'the row is not washed');
+      if (motion === 'reduce') assert.equal(on.tile, 'none');
+      else assert.notEqual(on.tile, 'none', 'the tile does not lift');
+    } finally {
+      await context.close();
+    }
+  });
+}
+
+for (const theme of ['light', 'dark']) {
+  test(`BLOG-WASH-06: on /en/blog (1280, ${theme}), a washed row reads at 4.5:1 or more against the wash`, async () => {
+    const { context, page } = await open('/en/blog', 1280, theme);
+    try {
+      await page.hover('li.post .post__summary');
+      const texts = await page.evaluate(() => {
+        const ctx = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+        const rgba = (css) => {
+          ctx.clearRect(0, 0, 1, 1);
+          ctx.fillStyle = '#000';
+          ctx.fillStyle = css;
+          ctx.fillRect(0, 0, 1, 1);
+          const [r, g, b, a] = ctx.getImageData(0, 0, 1, 1).data;
+          return [r, g, b, a / 255];
+        };
+        const over = ([r, g, b, a], [R, G, B]) => [r * a + R * (1 - a), g * a + G * (1 - a), b * a + B * (1 - a)];
+        const rgb = (css) => over(rgba(css), [255, 255, 255]);
+        const lum = (c) =>
+          c.map((v) => v / 255).map((s) => (s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4))
+            .reduce((sum, s, i) => sum + s * [0.2126, 0.7152, 0.0722][i], 0);
+        const row = document.querySelector('li.post');
+        // The wash at its strongest, where the gradient starts (`--post-wash`), laid over the page.
+        const start = getComputedStyle(row).getPropertyValue('--post-wash').trim();
+        if (!start) return [{ text: 'no --post-wash on the row', contrast: 0 }];
+        let page = [255, 255, 255];
+        for (let e = row.parentElement; e; e = e.parentElement) {
+          const c = rgba(getComputedStyle(e).backgroundColor);
+          if (c[3] === 1) { page = c.slice(0, 3); break; }
+        }
+        const wash = over(rgba(start), page);
+        return [...row.querySelectorAll('*')]
+          .filter((el) => [...el.childNodes].some((n) => n.nodeType === Node.TEXT_NODE && n.textContent.trim()))
+          .filter((el) => el.getClientRects().length > 0)
+          .map((el) => {
+            const [a, b] = [lum(rgb(getComputedStyle(el).color)), lum(wash)].sort((x, y) => y - x);
+            return { text: el.textContent.trim().slice(0, 30), contrast: Math.round(((a + 0.05) / (b + 0.05)) * 100) / 100 };
+          });
+      });
+      assert.ok(texts.length >= 4, `the row is read: ${texts.length}`);
+      assert.deepEqual(texts.filter(({ contrast }) => contrast < 4.5), []);
+    } finally {
+      await context.close();
+    }
+  });
+}

@@ -7,7 +7,7 @@ import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, 
 import { tmpdir } from 'node:os';
 import { createServer } from 'node:http';
 import { dirname, join } from 'node:path';
-import { fetchContent, writeSnapshot } from './fetch-content.mjs';
+import { fetchContent, writeSitemap, writeSnapshot } from './fetch-content.mjs';
 
 const heroIn = (lang) => ({ headline: `headline ${lang}`, lede: `lede ${lang}` });
 const headIn = (lang) => ({ eyebrow: `eyebrow ${lang}`, heading: 'Software', intro: `intro ${lang}` });
@@ -379,4 +379,25 @@ test('BLOG-BODY-06: a post with a quote, code and a figure whose file is there i
 
 test('BLOG-BODY-07: the sample post\'s figure is in the site', () => {
   assert.ok(existsSync(join(import.meta.dirname, '../public/blog/sample-post/post-page.svg')));
+});
+
+// Slice 5 (S11 in blog.md): the snapshot writes the sitemap into the site.
+test('BLOG-SITEMAP-04: the sitemap is written into the site from the snapshot\'s English posts', (t) => {
+  const dir = mkdtempSync(join(tmpdir(), 'public-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const snapshot = everything();
+  snapshot.blog.posts.en.items = [{ slug: 'a-real-post', date: '2027-01-08' }];
+  snapshot.blog.posts.de.items = [{ slug: 'not-this-one', date: '2027-01-08' }];
+
+  writeSitemap(snapshot, dir);
+
+  const xml = readFileSync(join(dir, 'sitemap.xml'), 'utf8');
+  assert.match(xml, /^<\?xml[^>]*\?>\n<urlset /);
+  assert.match(xml, /<loc>https:\/\/zuacaldeira\.com\/en\/blog\/a-real-post<\/loc>/);
+  assert.doesNotMatch(xml, /not-this-one/);
+});
+
+test('BLOG-SITEMAP-04: the sitemap in the site is written, not kept in git', () => {
+  const ignore = readFileSync(join(import.meta.dirname, '../.gitignore'), 'utf8').split('\n');
+  assert.ok(ignore.includes('/public/sitemap.xml'));
 });

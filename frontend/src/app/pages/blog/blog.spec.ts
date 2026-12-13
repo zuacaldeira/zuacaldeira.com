@@ -211,5 +211,55 @@ describe('Blog', () => {
       withPosts([post(1)]);
       expect(texts(render('pt'), '.post-tiles__legend-item')).toEqual(['1 post pt', 'learn pt', 'lab pt']);
     });
+
+    // Slice 5 (S15 in docs/examples/blog.md): a row and its tile answer each other.
+    describe('the row and its tile', () => {
+      const on = (page: HTMLElement) => ({
+        rows: rows(page).map((row) => row.classList.contains('is-on')),
+        tiles: [...page.querySelectorAll('li.post-tile:not(.post-tile--next)')].map((tile) =>
+          tile.classList.contains('is-on'),
+        ),
+      });
+      const fire = (el: Element, type: string) => el.dispatchEvent(new Event(type, { bubbles: true }));
+      const settled = (page: HTMLElement) => {
+        TestBed.tick();
+        return on(page);
+      };
+
+      it('BLOG-WASH-01: pointing at a row washes it and lifts its tile, no other', () => {
+        withPosts([post(8), post(1)]);
+        const page = render('en');
+        fire(rows(page)[1], 'pointerenter');
+        expect(settled(page)).toEqual({ rows: [false, true], tiles: [false, true] });
+      });
+
+      it('BLOG-WASH-02: pointing at a tile washes its row', () => {
+        withPosts([post(8), post(1)]);
+        const page = render('en');
+        fire(page.querySelectorAll('li.post-tile')[0], 'pointerenter');
+        expect(settled(page)).toEqual({ rows: [true, false], tiles: [true, false] });
+      });
+
+      it('BLOG-WASH-03: focus does the same, for the keyboard', () => {
+        withPosts([post(8), post(1)]);
+        const page = render('en');
+        fire(rows(page)[1].querySelector('h3 a')!, 'focusin');
+        expect(settled(page)).toEqual({ rows: [false, true], tiles: [false, true] });
+        fire(rows(page)[1].querySelector('h3 a')!, 'focusout');
+        fire(page.querySelector('a.post-tile__face')!, 'focusin');
+        expect(settled(page)).toEqual({ rows: [true, false], tiles: [true, false] });
+      });
+
+      it('BLOG-WASH-04: leaving undoes it, by pointer or by focus', () => {
+        withPosts([post(8), post(1)]);
+        const page = render('en');
+        fire(rows(page)[0], 'pointerenter');
+        fire(rows(page)[0], 'pointerleave');
+        expect(settled(page)).toEqual({ rows: [false, false], tiles: [false, false] });
+        fire(page.querySelector('a.post-tile__face')!, 'focusin');
+        fire(page.querySelector('a.post-tile__face')!, 'focusout');
+        expect(settled(page)).toEqual({ rows: [false, false], tiles: [false, false] });
+      });
+    });
   });
 });

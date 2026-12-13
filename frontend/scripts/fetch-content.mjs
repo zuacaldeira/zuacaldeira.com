@@ -96,6 +96,9 @@ export function writeSnapshot(snapshot, dir) {
   }
 }
 
+/** Writes `<dir>/sitemap.xml` from the snapshot's posts (S11 in blog.md). */
+export function writeSitemap(snapshot, dir) {}
+
 // npm run content: CONTENT_API (the build's backend, compose.build.yml) into the snapshot, one file
 // per page, which `@page-content/<page>` names in tsconfig.app.json (D21).
 if (process.argv[1] === fileURLToPath(import.meta.url)) {

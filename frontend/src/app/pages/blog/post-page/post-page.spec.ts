@@ -221,4 +221,44 @@ describe('PostPage', () => {
     fixture.destroy();
     expect(canonical()).toEqual([]);
   });
+
+  // Slice 5 (S14 in docs/examples/blog.md): the rail marks the section being read.
+  describe('the rail\'s mark', () => {
+    const rail = (page: HTMLElement) => [...page.querySelectorAll('nav.post-page__rail a')];
+    const placeHeadings = (page: HTMLElement, tops: number[]) =>
+      [...page.querySelectorAll('article h2')].forEach((h2, i) => {
+        (h2 as HTMLElement).getBoundingClientRect = () => ({ top: tops[i] }) as DOMRect;
+      });
+
+    it('BLOG-RAIL-05: marks no link before the reader scrolls', () => {
+      setUp([post(3)], 'post-3');
+      const { page } = render('en');
+      expect(rail(page).map((a) => a.getAttribute('aria-current'))).toEqual([null, null]);
+    });
+
+    it('BLOG-RAIL-05: scrolling past the second heading marks its link "location", and only it', async () => {
+      setUp([post(3)], 'post-3');
+      const { page, fixture } = render('en');
+      await fixture.whenStable();
+      placeHeadings(page, [-500, 60]);
+      window.dispatchEvent(new Event('scroll'));
+      await new Promise((resolve) => requestAnimationFrame(resolve));
+      fixture.detectChanges();
+      expect(rail(page).map((a) => a.getAttribute('aria-current'))).toEqual([null, 'location']);
+    });
+
+    it('BLOG-RAIL-05: scrolling back above the first heading takes the mark away', async () => {
+      setUp([post(3)], 'post-3');
+      const { page, fixture } = render('en');
+      await fixture.whenStable();
+      placeHeadings(page, [-500, 60]);
+      window.dispatchEvent(new Event('scroll'));
+      await new Promise((resolve) => requestAnimationFrame(resolve));
+      placeHeadings(page, [300, 900]);
+      window.dispatchEvent(new Event('scroll'));
+      await new Promise((resolve) => requestAnimationFrame(resolve));
+      fixture.detectChanges();
+      expect(rail(page).map((a) => a.getAttribute('aria-current'))).toEqual([null, null]);
+    });
+  });
 });
