@@ -1,4 +1,4 @@
-import { afterNextRender, Component, DestroyRef, ElementRef, inject, signal } from '@angular/core';
+import { Component, DestroyRef, inject } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
 import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, RouterLink } from '@angular/router';
@@ -7,18 +7,19 @@ import { BLOG_CONTENT, BlogPost } from '../../../content/content';
 import { pagePath } from '../../../models/i18n';
 import { I18nService } from '../../../services/i18n.service';
 import { postDate } from '../post-date';
-import { currentSection, READING_LINE } from './current-section';
+import { PostBody } from './post-body/post-body';
+import { PostRail } from './post-rail/post-rail';
 
 const SITE_URL = 'https://zuacaldeira.com';
 
 /**
  * A post's page (docs/examples/blog.md, slice 3; blog-spec.md "PostPage"): the head on the lozenge
- * tile, the text with its sections in a rail from 900 px, and the end (LinkedIn, the older and the
+ * tile, the text (PostBody) with its sections in a rail from 900 px (PostRail), and the end (LinkedIn, the older and the
  * newer post, all posts). One page per language, the text English, canonical to the English page.
  */
 @Component({
   selector: 'app-post-page',
-  imports: [PostGlyph, RouterLink],
+  imports: [PostBody, PostGlyph, PostRail, RouterLink],
   templateUrl: './post-page.html',
   styleUrl: './post-page.css',
 })
@@ -38,8 +39,6 @@ export class PostPage {
   readonly englishPage = this.lang === 'en';
   readonly blog = pagePath(this.lang, 'blog');
   readonly sections = (this.post?.body ?? []).flatMap((b) => (b.type === 'h2' ? [b] : []));
-  /** The section being read, marked in the rail (S14); none until the browser has scrolled. */
-  readonly current = signal(-1);
 
   constructor() {
     if (!this.post) return;
@@ -50,36 +49,9 @@ export class PostPage {
     link.rel = 'canonical';
     link.href = `${SITE_URL}/en/blog/${this.post.slug}`;
     document.head.appendChild(link);
-    const destroyRef = inject(DestroyRef);
-    destroyRef.onDestroy(() => link.remove());
-    if (this.sections.length) this.followReading(inject(ElementRef).nativeElement, destroyRef);
+    inject(DestroyRef).onDestroy(() => link.remove());
   }
 
-  /** In the browser only: on scroll, once a frame, the rail marks the section being read (S14). */
-  private followReading(host: HTMLElement, destroyRef: DestroyRef): void {
-    afterNextRender(() => {
-      const view = host.ownerDocument.defaultView!;
-      let frame = 0;
-      const mark = () => {
-        frame = 0;
-        const tops = [...host.querySelectorAll('article h2')].map(
-          (h2) => h2.getBoundingClientRect().top - READING_LINE,
-        );
-        const root = host.ownerDocument.documentElement;
-        const atEnd = view.scrollY > 0 && view.innerHeight + view.scrollY >= root.scrollHeight - 2;
-        this.current.set(currentSection(tops, atEnd));
-      };
-      const onScroll = () => {
-        if (!frame) frame = view.requestAnimationFrame(mark);
-      };
-      view.addEventListener('scroll', onScroll, { passive: true });
-      mark();
-      destroyRef.onDestroy(() => {
-        view.removeEventListener('scroll', onScroll);
-        if (frame) view.cancelAnimationFrame(frame);
-      });
-    });
-  }
 
   date(post: BlogPost, form: 'short' | 'long' = 'short'): string {
     return postDate(post.date, this.lang, form);

@@ -33,41 +33,10 @@
 
   <div class="post-page__body" [class.post-page__body--rail]="sections.length">
     @if (sections.length) {
-      <nav class="post-page__rail" [attr.aria-label]="labels.post.toc">
-        <p class="post-page__rail-label" aria-hidden="true">{{ labels.post.toc }}</p>
-        <ul>
-          @for (section of sections; track section.id; let i = $index) {
-            <li><a [href]="'#' + section.id" [attr.aria-current]="current() === i ? 'location' : null">{{ section.text }}</a></li>
-          }
-        </ul>
-      </nav>
+      <app-post-rail [sections]="sections" [label]="labels.post.toc" />
     }
     <div class="post-page__column">
-      <article class="post-page__text" [attr.lang]="englishPage ? null : 'en'">
-        @for (block of post.body; track $index) {
-          @if (block.type === 'h2') {
-            <h2 [id]="block.id">{{ block.text }}</h2>
-          } @else if (block.type === 'quote') {
-            <figure class="post-page__quote">
-              <blockquote><p>{{ block.text }}</p></blockquote>
-              @if (block.source) {
-                <figcaption>{{ block.source }}</figcaption>
-              }
-            </figure>
-          } @else if (block.type === 'code') {
-            <pre class="post-page__code"><code>{{ block.text }}</code></pre>
-          } @else if (block.type === 'figure') {
-            <figure class="post-page__figure">
-              <img [src]="block.src" [alt]="block.alt" [attr.width]="block.width" [attr.height]="block.height" loading="lazy" decoding="async" />
-              @if (block.caption) {
-                <figcaption>{{ block.caption }}</figcaption>
-              }
-            </figure>
-          } @else {
-            <p>{{ block.text }}</p>
-          }
-        }
-      </article>
+      <app-post-body [blocks]="post.body" [englishPage]="englishPage" />
       <section class="post-page__end">
         <div class="post-page__end-in">
           @if (post.linkedin) {

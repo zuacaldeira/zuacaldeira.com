@@ -1,0 +1,39 @@
+/* The rail of a post's sections (BLOG-POST-08) and the one being read (S14 in blog.md). */
+.post-page__rail-label {
+  margin: 0 0 var(--zc-space-2);
+  font-family: var(--zc-font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--zc-text-muted);
+}
+
+.post-page__rail ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-left: 1px solid var(--zc-border-light);
+}
+
+.post-page__rail a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline-start: var(--zc-space-3);
+  font-size: 0.9375rem;
+  line-height: 1.3;
+  color: var(--zc-text-body);
+  text-decoration: none;
+}
+
+.post-page__rail a:hover {
+  color: var(--zc-azul);
+  box-shadow: inset 3px 0 0 var(--zc-ochre);
+}
+
+/* The section being read (S14): the hover's ochre rule, kept. */
+.post-page__rail a[aria-current] {
+  color: var(--zc-text-heading);
+  font-weight: 500;
+  box-shadow: inset 3px 0 0 var(--zc-ochre);
+}
