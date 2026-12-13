@@ -202,13 +202,14 @@ test('BLOG-RAIL-07: on /en/blog/sample-post at 1280, scrolling to the second sec
     assert.deepEqual(before.map(({ current }) => current), before.map(() => null));
     await page.evaluate(() => {
       const second = document.querySelectorAll('article h2')[1];
-      window.scrollTo(0, second.getBoundingClientRect().top + window.scrollY - 40);
+      // The site scrolls smoothly; the test jumps, so it reads the place it asked for.
+      window.scrollTo({ top: second.getBoundingClientRect().top + window.scrollY - 40, behavior: 'instant' });
     });
-    await page.waitForFunction(() => document.querySelector('nav.post-page__rail a[aria-current]'), null, { timeout: 3000 });
+    await page.waitForFunction(() => document.querySelectorAll('nav.post-page__rail a')[1]?.getAttribute('aria-current'), null, { timeout: 3000 });
     const after = await marked();
     assert.deepEqual(after.map(({ current }) => current), after.map((_, i) => (i === 1 ? 'location' : null)));
-    assert.match(after[1].rule, /inset 3px 0px 0px/);
-    await page.evaluate(() => window.scrollTo(0, 0));
+    assert.match(after[1].rule, /^rgb\([^)]*\) 3px 0px 0px 0px inset$/);
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
     await page.waitForFunction(() => !document.querySelector('nav.post-page__rail a[aria-current]'), null, { timeout: 3000 });
   } finally {
     await context.close();
