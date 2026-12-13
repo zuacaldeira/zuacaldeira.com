@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { PostGlyph } from './post-glyph/post-glyph';
 import { Title } from '@angular/platform-browser';
@@ -41,6 +41,8 @@ export class Blog {
     inject(ContentService).socialLinks.find((link) => link.platform === 'LinkedIn')?.url ?? '';
   /** The "next" tile, then five ghosts: the panel before the first post (BLOG-EMPTY-03). */
   readonly untiled = [0, 1, 2, 3, 4, 5];
+  /** The post whose row and tile answer each other, by pointer or focus (S15); none at rest. */
+  readonly on = signal<string | null>(null);
 
   constructor() {
     // The name is not translated, so it stays here, not in the content (D11 in publications.md).

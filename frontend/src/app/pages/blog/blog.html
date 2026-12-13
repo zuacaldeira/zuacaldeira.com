@@ -3,7 +3,15 @@
     @if (items.length) {
       <ul class="post-tiles" [attr.aria-label]="panelLabel">
         @for (post of tiles; track post.slug; let i = $index) {
-          <li class="post-tile post-tile--{{ post.topic }}" [style]="'--i: ' + i">
+          <li
+            class="post-tile post-tile--{{ post.topic }}"
+            [class.is-on]="on() === post.slug"
+            [style]="'--i: ' + i"
+            (pointerenter)="on.set(post.slug)"
+            (pointerleave)="on.set(null)"
+            (focusin)="on.set(post.slug)"
+            (focusout)="on.set(null)"
+          >
             <a class="post-tile__face" [routerLink]="href(post)" [attr.aria-label]="post.title + ' (' + date(post) + ')'">
               <app-post-glyph [kind]="post.topic" />
             </a>
@@ -47,7 +55,14 @@
       <h2 class="visually-hidden">{{ head.heading }}</h2>
       <ul class="post-rows__list">
         @for (post of items; track post.slug) {
-          <li class="post">
+          <li
+            class="post"
+            [class.is-on]="on() === post.slug"
+            (pointerenter)="on.set(post.slug)"
+            (pointerleave)="on.set(null)"
+            (focusin)="on.set(post.slug)"
+            (focusout)="on.set(null)"
+          >
             <div class="post__when">
               <time class="post__date" [attr.datetime]="post.date">{{ date(post) }}</time>
               <span class="post__topic"

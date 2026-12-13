@@ -272,6 +272,13 @@
   box-shadow: inset 3px 0 0 var(--zc-ochre);
 }
 
+/* The section being read (S14): the hover's ochre rule, kept. */
+.post-page__rail a[aria-current] {
+  color: var(--zc-text-heading);
+  font-weight: 500;
+  box-shadow: inset 3px 0 0 var(--zc-ochre);
+}
+
 /* The end, in the text's column: LinkedIn, then the cards to the other posts and to all posts. */
 .post-page__column {
   min-width: 0;

@@ -410,7 +410,9 @@ input needed. Decided by the session (Zua may change each):
   first; the last when the page is scrolled to its end. The link gets `aria-current="location"` and
   the ochre left rule the hover already draws. Without JavaScript nothing is marked.
 - **S15 A row and its tile answer each other** on hover and focus, as `blog-spec.md` draws it: the
-  row is washed (`--zc-azul-wash` fading to the right) and the tile lifts. Angular binds it, no
+  row is washed (`--post-wash`, `--zc-azul-wash` at half strength, fading to the right: the full
+  wash leaves the ochre topic at 4.24:1 in Cobalto, half keeps every glaze at 4.58:1 or more) and the
+  tile lifts. Angular binds it, no
   separate script. Under reduced motion the wash stays and nothing lifts.
 
 ## 10. Posts in the sitemap

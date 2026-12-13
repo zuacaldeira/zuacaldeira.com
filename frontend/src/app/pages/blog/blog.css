@@ -163,9 +163,10 @@ ul.post-tiles {
   transition: transform var(--zc-transition-fast);
 }
 
-/* A tile lifts on hover and focus (BLOG-TILES-06; S7: the row's wash waits). */
+/* A tile lifts on hover and focus (BLOG-TILES-06), and when its row is pointed at (S15). */
 .post-tile__face:hover,
-.post-tile__face:focus-visible {
+.post-tile__face:focus-visible,
+.post-tile.is-on .post-tile__face {
   transform: translateY(-3px) scale(1.06);
 }
 
@@ -222,10 +223,17 @@ ul.post-tiles {
 }
 
 .post {
+  /* The wash at half strength: the full one leaves ochre words under 4.5:1 in Cobalto (S15). */
+  --post-wash: color-mix(in oklab, var(--zc-azul-wash) 50%, transparent);
   display: grid;
   gap: var(--zc-space-2);
   padding-block: var(--zc-space-6);
   border-top: 1px solid var(--zc-border-light);
+}
+
+/* A row washed when it or its tile is pointed at or focused (S15, BLOG-WASH-01 to 04). */
+.post.is-on {
+  background-image: linear-gradient(90deg, var(--post-wash), transparent 70%);
 }
 
 .post:last-child {
@@ -374,7 +382,8 @@ ul.post-tiles {
   }
 
   .post-tile__face:hover,
-  .post-tile__face:focus-visible {
+  .post-tile__face:focus-visible,
+  .post-tile.is-on .post-tile__face {
     transform: none;
   }
 

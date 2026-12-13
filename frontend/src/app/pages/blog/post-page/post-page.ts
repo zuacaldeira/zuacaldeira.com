@@ -1,4 +1,4 @@
-import { Component, DestroyRef, inject } from '@angular/core';
+import { afterNextRender, Component, DestroyRef, ElementRef, inject, signal } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
 import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, RouterLink } from '@angular/router';
@@ -7,6 +7,7 @@ import { BLOG_CONTENT, BlogPost } from '../../../content/content';
 import { pagePath } from '../../../models/i18n';
 import { I18nService } from '../../../services/i18n.service';
 import { postDate } from '../post-date';
+import { currentSection, READING_LINE } from './current-section';
 
 const SITE_URL = 'https://zuacaldeira.com';
 
@@ -37,6 +38,8 @@ export class PostPage {
   readonly englishPage = this.lang === 'en';
   readonly blog = pagePath(this.lang, 'blog');
   readonly sections = (this.post?.body ?? []).flatMap((b) => (b.type === 'h2' ? [b] : []));
+  /** The section being read, marked in the rail (S14); none until the browser has scrolled. */
+  readonly current = signal(-1);
 
   constructor() {
     if (!this.post) return;
@@ -47,7 +50,35 @@ export class PostPage {
     link.rel = 'canonical';
     link.href = `${SITE_URL}/en/blog/${this.post.slug}`;
     document.head.appendChild(link);
-    inject(DestroyRef).onDestroy(() => link.remove());
+    const destroyRef = inject(DestroyRef);
+    destroyRef.onDestroy(() => link.remove());
+    if (this.sections.length) this.followReading(inject(ElementRef).nativeElement, destroyRef);
+  }
+
+  /** In the browser only: on scroll, once a frame, the rail marks the section being read (S14). */
+  private followReading(host: HTMLElement, destroyRef: DestroyRef): void {
+    afterNextRender(() => {
+      const view = host.ownerDocument.defaultView!;
+      let frame = 0;
+      const mark = () => {
+        frame = 0;
+        const tops = [...host.querySelectorAll('article h2')].map(
+          (h2) => h2.getBoundingClientRect().top - READING_LINE,
+        );
+        const root = host.ownerDocument.documentElement;
+        const atEnd = view.scrollY > 0 && view.innerHeight + view.scrollY >= root.scrollHeight - 2;
+        this.current.set(currentSection(tops, atEnd));
+      };
+      const onScroll = () => {
+        if (!frame) frame = view.requestAnimationFrame(mark);
+      };
+      view.addEventListener('scroll', onScroll, { passive: true });
+      mark();
+      destroyRef.onDestroy(() => {
+        view.removeEventListener('scroll', onScroll);
+        if (frame) view.cancelAnimationFrame(frame);
+      });
+    });
   }
 
   date(post: BlogPost, form: 'short' | 'long' = 'short'): string {

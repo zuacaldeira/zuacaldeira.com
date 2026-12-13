@@ -36,8 +36,8 @@
       <nav class="post-page__rail" [attr.aria-label]="labels.post.toc">
         <p class="post-page__rail-label" aria-hidden="true">{{ labels.post.toc }}</p>
         <ul>
-          @for (section of sections; track section.id) {
-            <li><a [href]="'#' + section.id">{{ section.text }}</a></li>
+          @for (section of sections; track section.id; let i = $index) {
+            <li><a [href]="'#' + section.id" [attr.aria-current]="current() === i ? 'location' : null">{{ section.text }}</a></li>
           }
         </ul>
       </nav>

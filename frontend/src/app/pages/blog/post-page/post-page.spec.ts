@@ -230,10 +230,18 @@ describe('PostPage', () => {
         (h2 as HTMLElement).getBoundingClientRect = () => ({ top: tops[i] }) as DOMRect;
       });
 
-    it('BLOG-RAIL-05: marks no link before the reader scrolls', () => {
-      setUp([post(3)], 'post-3');
-      const { page } = render('en');
-      expect(rail(page).map((a) => a.getAttribute('aria-current'))).toEqual([null, null]);
+    it('BLOG-RAIL-05: marks no link while every heading is below the line', async () => {
+      const real = HTMLHeadingElement.prototype.getBoundingClientRect;
+      HTMLHeadingElement.prototype.getBoundingClientRect = () => ({ top: 500 }) as DOMRect;
+      try {
+        setUp([post(3)], 'post-3');
+        const { page, fixture } = render('en');
+        await fixture.whenStable();
+        fixture.detectChanges();
+        expect(rail(page).map((a) => a.getAttribute('aria-current'))).toEqual([null, null]);
+      } finally {
+        HTMLHeadingElement.prototype.getBoundingClientRect = real;
+      }
     });
 
     it('BLOG-RAIL-05: scrolling past the second heading marks its link "location", and only it', async () => {
