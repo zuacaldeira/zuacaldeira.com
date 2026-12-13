@@ -391,3 +391,73 @@ with it, not in the source), `acceptance` 170 on a local production build, `acce
 blog-page` 12. Built pages in `docs/mockups/blog/built/blocks-*.png`. The sketch is an SVG with
 its own paper and hex colours (an asset, not a component), so it reads the same in light and dark.
 `post-page.css` was over its 4 kB budget before this slice (a warning); now 5.7 kB.
+
+
+# Slice 5: posts in the sitemap, the rail's mark, the row and its tile (BLOG-05)
+
+Asked by the PM for light turn 7 (13.12.2026): S6 and S7 as the defaults left in slice 3, no Zua
+input needed. Decided by the session (Zua may change each):
+- **S11 The sitemap is written from the snapshot.** `npm run content` writes `public/sitemap.xml`
+  (now git-ignored): the 24 pages as before (their list moves from the hand-written file into
+  `scripts/sitemap.mjs`), then one URL per post. This lifts D43's "hand-written" for the sitemap;
+  HOME-PAGE-08 still ties every URL to a built page.
+- **S12 A post is in the sitemap once, at its English address,** the page the canonical names
+  (BLOG-POST-03); its date is the URL's `<lastmod>`. The de and pt pages of a post are not listed.
+- **S13 A sample post is never in the sitemap,** not even on the preview: it is not a page to be
+  found. So the preview's sitemap keeps its 24 URLs until Zua's first post.
+- **S14 The rail marks the section being read:** the last `h2` whose top has passed a line 96 px
+  under the window's top (the sticky header and the headings' `scroll-margin-top`); none before the
+  first; the last when the page is scrolled to its end. The link gets `aria-current="location"` and
+  the ochre left rule the hover already draws. Without JavaScript nothing is marked.
+- **S15 A row and its tile answer each other** on hover and focus, as `blog-spec.md` draws it: the
+  row is washed (`--zc-azul-wash` fading to the right) and the tile lifts. Angular binds it, no
+  separate script. Under reduced motion the wash stays and nothing lifts.
+
+## 10. Posts in the sitemap
+
+| ID | In plain words | Given | When | Then | Covered |
+|----|----------------|-------|------|------|---------|
+| BLOG-SITEMAP-01 | Every post is in the sitemap once, at its English address, with its date. | posts `second` (2027-01-08) and `first` (2027-01-01), newest first | the sitemap is written | after the 24 pages `https://zuacaldeira.com/en/blog/second` with `<lastmod>2027-01-08</lastmod>`, then `…/en/blog/first` with `2027-01-01`; no `/de/blog/…`, no `/pt/blog/…` | |
+| BLOG-SITEMAP-02 | A sample post is not in the sitemap. | the sample post and `first` | the sitemap is written | `…/en/blog/first` only; nothing with `sample-post` | |
+| BLOG-SITEMAP-03 | Without posts the sitemap holds the 24 pages, as before. | no posts | the sitemap is written | the 24 URLs of BLOG-PAGE-05, en, de, pt in that order, no `<lastmod>` | |
+| BLOG-SITEMAP-04 | Taking the snapshot writes the sitemap into the site. | the content API with the sample post | `npm run content` runs | `public/sitemap.xml` is written, a valid `urlset`; the built one is the same file | |
+| BLOG-SITEMAP-05 | The built sitemap lists the pages and every post that is not a sample, each a built page. | the built site | `sitemap.xml` is read | the 24 pages plus `/en/blog/<slug>` of every non-sample post in the snapshot; HOME-PAGE-08 holds | |
+| BLOG-SITEMAP-P-01 | A sample in the sitemap is refused. | the same | the sample is let through | BLOG-SITEMAP-02 goes red | |
+
+## 11. The rail marks where you are
+
+| ID | In plain words | Given | When | Then | Covered |
+|----|----------------|-------|------|------|---------|
+| BLOG-RAIL-01 | Before the first section, no section is marked. | headings at 400 and 1200 px below the line | the section is worked out | none | |
+| BLOG-RAIL-02 | A section is marked once its heading has passed the line. | headings at −300 and 200 px | the same | the first | |
+| BLOG-RAIL-03 | Of the headings passed, the last one is marked. | headings at −900, −40 and 600 px | the same | the second | |
+| BLOG-RAIL-04 | At the end of the page the last section is marked, even if its heading never reached the line. | headings at −900 and 300 px, the page scrolled to its end | the same | the second | |
+| BLOG-RAIL-05 | The marked link says so to a screen reader; only one is marked. | a post with two sections, the second current | the rail is read | its second link has `aria-current="location"`, the first none | |
+| BLOG-RAIL-06 | Without a script the rail marks nothing. | the built `/en/blog/sample-post` | the rail is read | no `aria-current` in the rail | |
+| BLOG-RAIL-07 | In a browser, scrolling to a section marks it. | `/en/blog/sample-post` at 1280 | the second section's heading is scrolled to the top | that rail link is `aria-current="location"` with a 3 px ochre rule at its left; back at the top none | |
+| BLOG-RAIL-P-01 | Marking every passed section is refused. | the same | the rule "the last passed" becomes "all passed" | BLOG-RAIL-03 goes red | |
+
+## 12. A row and its tile answer each other
+
+| ID | In plain words | Given | When | Then | Covered |
+|----|----------------|-------|------|------|---------|
+| BLOG-WASH-01 | Pointing at a row washes it and lifts its tile. | two posts on /en/blog | the pointer enters the second row | that row and its tile carry `is-on`; the first row and tile not | |
+| BLOG-WASH-02 | Pointing at a tile washes its row. | the same | the pointer enters the first tile | the first row and tile carry `is-on` | |
+| BLOG-WASH-03 | Focus does the same, for the keyboard. | the same | the second row's title link gets focus, then the first tile | the second row and tile `is-on`, then only the first | |
+| BLOG-WASH-04 | Leaving undoes it. | a row `is-on` | the pointer leaves, or focus leaves | no row and no tile `is-on` | |
+| BLOG-WASH-05 | In a browser the row turns washed and the tile lifts; under reduced motion it only washes. | `/en/blog` at 1280 | the pointer rests on the sample's row | the row's background is not plain, the tile's transform is not `none`; with reduced motion the background changes and the transform stays `none` | |
+| BLOG-WASH-06 | A washed row still reads. | the same, light and dark | the row is washed | every text in it at 4.5:1 or more | |
+
+## Slice 5: test list
+
+- **Acceptance** (outer first): A BLOG-SITEMAP-05 in `acceptance/home.test.mjs` (HOME-PAGE-07's
+  expected list grows with the posts), then BLOG-RAIL-06 in `acceptance/blog-post.test.mjs`.
+- **Scripts:** S1 BLOG-SITEMAP-01, S2 02, S3 03 (`scripts/sitemap.test.mjs`); S4 BLOG-SITEMAP-04
+  (`fetch-content.test.mjs`: the script's run writes the file).
+- **Unit:** U1 `currentSection` (BLOG-RAIL-01 to 04); U2 the rail's `aria-current` (05); U3 row and
+  tile on pointer and focus (BLOG-WASH-01 to 04).
+- **Browser:** BLOG-RAIL-07, BLOG-WASH-05, 06 in `acceptance/browser/blog-page.test.mjs`.
+- **Protocol rows:** BLOG-SITEMAP-P-01, BLOG-RAIL-P-01 by a break, once, then restored.
+- **The budget** (PM, turn 7): `post-page.css` was 5.7 kB against a 4 kB warning. The article's
+  blocks move into their own component, `PostBody`, with their styles; no change on the page
+  (the unit and browser checks of slices 3 and 4 hold).
