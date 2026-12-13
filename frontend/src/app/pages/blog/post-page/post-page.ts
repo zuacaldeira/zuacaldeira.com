@@ -7,17 +7,19 @@ import { BLOG_CONTENT, BlogPost } from '../../../content/content';
 import { pagePath } from '../../../models/i18n';
 import { I18nService } from '../../../services/i18n.service';
 import { postDate } from '../post-date';
+import { PostBody } from './post-body/post-body';
+import { PostRail } from './post-rail/post-rail';
 
 const SITE_URL = 'https://zuacaldeira.com';
 
 /**
  * A post's page (docs/examples/blog.md, slice 3; blog-spec.md "PostPage"): the head on the lozenge
- * tile, the text with its sections in a rail from 900 px, and the end (LinkedIn, the older and the
+ * tile, the text (PostBody) with its sections in a rail from 900 px (PostRail), and the end (LinkedIn, the older and the
  * newer post, all posts). One page per language, the text English, canonical to the English page.
  */
 @Component({
   selector: 'app-post-page',
-  imports: [PostGlyph, RouterLink],
+  imports: [PostBody, PostGlyph, PostRail, RouterLink],
   templateUrl: './post-page.html',
   styleUrl: './post-page.css',
 })
@@ -49,6 +51,7 @@ export class PostPage {
     document.head.appendChild(link);
     inject(DestroyRef).onDestroy(() => link.remove());
   }
+
 
   date(post: BlogPost, form: 'short' | 'long' = 'short'): string {
     return postDate(post.date, this.lang, form);

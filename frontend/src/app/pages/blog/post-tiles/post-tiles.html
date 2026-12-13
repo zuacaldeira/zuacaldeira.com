@@ -1,0 +1,46 @@
+@if (items.length) {
+  <ul class="post-tiles" [attr.aria-label]="panelLabel">
+    @for (post of tiles; track post.slug; let i = $index) {
+      <li
+        class="post-tile post-tile--{{ post.topic }}"
+        [class.is-on]="on()() === post.slug"
+        [style]="'--i: ' + i"
+        (pointerenter)="on().set(post.slug)"
+        (pointerleave)="on().set(null)"
+        (focusin)="on().set(post.slug)"
+        (focusout)="on().set(null)"
+      >
+        <a class="post-tile__face" [routerLink]="href(post)" [attr.aria-label]="post.title + ' (' + date(post) + ')'">
+          <app-post-glyph [kind]="post.topic" />
+        </a>
+      </li>
+    }
+    <li class="post-tile post-tile--next" aria-hidden="true" [style]="'--i: ' + tiles.length">
+      <app-post-glyph [kind]="'next'" />
+    </li>
+  </ul>
+  <p class="post-tiles__legend">
+    <span class="post-tiles__legend-item">{{ panelLabel }}</span>
+    <span class="post-tiles__legend-item"
+      ><app-post-glyph [kind]="'learn'" />{{ posts.topics.learn }}</span
+    >
+    <span class="post-tiles__legend-item"
+      ><app-post-glyph [kind]="'lab'" />{{ posts.topics.lab }}</span
+    >
+  </p>
+} @else {
+  <div class="post-tiles post-tiles--untiled" aria-hidden="true">
+    @for (tile of untiled; track tile) {
+      <span class="post-tile" [class.post-tile--ghost]="!$first" [style]="'--i: ' + tile">
+        <svg viewBox="0 0 48 48" focusable="false">
+          <path class="post-tile__lz" d="M24 3 45 24 24 45 3 24z" />
+          @if ($first) {
+            <line class="post-tile__in" x1="24" y1="17" x2="24" y2="31" />
+            <line class="post-tile__in" x1="17" y1="24" x2="31" y2="24" />
+          }
+        </svg>
+      </span>
+    }
+  </div>
+  <p class="post-tiles__legend">{{ empty.tiles }}</p>
+}

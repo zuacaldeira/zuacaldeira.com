@@ -4,6 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { execFileSync } from 'node:child_process';
 
 const browser = join(import.meta.dirname, '../dist/zuacaldeira-com/browser');
 const page = (route) => readFileSync(join(browser, route, 'index.html'), 'utf8');
@@ -92,7 +93,32 @@ test('HOME-PAGE-07, SW-PAGE-04, WR-PAGE-04: the sitemap lists every page in en, 
       (page) => `${SITE}/${lang}/${page}`,
     ),
   );
-  assert.deepEqual(sitemapUrls().toSorted(), expected.toSorted());
+  const posts = snapshotPosts().map((post) => `${SITE}/en/blog/${post.slug}`);
+  assert.deepEqual(sitemapUrls().toSorted(), [...expected, ...posts].toSorted());
+});
+
+// Slice 5 (S11 to S13 in blog.md): the sitemap is written from the snapshot, every post that is not a
+// sample once, at its English address. With only the sample on the preview, no post is listed.
+const snapshotPosts = () =>
+  JSON.parse(readFileSync(join(import.meta.dirname, '../src/app/content/generated/blog.json'), 'utf8'))
+    .posts.en.items.filter((post) => !post.sample);
+
+test('BLOG-SITEMAP-05: the built sitemap lists no sample post, and every post once, dated', () => {
+  const xml = readFileSync(join(browser, 'sitemap.xml'), 'utf8');
+  assert.doesNotMatch(xml, /sample-post/);
+  for (const post of snapshotPosts()) {
+    assert.match(xml, new RegExp(`<url><loc>${SITE}/en/blog/${post.slug}</loc><lastmod>${post.date}</lastmod></url>`));
+  }
+});
+
+test('BLOG-SITEMAP-04: the built sitemap is the one the snapshot wrote, and git does not keep it', () => {
+  const written = join(import.meta.dirname, '../public/sitemap.xml');
+  assert.equal(readFileSync(join(browser, 'sitemap.xml'), 'utf8'), readFileSync(written, 'utf8'));
+  const tracked = execFileSync('git', ['ls-files', 'public/sitemap.xml'], {
+    cwd: join(import.meta.dirname, '..'),
+    encoding: 'utf8',
+  });
+  assert.equal(tracked, '');
 });
 
 // The sitemap is written by hand (D43); this ties it to what the build prerendered.

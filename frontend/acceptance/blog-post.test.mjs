@@ -168,3 +168,12 @@ test('BLOG-LIST-11, BLOG-TILES-06: the list links the post from its title and it
     assert.deepEqual(anchors, [[`/${lang}/blog/${SLUG}`, `${TITLE} (${{ en: '11 Dec 2026', de: '11. Dez. 2026', pt: '11 dez. 2026' }[lang]})`]], lang);
   }
 });
+
+// Slice 5 (S14 in blog.md): the rail is marked by the reader's scrolling, so the built page marks nothing.
+test('BLOG-RAIL-06: without a script the rail marks no section', () => {
+  for (const lang of LANGS) {
+    const rail = page(`${lang}/blog/${SLUG}`).match(/<nav\b[^>]*class="[^"]*\bpost-page__rail\b[^"]*"[^>]*>(.*?)<\/nav>/s);
+    assert.ok(rail, `no rail on /${lang}`);
+    assert.doesNotMatch(rail[1], /aria-current/);
+  }
+});

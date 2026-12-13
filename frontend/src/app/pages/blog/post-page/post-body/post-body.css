@@ -1,0 +1,78 @@
+/* A post's text, block by block (BLOG-POST-07, BLOG-BODY-01 to 03; S5, S8, S9 in blog.md). */
+:host {
+  display: block;
+}
+
+.post-page__text {
+  max-width: 65ch;
+  font-family: var(--zc-font-body);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--zc-text-body);
+}
+
+.post-page__text p {
+  margin: 0 0 var(--zc-space-6);
+}
+
+.post-page__text h2 {
+  margin: var(--zc-space-12) 0 var(--zc-space-4);
+  scroll-margin-top: 96px;
+  font-family: var(--zc-font-heading);
+  font-weight: 600;
+  font-size: 1.625rem;
+  line-height: 1.2;
+  color: var(--zc-text-heading);
+}
+
+/* Quotes, code and figures (BLOG-BODY-01 to 03, S8, S9). */
+.post-page__quote {
+  margin: 0 0 var(--zc-space-6);
+  padding-left: var(--zc-space-4);
+  border-left: 3px solid var(--zc-ochre);
+}
+
+.post-page__quote blockquote {
+  margin: 0;
+  font-family: var(--zc-font-heading);
+  font-style: italic;
+  font-size: 1.1875rem;
+  line-height: 1.55;
+  color: var(--zc-text-heading);
+}
+
+.post-page__quote blockquote p {
+  margin: 0;
+}
+
+.post-page__quote figcaption,
+.post-page__figure figcaption {
+  margin-top: var(--zc-space-2);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--zc-text-muted);
+}
+
+.post-page__code {
+  margin: 0 0 var(--zc-space-6);
+  padding: var(--zc-space-4);
+  border: 1px solid var(--zc-border-light);
+  border-radius: 4px;
+  /* S9: wrap long lines, keep breaks and spaces; a phone never scrolls sideways. */
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: var(--zc-font-mono);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--zc-text-body);
+}
+
+.post-page__figure {
+  margin: 0 0 var(--zc-space-6);
+}
+
+.post-page__figure img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}

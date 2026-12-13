@@ -560,6 +560,7 @@ Agreed with the developer on 2026-11-04, for D38 (HOME-PAGE-07 and 08):
   It is built right after this one, before the first merge of `next` into `main`.
 - **D43. No `hreflang` in the sitemap;** the pages carry their alternates (HOME-PAGE-02). The
   sitemap stays hand-written in `frontend/public/sitemap.xml`, tied to the build by HOME-PAGE-08.
+  (Since 2026-12-13 it is written with the content snapshot, posts included: S11 in `blog.md`.)
 - **D44. No `<priority>`** in the sitemap.
 - **D45. `CLAUDE.md`** gets a Routing section for the language prefixes, and its i18n section drops
   `'fr'` (French is not supported at the start) and the English fallback for German; one doc commit.

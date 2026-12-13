@@ -2,6 +2,7 @@
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { sitemap } from './sitemap.mjs';
 
 const SECTIONS = [
   ['home', 'hero'],
@@ -96,14 +97,22 @@ export function writeSnapshot(snapshot, dir) {
   }
 }
 
+/** Writes `<dir>/sitemap.xml` from the snapshot's posts (S11 in blog.md). */
+export function writeSitemap(snapshot, dir) {
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(join(dir, 'sitemap.xml'), sitemap(snapshot.blog?.posts?.en?.items ?? []));
+}
+
 // npm run content: CONTENT_API (the build's backend, compose.build.yml) into the snapshot, one file
 // per page, which `@page-content/<page>` names in tsconfig.app.json (D21).
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const api = process.env.CONTENT_API ?? 'http://127.0.0.1:8081';
   const out = fileURLToPath(new URL('../src/app/content/generated', import.meta.url));
   try {
-    writeSnapshot(await fetchContent(api, { allowSamplePosts: process.env.ALLOW_SAMPLE_POSTS === '1' }), out);
-    console.log(`Content snapshot from ${api} written to ${out}`);
+    const snapshot = await fetchContent(api, { allowSamplePosts: process.env.ALLOW_SAMPLE_POSTS === '1' });
+    writeSnapshot(snapshot, out);
+    writeSitemap(snapshot, PUBLIC_DIR);
+    console.log(`Content snapshot from ${api} written to ${out}, the sitemap to ${PUBLIC_DIR}`);
   } catch (error) {
     console.error(error.message);
     process.exit(1);

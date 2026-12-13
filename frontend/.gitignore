@@ -9,6 +9,8 @@
 # The build's content snapshot (scripts/fetch-content.mjs, D25), one file per page (D21)
 /src/app/content/content.generated.json
 /src/app/content/generated/
+# The sitemap, written with the snapshot from its posts (S11 in docs/examples/blog.md)
+/public/sitemap.xml
 # The snapshot test's temporary folders
 /scripts/.tmp-*
 

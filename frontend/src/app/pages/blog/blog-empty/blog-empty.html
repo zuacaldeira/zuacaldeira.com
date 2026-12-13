@@ -1,0 +1,16 @@
+<section class="blog-empty">
+  <div class="blog-empty__in">
+    <div class="blog-empty__card">
+      <h2 class="blog-empty__heading">{{ empty.heading }}</h2>
+      <p class="blog-empty__text">{{ empty.text }}</p>
+      <p class="blog-empty__when">{{ empty.when }}</p>
+      <div class="blog-empty__acts">
+        <a class="blog-empty__papers" [href]="publications">{{ empty.papers }}</a>
+        <a class="blog-empty__follow" [href]="linkedin" target="_blank" rel="noopener noreferrer"
+          >{{ empty.follow }} <span class="blog-empty__out" aria-hidden="true">↗</span
+          ><span class="visually-hidden"> ({{ empty.newTab }})</span></a
+        >
+      </div>
+    </div>
+  </div>
+</section>
