@@ -69,120 +69,9 @@ describe('ContentService', () => {
     });
   });
 
-  describe('projects', () => {
-    it('should have 4 projects', () => {
-      expect(service.projects).toHaveLength(4);
-    });
-
-    it('should have non-empty titles, descriptions, and tags', () => {
-      for (const project of service.projects) {
-        expect(project.title).toBeTruthy();
-        expect(project.description).toBeTruthy();
-        expect(project.tags.length).toBeGreaterThan(0);
-      }
-    });
-
-    it('should have valid URLs where provided', () => {
-      for (const project of service.projects) {
-        if (project.repoUrl) {
-          expect(project.repoUrl).toMatch(/^https:\/\//);
-        }
-        if (project.liveUrl) {
-          expect(project.liveUrl).toMatch(/^https:\/\//);
-        }
-      }
-    });
-  });
-
-  describe('publications', () => {
-    it('should have at least 1 publication', () => {
-      expect(service.publications.length).toBeGreaterThanOrEqual(1);
-    });
-
-    it('should have non-empty titles, authors, venues, and abstracts', () => {
-      for (const pub of service.publications) {
-        expect(pub.title).toBeTruthy();
-        expect(pub.authors.length).toBeGreaterThan(0);
-        expect(pub.venue).toBeTruthy();
-        expect(pub.abstract).toBeTruthy();
-      }
-    });
-
-    it('should have valid years', () => {
-      for (const pub of service.publications) {
-        expect(pub.year).toBeGreaterThanOrEqual(2000);
-        expect(pub.year).toBeLessThanOrEqual(new Date().getFullYear());
-      }
-    });
-
-    // A self-hosted URL must be root-absolute. Relative to /home/ it would resolve
-    // to /home/assets/..., which the server answers with the SPA shell — a 200 of
-    // text/html where a PDF was expected, so the failure is silent.
-    it('should reference self-hosted PDFs from the site root', () => {
-      for (const pub of service.publications) {
-        if (pub.url && !/^https?:\/\//.test(pub.url)) {
-          expect(pub.url, `${pub.title} should start with /assets/`).toMatch(/^\/assets\//);
-        }
-      }
-    });
-  });
-
-  describe('races', () => {
-    it('should have at least 1 race', () => {
-      expect(service.races.length).toBeGreaterThanOrEqual(1);
-    });
-
-    it('should have non-empty names, dates, distances, and locations', () => {
-      for (const race of service.races) {
-        expect(race.name).toBeTruthy();
-        expect(race.date).toBeTruthy();
-        expect(race.distance).toBeTruthy();
-        expect(race.location).toBeTruthy();
-      }
-    });
-
-    it('should have valid ISO date strings', () => {
-      for (const race of service.races) {
-        expect(race.date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-      }
-    });
-
-    it('should have results only for completed races', () => {
-      for (const race of service.races) {
-        if (race.upcoming) {
-          expect(race.result).toBeUndefined();
-        } else {
-          expect(race.result).toBeTruthy();
-        }
-      }
-    });
-  });
-
-  describe('facharbeiten', () => {
-    it('should have at least 1 facharbeit', () => {
-      expect(service.facharbeiten.length).toBeGreaterThanOrEqual(1);
-    });
-
-    it('should have non-empty titles, subjects, and descriptions', () => {
-      for (const fa of service.facharbeiten) {
-        expect(fa.title).toBeTruthy();
-        expect(fa.subject).toBeTruthy();
-        expect(fa.description).toBeTruthy();
-      }
-    });
-
-    it('should have PDF URLs pointing to assets directory', () => {
-      for (const fa of service.facharbeiten) {
-        if (fa.pdfUrl) {
-          expect(fa.pdfUrl).toMatch(/^\/assets\/pdfs\//);
-        }
-      }
-    });
-  });
-
-  describe('praesentationen', () => {
-    it('should be an array', () => {
-      expect(Array.isArray(service.praesentationen)).toBe(true);
+  describe('SHELL-18: the shell holds only what the shell shows', () => {
+    it('keeps the menu, the address and the profiles, and no data of the pages (the initial bundle under 500 kB)', () => {
+      expect(Object.keys(service).sort()).toEqual(['email', 'navItems', 'socialLinks']);
     });
   });
 
@@ -191,11 +80,6 @@ describe('ContentService', () => {
       expect(Object.isFrozen(service.navItems)).toBe(false);
       expect(service.navItems).toEqual(expect.any(Array));
       expect(service.socialLinks).toEqual(expect.any(Array));
-      expect(service.projects).toEqual(expect.any(Array));
-      expect(service.publications).toEqual(expect.any(Array));
-      expect(service.races).toEqual(expect.any(Array));
-      expect(service.facharbeiten).toEqual(expect.any(Array));
-      expect(service.praesentationen).toEqual(expect.any(Array));
     });
   });
 });
