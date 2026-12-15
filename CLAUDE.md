@@ -46,7 +46,8 @@ URL. Specs never read the fetched files: they use `provideTestContent()` from
 - **Lazy-loaded routes** via `loadComponent()` in `app.routes.ts`
 - **Content:** the home hero (table `home_hero`) and the Software, Writing and Research pages
   (table `content_section`, one JSON object per page, section and language) come from the content
-  API through the build's snapshot; the rest still lives in `ContentService` and the i18n files.
+  API through the build's snapshot; the rest still lives in `src/app/data/` (one file per page, imported by its lazy page, so the
+  initial bundle stays under its 500 kB budget, SHELL-18), `ContentService` (menu, address, profiles) and the i18n files.
   The Research page (`docs/examples/research.md`) is done: the simple shared head (no wall since
   D26), the paper card, its four statements on the theorem band (`shared/paper`'s, which the
   Research route provides too), how it was checked, the tool (the Software page's row, shared as
@@ -63,6 +64,7 @@ URL. Specs never read the fetched files: they use `provideTestContent()` from
 src/app/
   common/           # Shared UI: navigation/, footer/, language-links/, theme-toggle/, section-header/
   pages/            # Route components: home/, about/, research/, work/, paedagogik/, running/, contact/
+  data/             # Page data outside the content API, one file per page (SHELL-18)
   services/         # ThemeService, ContentService, I18nService
   models/           # TypeScript interfaces (including i18n.ts)
   i18n/             # Translation files: en.ts, de.ts, pt.ts
