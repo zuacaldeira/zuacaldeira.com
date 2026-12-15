@@ -1,7 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { I18nService } from '../../../services/i18n.service';
-import { ContentService } from '../../../services/content.service';
+import { PUBLICATIONS } from '../../../data/publications';
 
 /**
  * Four statements from the lattice paper, set in display type — the wall behind the
@@ -20,7 +20,7 @@ export class PaperStatements {
   /** The page's language: the paper's title is marked English where the page is not (HOME-PAPER-10). */
   readonly language = this.i18n.language;
 
-  readonly pub = inject(ContentService).publications.find((p) =>
+  readonly pub = PUBLICATIONS.find((p) =>
     p.title.includes('Form Lattices'),
   )!;
 }
